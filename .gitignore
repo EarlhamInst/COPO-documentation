@@ -1,5 +1,6 @@
 _build
 _build-internal
+_ext/__pycache__
 _templates
 .vscode
 .DS_Store

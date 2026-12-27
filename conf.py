@@ -63,7 +63,7 @@ master_doc = 'index'
 
 # General information about the project.
 project = 'COPO Project'
-copyright = '2014-2026, Collaborative OPen Omics (COPO), Earlham Institute. Licensed under Apache License 2.0'
+copyright = '2014-2027, Collaborative OPen Omics (COPO), Earlham Institute. Licensed under Apache License 2.0'
 author = 'The Collaborative OPen Omics (COPO) project team'
 
 # The version info for the project you're documenting, acts as replacement for
@@ -85,7 +85,7 @@ language = 'en'
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
 # This patterns also effect to html_static_path and html_extra_path
-exclude_patterns = ['_build', '_build-internal' 'Thumbs.db', '.DS_Store', 'venv', '_templates']
+exclude_patterns = ['_build', '_build-internal', 'Thumbs.db', '.DS_Store', 'venv', '_templates']
 
 # The name of the Pygments (syntax highlighting) style to use.
 pygments_style = 'sphinx'

@@ -27,14 +27,43 @@ SPELLINGLOG   = $(LOGDIR)/checks-spelling.log
 RSTCHECK_IGNORED_DIRECTIVES = toctree,glossary,collapse,figure,autoclass,currentmodule,seealso,grid,tab-set,youtube
 RSTCHECK_IGNORED_ROLES = abbr,email,term,ref
 
+# Python virtual environment and requirements
+VENV         ?= venv
+REQUIREMENTS ?= requirements.txt
+PYTHON       ?= python3.12
+
+# Run every target with the venv's programs (sphinx-build, sphinx-autobuild, rstcheck, doc8, python)
+export PATH := $(abspath $(VENV))/bin:$(PATH)
+
+# Stop another Python's packages (e.g. from PYTHONPATH in a shell profile) leaking into the venv
+unexport PYTHONPATH PYTHONHOME
+
 # Put it first so that "make" without argument is like "make help".
-help:
+help: $(VENV)/bin/activate
 	@$(SPHINXBUILD) -M help "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
 
 .PHONY: help Makefile
 
+# Keep the catch-all Sphinx target below from treating the requirements file as a target
+$(REQUIREMENTS): ;
+
+# Create the venv if it doesn't exist, and reinstall when the requirements file changes
+$(VENV)/bin/activate: $(REQUIREMENTS)
+	@if [ ! -x "$(VENV)/bin/python" ]; then \
+		echo "Creating virtual environment in $(VENV)"; \
+		$(PYTHON) -m venv $(VENV); \
+	fi
+	@if ! $(VENV)/bin/python -m pip --version >/dev/null 2>&1; then \
+		echo "Installing pip in $(VENV)"; \
+		$(VENV)/bin/python -m ensurepip --upgrade; \
+	fi
+	@echo "Installing requirements from $(REQUIREMENTS)"
+	@$(VENV)/bin/python -m pip install --upgrade pip
+	@$(VENV)/bin/python -m pip install -r $(REQUIREMENTS)
+	@touch $(VENV)/bin/activate
+
 # Command to make internal docs
-html-internal:
+html-internal: $(VENV)/bin/activate
 	@echo "Building internal docs"
 	@mkdir -p $(INTERNALBUILDDIR)
 	@# Check if port is in use and kill the process if so
@@ -49,7 +78,7 @@ html-internal:
 
 # Automatically build (public) docs
 # e.g. html-live: checks to run checks before live building
-html-live:
+html-live: $(VENV)/bin/activate
 	@echo "Automatically building docs"
 	@mkdir -p $(BUILDDIR)
 	@# Check if port is in use and kill the process if so
@@ -66,7 +95,7 @@ html-live:
 
 # Lint, spelling and link checks
 # '-@' means continue on errors
-checks:
+checks: $(VENV)/bin/activate
 	@echo "Starting documentation checks..."
 	@mkdir -p $(LOGDIR)
 	@echo "Checking reStructuredText syntax with rstcheck..."
@@ -97,7 +126,7 @@ checks:
 .PHONY: checks Makefile
 
 # Automatically build internal docs
-html-internal-live:
+html-internal-live: $(VENV)/bin/activate
 	@echo "Automatically building internal docs"
 	@mkdir -p $(INTERNALBUILDDIR)
 	@# Check if port is in use and kill the process if so
@@ -114,5 +143,5 @@ html-internal-live:
 
 # Catch-all target: route all unknown targets to Sphinx using the new
 # "make mode" option.  $(O) is meant as a shortcut for $(SPHINXOPTS).
-%: Makefile
+%: Makefile $(VENV)/bin/activate
 	@$(SPHINXBUILD) -M $@ "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)

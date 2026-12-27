@@ -12,17 +12,17 @@ For more information about Sphinx, see the [Don’t Be Afraid to Commit guide](h
 
 ---
 
-## Table of Contents 📚
+## Table of Contents
 
-- [Getting Started 🚀](#getting-started)
+- [Getting Started](#getting-started)
   1. [Clone the GitHub Repository](#1-clone-the-github-repository)
   1. [Set Up a Python Virtual Environment](#2-set-up-a-python-virtual-environment)
-- [PyCharm Configuration (Optional) ⚙️](#pycharm-configuration-optional)
-- [Updating Packages 🔄](#updating-packages)
-- [Building the Documentation Locally 🧪](#building-the-documentation-locally)
+- [PyCharm Configuration (Optional)](#pycharm-configuration-optional)
+- [Updating Packages](#updating-packages)
+- [Building the Documentation Locally](#building-the-documentation-locally)
   - [Public Documentation](#public-documentation)
   - [Internal Documentation](#internal-documentation)
-- [Common Issues and Fixes 🐞](#common-issues-and-fixes)
+- [Common Issues and Fixes](#common-issues-and-fixes)
   - [Issue 1: \_static folder missing](#issue-1-_static-folder-missing)
   - [Issue 2: make not found](#issue-2-make-not-found)
   - [Issue 3: Port already in use](#issue-3-port-already-in-use)
@@ -30,7 +30,8 @@ For more information about Sphinx, see the [Don’t Be Afraid to Commit guide](h
   - [Issue 5: lxml incompatible on Mac (ARM64)](#issue-5-lxml-incompatible-on-mac-arm64)
   - [Issue 6: sphinxcontrib.spelling architecture issue](#issue-6-sphinxcontribspelling-architecture-issue)
   - [Issue 7: Environment not reflecting updates](#issue-7-environment-not-reflecting-updates)
-- [Publishing to ReadTheDocs 📦](#publishing-to-readthedocs)
+  - [Issue 8: Java not installed](#issue-8-java-not-installed)
+- [Publishing to ReadTheDocs](#publishing-to-readthedocs)
 
 ---
 
@@ -46,8 +47,16 @@ cd COPO-documentation
 ### 2. Set Up a Python Virtual Environment
 
 ```bash
-sudo apt install python3.10-venv
-python3 -m venv venv
+# Using Mac OS
+brew install python@3.12
+/opt/homebrew/bin/python3.12 -m venv venv
+source venv/bin/activate
+pip3 install -r requirements.txt
+
+# Using Linux
+sudo apt update
+sudo apt install python3.12 python3.12-venv libenchant-2-2
+python3.12 -m venv venv
 source venv/bin/activate
 pip3 install -r requirements.txt
 ```
@@ -121,7 +130,7 @@ sphinx-autobuild --port=8002 --open-browser ./ _build/html
 ```
 
 > **Note**:
-> - If the `index.html` is launched then the web browser (local) full path will be `http://  localhost:63342/documentation/_build/html/index.html` where `63342` is the port number.
+> - If the `index.html` is launched then the web browser (local) full path will be `http://localhost:63342/documentation/_build/html/index.html` where `63342` is the port number.
 > - Server will start at http://127.0.0.1:8000 with port `8000` by default unless specified otherwise.
 
 **Enable spell checking**
@@ -210,7 +219,7 @@ sudo lsof -i TCP:8002 | grep LISTEN | awk '{print $2}' | xargs kill -9
 
 ### Issue #4: Enchant C library missing
 
-    NotOpenSSLWarning: urllib3 v2.0 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'
+    ImportError: The 'enchant' C library was not found and maybe needs to be installed.
 
 **Fix**:
 
@@ -238,17 +247,8 @@ brew install enchant
 
 **Fix**:
 
-#### Linux
-
 ```bash
-pip3 install lxml==5.2.2  --compile --force-reinstall
-```
-
-#### Mac
-
-```bash
-brew update
-brew install enchant
+pip3 install lxml --compile --force-reinstall
 ```
 
 > **Note**: Force reinstall **lxml** package so that it is assigned to the correct OS architecture. 
@@ -264,12 +264,11 @@ brew install enchant
 **Fix**:
 
 ```bash
-pip3 install sphinxcontrib.spelling==7.7.0  --compile --force-reinstall
+pip3 install sphinxcontrib.spelling==8.1.0  --compile --force-reinstall
 ```
 
 > **Note**:
-> - This fix downgrades the `sphinxcontrib.spelling` package by forcing reinstall of `sphinxcontrib.spelling` package
->   so that it is assigned to the correct OS architecture.
+> - This fix forces a reinstall of the `sphinxcontrib.spelling` package so that it is assigned to the correct OS architecture.
 > - To find the version of the currently installed `sphinxcontrib.spelling` package, run - `pip3 show sphinxcontrib.spelling`.
 >   The version is displayed by the **Version**.
 
@@ -325,4 +324,4 @@ java -version
 - [Using .readthedocs.yaml](https://docs.readthedocs.io/en/stable/config-file/v2.html#)
 
 <br> <br> 
-<p align="right"><a href="#top">Back to top&nbsp;&nbsp;⬆️</a></p>
+<p align="right"><a href="#top">Back to top</a></p>
