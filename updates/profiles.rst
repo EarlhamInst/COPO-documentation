@@ -9,10 +9,9 @@ Updating Profiles
    * Profile types cannot be changed after a profile is created. To change it,
      delete the profile and create a new one with a different profile type.
 
-   * Profiles can only be deleted if they have no associated data such as
-     samples, reads, assemblies, data files etc. For profiles with associated
-     data, contact the :email:`COPO team <ei.copo@earlham.ac.uk>` to request
-     deletion.
+   * Profiles can only be deleted if they have no uploaded data. For
+     profiles with associated data, contact the
+     :email:`COPO team <ei.copo@earlham.ac.uk>` to request deletion.
 
 .. note::
 
@@ -65,9 +64,8 @@ Deleting Profiles
    * Deleting a profile will **not** delete the associated COPO user account.
      The user account will still exist and be able to log into the system.
 
-   * Only profiles that have no associated research objects such as samples,
-     reads, assemblies or data files etc. can be deleted. If you need to have
-     a profile deleted that contain data, contact the
+   * Only profiles that have no uploaded data can be deleted. If you need to
+     have a profile deleted that contain data, contact the
      :email:`COPO team <ei.copo@earlham.ac.uk>`.
 
    * If a profile is shared, it cannot be deleted by the sharee.

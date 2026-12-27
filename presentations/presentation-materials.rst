@@ -30,7 +30,7 @@ Seminar presentations
       The Collaborative OPen Omics (**COPO**) platform now includes dedicated
       support for submitting metadata from Single-cell and Spatial
       Transcriptomics experiments. Whether you're working with Single-cell
-      Ribonucleic Acid Sequencing  (**scRNA-Seq**), Spatial Transcriptomics
+      Ribonucleic Acid Sequencing (**scRNA-Seq**), Spatial Transcriptomics
       Fluorescence In Situ Hybridisation (**ST-FISH**) or Spatial
       Transcriptomics Sequencing (**ST-Seq**), COPO streamlines the process
       of structuring, validating and submitting your metadata using
@@ -126,7 +126,7 @@ Poster presentations
       users to submit metadata through well-defined spreadsheets and web
       forms, COPO facilitates the publication of this data to public
       repositories such as the European Nucleotide Archive (ENA) and the
-      National Centre for Biotechnology Information (NCBI). COPO’s integration
+      National Centre for Biotechnology Information (NCBI). COPO's integration
       of community-derived schemas and vocabularies ensures that data is
       Findable, Accessible, Interoperable and Reusable (FAIR).
 

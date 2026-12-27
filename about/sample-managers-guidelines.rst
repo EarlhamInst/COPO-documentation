@@ -4,7 +4,7 @@
 Sample Manager Guide
 ====================
 
-This section gives an overview of the COPO features that are delegated to
+This section gives an overview of the features delegated to
 sample managers [#f1]_ who are responsible for accepting or rejecting samples
 produced by sample submitters [#f2]_.
 
@@ -43,7 +43,7 @@ Accessing the Accept or Reject Samples page
   displayed.
 
 If you have been granted permission as a sample manager, you will receive an
-email notifying you that sample(s) has been submitted after a user uploads a
+email notifying you that samples have been submitted after a user uploads a
 manifest.
 
 Similarly, you will receive an email when samples have been rejected.
@@ -113,7 +113,7 @@ In the search box on the right of the **Accept or Reject Samples page**, query
 sample metadata then, press the **ENTER** key on the keyboard to perform the
 search.
 
-If a match is found in any of the sample records, the relevant sample(s) will
+If a match is found in any of the sample records, the relevant samples will
 be displayed in the **Samples** table.
 
 .. figure:: /assets/images/samples/accept-reject-samples/ui/samples-accept-reject-pointer-to-samples-table-search-box.png
@@ -165,7 +165,7 @@ group by following the steps below:
 #. A list of all the manifest groups that you have been assigned to is then
    displayed.
 
-   Choose the desired manifest group from the dropdown menu as shown below:
+   Choose ta manifest group from the dropdown menu as shown below:
 
    .. figure:: /assets/images/samples/accept-reject-samples/ui/samples-accept-reject-pointer-to-manifest-dropdown-menu2.png
       :alt: 'Accept or Reject Samples' manifest dropdown menu options are shown
@@ -207,7 +207,7 @@ You can check which associated profile type a sample is associated with, by
 clicking the name of the profile on the left of the page in the **Profiles**
 tab on the **Accept or Reject Samples** page then, checking the
 **Associated TOL (Tree of Life) Project** column for any sample record in the
-***Samples** table displayed (if the profile has submitted samples) as shown
+**Samples** table displayed (if the profile has submitted samples) as shown
 below:
 
 .. figure:: /assets/images/samples/accept-reject-samples/ui/samples-accept-reject-associated-tol-project1.png
@@ -276,8 +276,8 @@ Accepting samples
 #. Choose a profile on the left of the **Accept or Reject Samples** page from
    the **Profiles** tab
 
-#. In the **Pending Samples** tab, select desired sample record(s) by clicking
-   the checkbox(es) associated with the sample record(s) (if the selected
+#. In the **Pending Samples** tab, select sample records by clicking
+   the checkboxes associated with the sample records (if the selected
    profile has samples).
 
    Then, click the |accept-samples-button| button as shown in the examples
@@ -316,7 +316,7 @@ Accepting samples
    A confirmation popup dialogue will be displayed as shown below after the
    |accept-samples-button| button is clicked.
 
-   Click the **Okay** button to accept the selected sample record(s) or click
+   Click the **Okay** button to accept the selected sample records or click
    the **Cancel** button to cancel the action.
 
    .. figure:: /assets/images/samples/accept-reject-samples/modals/samples-accept-reject-accept-samples-confirmation-popup-dialogue.png
@@ -404,8 +404,8 @@ Rejecting samples
 #. Choose a profile on the left of the **Accept or Reject Samples** page from
    the **Profiles** tab
 
-#. In the **Pending Samples** tab, select desired sample record(s) by clicking
-   the checkbox(es) associated with the sample record(s).
+#. In the **Pending Samples** tab, select sample records by clicking
+   the checkboxes associated with the sample records.
 
    Then, click the |reject-samples-button| button as shown below:
 
@@ -457,7 +457,7 @@ following the steps below:
 
    .. figure:: /assets/images/samples/accept-reject-samples/ui/samples-accept-reject-pointer-to-samples-link-icon-for-dtol-profile.png
       :alt: Pointer to 'Samples' page link on the 'Accept or Reject Samples'
-            page for the desired DTOL profile
+            page for the DTOL profile
       :align: center
       :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/samples/accept-reject-samples/ui/samples-accept-reject-pointer-to-samples-link-icon-for-dtol-profile.png
       :class: with-shadow with-border
@@ -473,7 +473,7 @@ following the steps below:
 
    .. figure:: /assets/images/samples/accept-reject-samples/ui/samples-accept-reject-pointer-to-samples-link-icon-for-erga-profile.png
       :alt: Pointer to 'Samples' page link on the 'Accept or Reject Samples'
-            page for the desired ERGA profile
+            page for the ERGA profile
       :align: center
       :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/samples/accept-reject-samples/ui/samples-accept-reject-pointer-to-samples-link-icon-for-erga-profile.png
       :class: with-shadow with-border
@@ -543,9 +543,9 @@ the steps below:
 .. hint::
 
    To download submitted permits for samples within the **Accepted Samples**
-   tab, ``CTRL + Click`` the desired sample record(s) then, click the
-   |download-permits-button2| button to download permit(s) submitted for
-   the selected record(s).
+   tab, ``CTRL + Click`` the sample records then, click the
+   |download-permits-button2| button to download permits submitted for
+   the selected records.
 
 
 #. Navigate to the **Accept or Reject Samples** page.
@@ -553,30 +553,27 @@ the steps below:
    See :ref:`accessing-accept-reject-samples-page` section for
    guidance on how to access the **Accept or Reject Samples** page.
 
-#. Select the sample record(s) that you would like to download the permits for.
+#. Select the sample records that you would like to download the permits for.
 
-   Then, click the |download-permits-button2| button to download permit(s)
-   submitted for the selected sample record(s).
+   Then, click the |download-permits-button2| button to download permits.
 
-#. If any permit submission(s) exist for the selected sample record(s), the
-   permits will be automatically downloaded for the selected sample record(s).
+#. If permits exist, they are downloaded automatically.
 
    .. hint::
 
       Permits are downloaded as a ``.zip`` file
 
-   If no permits were submitted for the selected sample record(s), a message is
-   displayed in the popup dialogue indicating such as shown below:
+   If no permits exist, a message is displayed indicating such as shown below:
 
    .. figure:: /assets/images/samples/accept-reject-samples/modals/samples-accept-reject-download-permits-dialogue-with-no-permits-exist-message.png
       :alt: No permits exist message in popup dialogue for selected sample
-            record(s)
+            records
       :align: center
       :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/samples/accept-reject-samples/modals/samples-accept-reject-download-permits-dialogue-with-no-permits-exist-message.png
       :class: with-shadow with-border
 
       **Accept or Reject Samples page: Popup dialogue displaying message, 'No
-      permits exist for selected sample record(s)'**
+      permits exist for selected sample records'**
 
 
 .. raw:: html
@@ -589,26 +586,26 @@ View Submitted Images
 ----------------------
 
 If you have been assigned as a **sample manager**, you can view the images
-submitted for submitted sample(s) on the
+submitted on the
 `Accept or Reject Samples page <accept-reject-samples-page_>`__ by following
 the steps below:
 
 .. hint::
 
    To view submitted images for samples within the **Accepted Samples** tab,
-   ``CTRL + Click`` the desired sample record(s) then, click the
-   |view-images-button2| button to view image(s) submitted for the selected
-   record(s).
+   ``CTRL + Click`` the sample records then, click the
+   |view-images-button2| button to view images submitted for the selected
+   records.
 
 #. Navigate to the **Accept or Reject Samples** page.
 
    See :ref:`accessing-accept-reject-samples-page` section for
    guidance on how to access the **Accept or Reject Samples** page.
 
-#. Select the sample record(s) that you would like to view images for.
+#. Select the sample records that you would like to view images for.
 
-   Then, click the |view-images-button2| button to view image(s) submitted for
-   the selected sample record(s).
+   Then, click the |view-images-button2| button to view images submitted for
+   the selected sample records.
 
    .. figure:: /assets/images/samples/accept-reject-samples/ui/samples-accept-reject-pointer-to-view-images-button.png
       :alt: 'Accept or Reject Samples' page
@@ -622,9 +619,9 @@ the steps below:
 
       <br>
 
-#. If any image submission(s) exist for the selected sample record(s), a popup
-   dialogue will be displayed with the image(s) submitted for the selected
-   sample record(s) as shown below:
+#. If any image submissions exist, a popup
+   dialogue will be displayed with the images submitted for the selected
+   sample records as shown below:
 
    .. hint::
 
@@ -632,13 +629,13 @@ the steps below:
 
    .. figure:: /assets/images/samples/accept-reject-samples/ui/samples-accept-reject-view-images-dialogue-with-images-displayed.png
       :alt: View images popup dialogue with images displayed for selected sample
-            record(s)
+            records
       :align: center
       :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/samples/accept-reject-samples/ui/samples-accept-reject-view-images-dialogue-with-images-displayed.png
       :class: with-shadow with-border
 
       **Accept or Reject Samples page: Popup dialogue displaying submitted
-      image(s) for selected sample record(s)**
+      images for selected sample records**
 
    .. raw:: html
 
@@ -646,18 +643,17 @@ the steps below:
 
    .. centered:: **OR**
 
-   If no images were submitted for the selected sample record(s), a message is
-   displayed in the popup dialogue indicating such as shown below:
+   If no images were submitted, a message is displayed indicating such as shown below:
 
    .. figure:: /assets/images/samples/accept-reject-samples/ui/samples-accept-reject-view-images-dialogue-with-no-images-exist-message.png
       :alt: No images exist message in popup dialogue for selected sample
-            record(s)
+            records
       :align: center
       :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/samples/accept-reject-samples/ui/samples-accept-reject-view-images-dialogue-with-no-images-exist-message.png
       :class: with-shadow with-border
 
       **Accept or Reject Samples page: Popup dialogue displaying message, 'No
-      images exist for selected sample record(s)'**
+      images exist for selected sample records'**
 
 .. raw:: html
 
@@ -708,7 +704,7 @@ manifest on behalf of a manifest submitter [#f2]_:
 
    .. figure:: /assets/images/samples/accept-reject-samples/ui/samples-accept-reject-pointer-to-samples-link-icon-for-dtol-profile.png
       :alt: Pointer to 'Samples' page link on the 'Accept or Reject Samples'
-            page for the desired DTOL profile
+            page for the DTOL profile
       :align: center
       :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/samples/accept-reject-samples/ui/samples-accept-reject-pointer-to-samples-link-icon-for-dtol-profile.png
       :class: with-shadow with-border
@@ -722,7 +718,7 @@ manifest on behalf of a manifest submitter [#f2]_:
 
    .. figure:: /assets/images/samples/accept-reject-samples/ui/samples-accept-reject-pointer-to-samples-link-icon-for-erga-profile.png
       :alt: Pointer to 'Samples' page link on the 'Accept or Reject Samples'
-            page for the desired ERGA profile
+            page for the ERGA profile
       :align: center
       :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/samples/accept-reject-samples/ui/samples-accept-reject-pointer-to-samples-link-icon-for-erga-profile.png
       :class: with-shadow with-border

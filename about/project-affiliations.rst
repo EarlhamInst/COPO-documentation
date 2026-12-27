@@ -10,7 +10,7 @@ Supported Projects
      profile types or projects. In a Tree of Life profile, they are called
      Tree of Life (ToL) [#f1]_ projects.
 
-   * Secondary projects, also called subprojects or child projects, are part
+   * Secondary projects are called subprojects or child projects and are part
      of a research study. In COPO, they are referred to as associated profile
      types or associated projects. In a Tree of Life profile, they are called
      associated :abbr:`ToL (Tree of Life)` projects.
@@ -29,7 +29,7 @@ Primary Projects
    * Darwin Tree of Life Environmental Samples (DToL_ENV)
    * European Reference Genome Atlas (ERGA) [#f4]_
 
-ASG, DToL and ERGA are Tree of Life projects.
+**Note**: ASG, DToL and ERGA are Tree of Life projects.
 
 .. _associated-projects:
 

@@ -3,11 +3,7 @@
 Files
 -----
 
-.. tip::
-
-   To read the entire answer to a :abbr:`FAQ (Frequently Asked Question)`,
-   click the arrow icon (|collapsible-item-arrow|) below any question to
-   expand or collapse it.
+.. include:: /help/shared/faq-view-tip.inc
 
 .. raw:: html
 
@@ -37,7 +33,7 @@ Why am I unable to upload additional data files?
       The total **maximum** file size that can be uploaded from your local
       (computer) system is around **2 GB**. If you have a file larger than 2
       GB or have multiple files whose combined total size exceeds 2 GB, please
-      :ref:`submit the file(s) via the terminal
+      :ref:`submit the files via the terminal
       <files-submission-via-terminal>`.
 
    If you cannot upload new files to COPO on the **Files** page, it is likely

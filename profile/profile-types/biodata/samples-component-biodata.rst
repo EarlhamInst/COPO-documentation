@@ -59,7 +59,7 @@ Related Topics
    * :ref:`Barcoding data <barcoding-submissions>`
    * :ref:`Files <files>`
    * :ref:`Reads <reads>`
-   * :ref:`Sequence annotations <sequence-annotations>`
+   * :ref:`Annotations <annotations>`
 
 ..
     Images declaration

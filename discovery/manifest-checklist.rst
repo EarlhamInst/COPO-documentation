@@ -517,7 +517,7 @@ Image Manifest Checklists
            - Tree of Life metadata
            - Spatial transcriptomics via Fluorescence In Situ Hybridisation
              (FISH), with metadata based on the Tree of Life (ToL)
-             initiative’s goals to explore the origins and diversity of life
+             initiative's goals to explore the origins and diversity of life
              through advanced genomic technologies.
            - --
 

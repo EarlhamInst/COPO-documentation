@@ -3,11 +3,7 @@
 Permits
 -------
 
-.. tip::
-
-   To read the entire answer to a :abbr:`FAQ (Frequently Asked Question)`,
-   click the arrow icon (|collapsible-item-arrow|) below any question to
-   expand or collapse it.
+.. include:: /help/shared/faq-view-tip.inc
 
 .. raw:: html
 
@@ -22,8 +18,8 @@ How can I view or download my uploaded permits?
 
       <br>
 
-  Yes, permits can be retrieved and downloaded by selecting the desired sample
-  record(s) on the **Samples** page
+  Yes, permits can be retrieved and downloaded by selecting the sample
+  records on the **Samples** page
 
   Then, clicking the |download-permits-button1| button on the page.
 
@@ -33,7 +29,7 @@ How can I view or download my uploaded permits?
 
 .. _faq-permits-error-uploading-multiple-permits-separately:
 
-Why can’t I upload permits consecutively?
+Why can't I upload permits consecutively?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. collapse::   Click to view answer

@@ -3,11 +3,7 @@
 Errors & Solutions
 ------------------
 
-.. tip::
-
-   To read the entire answer to a :abbr:`FAQ (Frequently Asked Question)`,
-   click the arrow icon (|collapsible-item-arrow|) below any question to
-   expand or collapse it.
+.. include:: /help/shared/faq-view-tip.inc
 
 .. raw:: html
 
@@ -42,13 +38,13 @@ Invalid date in column
    format.
 
       *   Depending on the column, valid date formats may include options such
-      *   as ``YYYY-MM-DD``, ``YYYY-MM``, ``YYYY``,
+          as ``YYYY-MM-DD``, ``YYYY-MM``, ``YYYY``,
           ``NOT_COLLECTED`` or ``NOT_PROVIDED``. The error message shown will
           display the valid options for the specific
           column.
 
       *  A date-time value is provided but with a space separator (e.g.
-      *  ``2025-05-01 14:30:00``) instead of a
+         ``2025-05-01 14:30:00``) instead of
          a date-time format with a **T** separator (e.g.
          ``2025-05-01T14:30:00``).
 

@@ -3,7 +3,7 @@ cff-version: 1.2.0
 title: "Collaborative OPen Omics (COPO) Project Documentation"
 abstract: |
  Collaborative OPen Omics (COPO) is a metadata brokering platform that helps scientists describe and share
- research objects like reads, samples and images) using community-approved vocabularies. It supports Findable,
+ research objects like reads, samples and images using community-approved vocabularies. It supports Findable,
  Accessible, Interoperable, Reusable (FAIR) data principles and integrates with public repositories.
 
  This open-source documentation offers clear guidance on installing, configuring, and using COPO for managing and

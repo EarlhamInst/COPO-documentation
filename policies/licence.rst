@@ -15,7 +15,7 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 "Licence" shall mean the terms and conditions for use, reproduction and
 distribution as defined by Sections 1 through 9 of this document.
 
-"Licensor" shall mean the copyright owner or entity authorized by the copyright
+"Licensor" shall mean the copyright owner or entity authorised by the copyright
 owner that is granting the Licence.
 
 "Legal Entity" shall mean the union of the acting entity and all other entities
@@ -52,7 +52,7 @@ name) to the interfaces of, the Work and Derivative Works thereof.
 version of the Work and any modifications or additions to that Work or
 Derivative Works thereof, that is intentionally submitted to Licensor for
 inclusion in the Work by the copyright owner or by an individual or Legal
-Entity authorized to submit on behalf of the copyright owner. For the purposes
+Entity authorised to submit on behalf of the copyright owner. For the purposes
 of this definition, "submitted" means any form of electronic, verbal, or
 written communication sent to the Licensor or its representatives, including
 but not limited to communication on electronic mailing lists, source code
@@ -83,7 +83,7 @@ incorporated within the Work.
 3. patent litigation against any entity (including a cross-claim or
 3. counterclaim in a lawsuit) alleging that the Work or a Contribution
 3. incorporated within the Work constitutes direct or contributory patent
-3. infringement, then any patent licenses granted to You under this Licence for
+3. infringement, then any patent licences granted to You under this Licence for
 3. that Work shall terminate as of the date such litigation is filed.
 
 4. Redistribution. You may reproduce and distribute copies of the Work or
@@ -178,7 +178,7 @@ file or class name and description of purpose be included on the
 same "printed page" as the copyright notice for easier
 identification within third-party archives.
 
-Copyright 2014-2026, Collaborative OPen Omics (COPO)
+Copyright 2014-2027, Collaborative OPen Omics (COPO)
 
 Licensed under the Apache Licence, Version 2.0 (the "Licence");
 you may not use this file except in compliance with the Licence.

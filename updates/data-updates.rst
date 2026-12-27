@@ -6,7 +6,7 @@ Updating Submitted Data
 
 Updates follow the same process as the initial submission. The process is
 described in the **Data Submissions** section (in the sidebar on the left-hand
-side of the page). Click the desired submission type for instructions.
+side of the page). Click a submission type for instructions.
 
 Data is updated by **uploading an amended manifest** or
 **updated spreadsheet file** to the **same profile** that was initially used
@@ -28,7 +28,7 @@ Click it to apply the changes.
    * Upload the amended manifest to a new profile
    * Delete a profile that already has data associated with it
    * Include new data on an amended manifest and then upload it. New data cannot
-     be combined with existing data on a manifest, they must be be on separate spreadsheets.
+     be combined with existing data on a manifest, they must be on separate spreadsheets.
 
 Refer to the relevant sections below for restrictions and guidelines regarding
 updating specific types of submitted data. Click |collapsible-item-arrow| to
@@ -79,7 +79,7 @@ expand a section.
 
      Once **assemblies** have been submitted, they cannot be updated.
 
-.. _update-notes-sequence-annotations:
+.. _update-notes-annotations:
 
 * .. collapse:: Sequence Annotations
 
@@ -147,7 +147,7 @@ Related Topics
    * :ref:`Resolving Errors during Reads Update <faq-reads-update-errors>`
    * :ref:`assemblies`
    * :ref:`single-cell-submissions`
-   * :ref:`sequence-annotations`
+   * :ref:`annotations`
    * :ref:`barcoding-submissions`
    * :ref:`image-submission`
    * :ref:`permits-submission`

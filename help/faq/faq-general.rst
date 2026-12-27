@@ -3,11 +3,7 @@
 General
 -------
 
-.. tip::
-
-   To read the entire answer to a :abbr:`FAQ (Frequently Asked Question)`,
-   click the arrow icon (|collapsible-item-arrow|) below any question to
-   expand or collapse it.
+.. include:: /help/shared/faq-view-tip.inc
 
 .. raw:: html
 
@@ -70,7 +66,7 @@ What data types can be submitted?
       :abbr:`DwC (Darwin Core)`,
       :abbr:`MIxS (Minimum Information about any, (x) Sequence)`,
       :abbr:`FAANG (Functional Annotation of Animal Genomes)`)
-    * :ref:`Sequence Annotations <sequence-annotations>` (e.g., GFF3, VCF)
+    * :ref:`Sequence Annotations <annotations>` (e.g., GFF3, VCF)
     * :ref:`Single-cell <single-cell-submissions>` (e.g. 10x Genomics,
       Smart-seq)
 
@@ -151,7 +147,7 @@ How can I check the status of my data submissions?
 
    <br>
 
-When was the COPO  project launched?
+When was the COPO project launched?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. collapse::   Click to view answer
@@ -164,7 +160,7 @@ When was the COPO  project launched?
    Biological Sciences Research Council
    (BBSRC) with the aim of improving open access to and management of data
    within plant research. It was known as
-   Collaborative Open Plant Omics at that time and is based at the The Genome
+   Collaborative Open Plant Omics at that time and is based at The Genome
    Analysis Centre (TGAC).
 
    Now, the project is known as Collaborative OPen Omics. It is based at the
@@ -272,7 +268,7 @@ Is there a COPO testing website?
    `<https://demo.copo-project.org>`__.
 
    Any data submitted via this testing site is not submitted to any public
-   repositories and is deleted after 24 hours.
+   repositories and is deleted periodically.
 
 .. raw:: html
 

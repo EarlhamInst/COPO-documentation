@@ -3,11 +3,7 @@
 Sample managers
 ---------------
 
-.. tip::
-
-   To read the entire answer to a :abbr:`FAQ (Frequently Asked Question)`,
-   click the arrow icon
-   (|collapsible-item-arrow|) below any question to expand or collapse it.
+.. include:: /help/shared/faq-view-tip.inc
 
 .. raw:: html
 
@@ -120,7 +116,7 @@ Can I download user-uploaded permits?
       <br>
 
    Yes, on the **Accept or Reject Samples** page, permits can be downloaded by
-   selecting the desired sample record(s) then, clicking the
+   selecting the sample records then, clicking the
    |download-permits-button2| button on the page.
 
    See :ref:`Downloading permits
@@ -141,7 +137,7 @@ How can I view user-uploaded images?
       <br>
 
    Yes, on the **Accept or Reject Samples** page, images can be viewed by
-   selecting the desired sample record(s) then, clicking the
+   selecting the sample records then, clicking the
    |view-images-button2| button on the page.
 
    See :ref:`Viewing images <image-submission-view-images-sample-managers>`
@@ -169,12 +165,12 @@ How can I view or accept samples from multiple sample manager manifest groups?
         to more than one sample manager manifest group.
 
       * If the *dtol* sample manager group dropdown menu option is selected,
-        both Aquatic Symbiosis Genomics (ASG) profiles and  Darwin Tree of
+        both Aquatic Symbiosis Genomics (ASG) profiles and Darwin Tree of
         Life (DToL) profiles will be displayed in the **All profiles** tab
         and/or **Profiles for My Sequencing Centre** the
         **Accept or Reject samples** page will be displayed (if any exists).
 
-   * Choose desired sample manager group from the manifest group dropdown menu.
+   * Choose the sample manager group from the manifest group dropdown menu.
 
    * Click the |accept-reject-samples-navigation-button| button to accept or
      reject samples.

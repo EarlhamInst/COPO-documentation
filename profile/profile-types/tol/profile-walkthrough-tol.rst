@@ -4,7 +4,7 @@ Tree of Life Profile
 --------------------
 
 Tree of Life (ToL) profile [#f1]_ is a work profile that is used to submit
-research objects [#f2]_ such as barcoding data, sequence annotations and
+research objects [#f2]_ such as barcoding data, annotations and
 other data.
 
 See the :ref:`components <tol-profile-components>` section below for the types
@@ -49,7 +49,7 @@ type.
 .. important::
 
    If the profile type or project you need is not shown in the dropdown menu,
-   please :email:`contact the COPO team <ei.copo@earlham.ac.uk>`  and
+   please :email:`contact the COPO team <ei.copo@earlham.ac.uk>` and
    specify the profile group you would like access to. Once access is granted,
    the profile type will appear in the dropdown menu alongside the default
    Biodata profile type.
@@ -94,11 +94,13 @@ Provide the following details for the new profile:
 Title and Description
 """""""""""""""""""""
 
-Both title and description are mandatory information.
+Fields identified as **REQUIRED** are mandatory form fields.
+
+Both title and description fields must be at least 20 characters long.
 
 Meaningful field values are recommended in the form boxes because the
-information will appear in submissions of the research objects associated with
-the profile, in public remote repositories.
+information will appear in submissions of the research objects
+associated with the profile in public repositories.
 
 .. figure:: /assets/images/profiles/ui/profile-add-profile-form-title-description.png
    :alt: Provide profile title and description on add profile form
@@ -182,7 +184,7 @@ Select Sequencing Centre (if applicable)
 Input Locus Tag (if applicable)
 """""""""""""""""""""""""""""""
 
-   If applicable, enter a  locus tag [#f5]_ in the form box. Refer to the
+   If applicable, enter a locus tag [#f5]_ in the form box. Refer to the
    :ref:`How can I assign a locus tag to assemblies
    <faq-assemblies-submission-locus-tag-assignment>`
    :abbr:`FAQ (Frequently Asked Question)` for guidelines.
@@ -247,7 +249,7 @@ The following component types are available:
       * :ref:`Samples <samples-submission>`
       * :ref:`Reads <reads>`
       * :ref:`Assembly <assemblies>`
-      * :ref:`Sequence annotations <sequence-annotations>`
+      * :ref:`Annotations <annotations>`
       * :ref:`Barcoding data <barcoding-submissions>`
       * :ref:`Accessions <accessions>`
 

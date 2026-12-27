@@ -63,17 +63,17 @@ Information collected
 * Operating system
 * Browser
 * First name, last name and username after you sign into the service with your
-* ORCid credentials
+  ORCid credentials
 * Email address (after you input it in the dialogue shown after a first-time
-* access to the service)
+  access to the service)
 * Date and time when a profile record and manifests are created or updated
 * Metadata submitted. Metadata is the essential information about when, where,
-* how and why data has been collected.
+  how and why data has been collected.
   It can relate to research elements like samples, assemblies, sequencing
   annotations, barcoding, experiments,
   reads or runs
 * If you contact us via email, we may receive additional information about you
-* such as the contents of the message
+  such as the contents of the message
   and/or attachments you may send us and any other information you may choose
   to provide
 
@@ -81,16 +81,16 @@ Usage of information collected
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * To utilise Google Fonts, an interactive web directory via Cascading Style
-* Sheets (CSS), which is embedded in the
+  Sheets (CSS), which is embedded in the
   service
 * To provide the user access to the service
 * To answer support request sent by the user
 * To monitor errors and exceptions that may occur during metadata submission
 * To register your email address with your COPO user account and to submit your
-* email address to public repositories
+  email address to public repositories
   after manifest submissions
 * To send email notifications when submitted samples have been accepted or
-* rejected by a sample manager
+  rejected by a sample manager
 
 .. raw:: html
 
@@ -104,7 +104,7 @@ Your information is shared and stored in the following ways:
 
 * Authorised COPO team developers
 * Public metadata repositories that COPO relies on to provide the service. They
-* are:
+  are:
 
   * `BioImage Archive (BIA) <https://www.ebi.ac.uk/bioimage-archive>`__
   * ENA [#f1]_
@@ -119,7 +119,7 @@ Data Retention
 ----------------
 
 * Any personal data (name and email address) and metadata obtained from you
-* will be retained as long as the service is
+  will be retained as long as the service is
   live, even if you stop using the service
 * COPO omits your email address, ORCID identifier (iD) and name from the
   `COPO Application Programming Interface (API) <https://copo-
@@ -129,7 +129,7 @@ Data Retention
   records as a metadata submitter.
 
 * Access to the web and security logs containing personal data are restricted
-* to the relevant COPO team developers
+  to the relevant COPO team developers
 
 .. raw:: html
 
@@ -159,7 +159,7 @@ on the
 Information Commissioner's Office's (ICO's) website:
 
 *   **Your right of access** - You have the right to ask us for copies of your
-*   personal information. You can request
+    personal information. You can request
     other information such as details about where we get personal information
     from and who we share personal information
     with. There are some exemptions which means you may not receive all the
@@ -170,42 +170,42 @@ Information Commissioner's Office's (ICO's) website:
     rights/#roa>`__.
 
 *   **Your right to rectification** - You have the right to ask us to correct
-*   or delete personal information you think
+    or delete personal information you think
     is inaccurate or incomplete. `You can read more about this right on the ICO
     website <https://ico.org.uk/for-organisations/advice-for-small-
     organisations/create-your-own-privacy-notice/your-data-protection-
     rights/#rtr>`__.
 
 *   **Your right to erasure** - You have the right to ask us to delete your
-*   personal information.
+    personal information.
     `You can read more about this right on the ICO website
     <https://ico.org.uk/for-organisations/advice-for-small-
     organisations/create-your-own-privacy-notice/your-data-protection-
     rights/#rte>`__.
 
 *   **Your right to restriction of processing** - You have the right to ask us
-*   to limit how we can use your personal
+    to limit how we can use your personal
     information. `You can read more about this right on the ICO website
     <https://ico.org.uk/for-organisations/advice-for-small-
     organisations/create-your-own-privacy-notice/your-data-protection-
     rights/#rtrop>`__.
 
 *   **Your right to object to processing** - You have the right to object to
-*   the processing of your personal data.
+    the processing of your personal data.
     `You can read more about this right on the ICO website
     <https://ico.org.uk/for-organisations/advice-for-small-
     organisations/create-your-own-privacy-notice/your-data-protection-
     rights/#rto>`__.
 
 *   **Your right to data portability** - You have the right to ask that we
-*   transfer the personal information you gave
+    transfer the personal information you gave
     us to another organisation, or to you. `You can read more about this right
     on the ICO website <https://ico.org.uk/for-organisations/advice-for-small-
     organisations/create-your-own-privacy-notice/your-data-protection-
     rights/#rtdp>`__.
 
 *   **Your right to withdraw consent** – If we use consent as our lawful basis
-*   you have the right to withdraw your
+    you have the right to withdraw your
     consent at any time. `You can read more about this right on the ICO website
     <https://ico.org.uk/for-organisations/advice-for-small-
     organisations/create-your-own-privacy-notice/your-data-protection-
@@ -213,10 +213,10 @@ Information Commissioner's Office's (ICO's) website:
     Please note that some rights may not apply in all situations. If we cannot
     comply with your request, we will explain
     why and inform you of your right to complain to the Information
-    Commissioner’s Office if you are not satisfied with
+    Commissioner's Office if you are not satisfied with
     our response.
 
-For more information about your rights, visit the ICO’s website:
+For more information about your rights, visit the ICO's website:
 `https://ico.org.uk/for-the-public <https://ico.org.uk/for-the-public>`__.
 If you make a request, we must respond to you without undue delay and in any
 event within one month.

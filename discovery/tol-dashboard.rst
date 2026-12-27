@@ -87,7 +87,7 @@ facilitates search faceting as well as data discovery of the results.
 Tree of Life Inspection by Genome Acquisition Lab
 -------------------------------------------------
 
-A `ToL inspection by GAL <tol-inspect-by-gal-page_>`__  analyses the sample
+A `ToL inspection by GAL <tol-inspect-by-gal-page_>`__ analyses the sample
 metadata by Genome Acquisition Labs (GALs) [#f2]_ based on their taxonomy.
 
 .. figure:: /assets/images/tol-inspection/ui/tol-inspection-by-gal-web-page.png

@@ -36,7 +36,7 @@ Glossary
    :abbr:`BGE (Biodiversity Genomics Europe)`
      The `Biodiversity Genomics Europe (BGE) project
      <https://biodiversitygenomics.eu/>`__ undertakes a comprehensive
-     application of genomic science to biodiversity research  will drive
+     application of genomic science to biodiversity research will drive
      fundamental advances in conservation science
      and policy.
 
@@ -60,7 +60,7 @@ Glossary
      profile because it is not associated
      with any of the projects that COPO supports.
 
-     Examples include samples, reads, assemblies, sequence annotations, single-
+     Examples include samples, reads, assemblies, annotations, single-
      cell and images.
 
      See :ref:`biodata-profile-components` for more information.
@@ -164,7 +164,7 @@ Glossary
      EI supports several projects including
      :abbr:`COPO (Collaborative OPen Omics)` project.
 
-     EI is is one of four `Norwich BioScience Institutes (NBI)
+     EI is one of four `Norwich BioScience Institutes (NBI)
      <https://www.nbi.ac.uk>`__ international centres
      that is based in the Norwich Research Park in Eastern England. It is also
      one of eight institutes that receive
@@ -175,7 +175,7 @@ Glossary
 
      The other :abbr:`NBI (Norwich BioScience Institutes)` centres are `John
      Innes Centre (JIC) <https://jic.ac.uk/>`__,
-     `Sainsbury Laboratory (TSL) <https://www.tsl.ac.uk/>`__  and `Quadram
+     `Sainsbury Laboratory (TSL) <https://www.tsl.ac.uk/>`__ and `Quadram
      Institute Bioscience (QIB) <https://quadram.ac.uk>`__.
 
    :abbr:`EMBL (European Molecular Biology Laboratory)`
@@ -255,7 +255,7 @@ Glossary
    Manifest
      A :abbr:`csv (comma-separated values)` file or spreadsheet that contains
      metadata
-     regarding a research object such as samples, reads, sequence annotations,
+     regarding a research object such as samples, reads, annotations,
      single-cell, images and barcoding to be
      uploaded to COPO and submitted to public repositories.
 
@@ -277,7 +277,7 @@ Glossary
      datasets in a way that allows automated search, query and retrieval.
 
    :abbr:`MIT (Massachusetts Institute of Technology)` licence
-     A permissive free software license from the Massachusetts Institute of
+     A permissive free software licence from the Massachusetts Institute of
      Technology that has limited
      restriction on the reuse of software.
 
@@ -392,7 +392,7 @@ Glossary
      :abbr:`COPO (Collaborative OPen Omics)`. Single-cell experiments use omics
      approaches such as genomics,
      transcriptomics, proteomics and metabolomics to isolate, analyse and
-     profile individual cells in order to
+     profile individual cells to
      understand cellular heterogeneity, gene expression and metabolic
      activities.
 

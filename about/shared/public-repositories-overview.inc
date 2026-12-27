@@ -26,6 +26,8 @@ Supported repositories include:
 
       * - Submission type
         - Public repository
+      * - Annotations
+        - ENA (including both sequence annotations and decoupled annotations)
       * - Assemblies
         - ENA
       * - Barcoding (also known as Tagged sequences)
@@ -38,13 +40,14 @@ Supported repositories include:
           * :abbr:`BIA (BioImage Archive)` for sample images and REMBI images
             (forthcoming)
       * - Reads
-        - ENA
+        - * ENA
+             * including data files under Biodata profiles - ``Read 1 File``, ``Read 2 File``, ``File Name``, ``GFF3 File Name``
+             * including data files under :abbr:`ToL (Tree of Life)` profiles - ``File name``
       * - Samples
         - ENA
-      * - Sequence Annotations
-        - ENA
       * - Single-cell
-        - ENA, Zenodo
+        - * ENA for data files - ``Read 1 File``, ``Read 2 File``
+          * Zenodo for data files - ``Analysis Derived Data File``, ``Index 1 File``, ``Index 2 File``, ``Whitelist Barcode File``, ``File Name``
 
 .. _overview-public-repositories-submission-control:
 
@@ -52,7 +55,7 @@ Greater Control Over Your Metadata Submissions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Data uploads that you make in COPO can be submitted to your
-individual account in a public repository, such as European Nucleotide Archive
+individual account in a public repository such as European Nucleotide Archive
 (ENA), if you have one. This gives you greater control over your submissions,
 allowing you to update metadata and still share your submissions with the
 wider scientific community.
@@ -86,9 +89,9 @@ The following data can be submitted to your individual ENA Webin account:
 - :ref:`Assemblies <assemblies>`
 - :ref:`Barcoding data <barcoding-submissions>`
 - :ref:`Reads <reads>`
-- :ref:`Samples <samples-submission-biodata>` (under Biodata profiles)
-- :ref:`Single-cell data <single-cell-submissions>` (under Biodata profiles)
-- :ref:`Sequence Annotations <sequence-annotations>`
+- :ref:`Samples <samples-submission-biodata>`
+- :ref:`Single-cell data <single-cell-submissions>`
+- :ref:`Annotations <annotations>`
 
 .. tip::
 
@@ -139,7 +142,7 @@ The following data can be submitted to your individual ENA Webin account:
       top of the table as |submit-record-button| or |submit-record-button-ena|.
 
       A dialogue will appear prompting you to enter your ENA Webin username and password or use the default COPO
-      ENA Webin  account to submit your data.
+      ENA Webin account to submit your data.
 
       ..  figure:: /assets/images/repository-submissions/ena/modals/ena-webin-credentials-form-dialogue.png
           :alt: A dialogue prompting for your ENA Webin credentials

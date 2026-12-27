@@ -3,11 +3,7 @@
 Profiles
 --------
 
-.. tip::
-
-   To read the entire answer to a :abbr:`FAQ (Frequently Asked Question)`,
-   click the arrow icon (|collapsible-item-arrow|) below any question to
-   expand or collapse it.
+.. include:: /help/shared/faq-view-tip.inc
 
 .. raw:: html
 
@@ -111,7 +107,7 @@ How do I know what type of profile I am using?
 
    <br>
 
-How can I submit research objects to another user’s profile?
+How can I submit research objects to another user's profile?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. collapse:: Click to view answer
@@ -121,7 +117,7 @@ How can I submit research objects to another user’s profile?
       <br>
 
    See :ref:`sharing-profiles` section for more information about sharing your
-   profile, creating groups or submitting research objects to another user’s
+   profile, creating groups or submitting research objects to another user's
    profile.
 
 .. raw:: html
@@ -238,7 +234,7 @@ How do I view details of a profile I created?
 
       * **Release Status** (if applicable)
       * **Release Date** (if applicable)
-      * **Associated Profile Type(s)**
+      * **Associated Profile Types**
       * **Sequencing Centre**
 
    ..  figure:: /assets/images/profiles/ui/profile-view-more-details-button-with-popup-displayed.png
@@ -259,9 +255,8 @@ How do I view details of a profile I created?
 How do I quickly return to the top of the page after loading multiple profiles?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-On the **Work profiles** page, scroll upwards or click the
-|navigate-to-top-button| button located at the bottom-right corner of the page
-to quickly return to the top of the page.
+On the **Work profiles** page, scroll upwards to quickly return to the top
+of the page.
 
 .. raw:: html
 
@@ -487,10 +482,6 @@ What happens when a profile is updated?
 
 .. |collapsible-item-arrow| image:: /assets/images/icons/arrow-right.png
    :height: 2ex
-   :class: no-scaled-link
-
-.. |navigate-to-top-button| image:: /assets/images/buttons/navigate-to-top-button.png
-   :height: 4ex
    :class: no-scaled-link
 
 .. |view-more-details-profile-button| image:: /assets/images/profiles/buttons/profile-view-more-button.png

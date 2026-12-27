@@ -3,11 +3,7 @@
 Samples
 -------
 
-.. tip::
-
-   To read the entire answer to a :abbr:`FAQ (Frequently Asked Question)`,
-   click the arrow icon (|collapsible-item-arrow|) below any question to
-   expand or collapse it.
+.. include:: /help/shared/faq-view-tip.inc
 
 .. raw:: html
 
@@ -15,7 +11,7 @@ Samples
 
 .. _faq-samples-update-successful-validation-but-no-finish-or-confirm-button:
 
-Why is the ‘Finish’ or ‘Confirm’ button missing after manifest upload?
+Why is the 'Finish' or 'Confirm' button missing after manifest upload?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. collapse:: Click to view answer
@@ -26,7 +22,7 @@ Why is the ‘Finish’ or ‘Confirm’ button missing after manifest upload?
 
    This issue occurs because in the manifest uploaded, one or more of the
    permit required fields or columns is set to ``Y``. This means that permit
-   files are required for the sample(s) within the manifest.
+   files are required for the samples within the manifest.
 
    **Resolution**: Upload the permit files using the |upload-permits-button|
    button first then,
@@ -60,7 +56,7 @@ How do I update submitted samples?
       * If the manifest requires permits, the permits **must** also be
         reuploaded so that the samples' updates can be processed.
 
-   * The desired value(s) will be updated once the field value is not a
+   * The values will be updated once the field value is not a
      compliance field [#f1]_. See the :ref:`sample-update-notes` section for
      information about which field values can be updated.
 
@@ -281,23 +277,23 @@ Which types of genomic metadata submissions can be made?
 
    .. note::
 
-      Data files related to your desired genomic metadata submission type must
+      Data files related to your genomic metadata submission type must
       be uploaded via the Files page before
       submission.
 
       See the :ref:`files` section for more information.
 
    The following are types of genomic metadata submissions that can be made in
-   COPO. Please click the desired link to
+   COPO. Please click the link to
    view more information about each submission type.
 
    * :ref:`Reads <reads>`
    * :ref:`Assemblies <assemblies>`
-   * :ref:`Sequence annotations <sequence-annotations>`
+   * :ref:`Annotations <annotations>`
 
    Genomic metadata submissions can be made via the following methods:
 
-   * Under a :ref:`Biodata profile <profile-walkthrough-biodata>` -  this
+   * Under a :ref:`Biodata profile <profile-walkthrough-biodata>` - this
      method is applicable if the genomic data to be submitted is not associated
      with any particular project brokered by COPO.
 
@@ -315,13 +311,13 @@ Which types of genomic metadata submissions can be made?
       * :ref:`barcoding-submissions`
       * :ref:`faq-reads` :abbr:`FAQ (Frequently Asked Question)`
       * :ref:`faq-assemblies` :abbr:`FAQ (Frequently Asked Question)`
-      * :ref:`faq-sequence-annotations` :abbr:`FAQ (Frequently Asked Question)`
+      * :ref:`faq-annotations` :abbr:`FAQ (Frequently Asked Question)`
 
 .. raw:: html
 
    <br>
 
-Why does the ‘PROXY_TISSUE_VOUCHER_ID_FOR_BIOBANKING’ error appear?
+Why does the 'PROXY_TISSUE_VOUCHER_ID_FOR_BIOBANKING' error appear?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. collapse:: Click to view answer
@@ -397,7 +393,7 @@ How do you submit sample metadata so that it appears in public repositories?
             <br>
 
          * Request to be added to a manifest group associated with your
-           desired project by sending an email to the COPO team at
+           project by sending an email to the COPO team at
            :email:`ei.copo@earlham.ac.uk <ei.copo@earlham.ac.uk>`
 
            .. hint::
@@ -406,13 +402,13 @@ How do you submit sample metadata so that it appears in public repositories?
               COPO-brokered projects.
 
          * Complete a manifest which is a spreadsheet containing metadata for
-           the desired project.
+           the project.
 
            If you do not have a blank manifest for the project, you can refer
            to the :ref:`manifest-templates` section for guidance on
            downloading one to record the metadata.
 
-   #. Log into the COPO website then, you’ll be navigated to the
+   #. Log into the COPO website then, you'll be navigated to the
       **Work profiles** page
 
       * Refer to the :ref:`overview-accessing-copo-website` section for
@@ -453,7 +449,7 @@ How do you submit sample metadata so that it appears in public repositories?
 
       .. note::
 
-         Choose the desired type of submission listed in that section to be
+         Choose the type of submission listed in that section to be
          directed to the page for submitting
          the manifest of that type.
 
@@ -464,11 +460,11 @@ How do you submit sample metadata so that it appears in public repositories?
 
         If you encounter errors that you are unable resolve, we are happy to
         assist. Contact the :email:`COPO team <ei.copo@earlham.ac.uk>`
-        detailing the issue(s) encountered.
+        detailing the issues encountered.
 
         If you encounter warnings, they are just informational and will not
         prevent the upload process from proceeding,
-        as long as there are  no errors. Once there are no errors related to
+        as long as there are no errors. Once there are no errors related to
         the field and you are satisfied with the
         value, the upload process will continue when you click the
         |finish-button| button if it is the first time you are uploading the
@@ -537,7 +533,7 @@ How do you submit sample metadata so that it appears in public repositories?
 
       * If you intend to submit other types of metadata in COPO such as
         :ref:`assemblies <assemblies>`,
-        :ref:`sequence annotations <sequence-annotations>`, :ref:`barcoding
+        :ref:`annotations <annotations>`, :ref:`barcoding
         manifests <barcoding-submissions>`
         and :ref:`reads <reads>` submissions and would like to make the
         submitted metadata available in public
@@ -607,7 +603,7 @@ How is genomic metadata linked to samples and shared publicly?
       appropriate option -
       |assembly-component-button| button, |barcoding-manifest-component-button|
       button, |reads-component-button| button
-      or |sequence-annotations-component-button| to navigate to the relevant
+      or |annotations-component-button| to navigate to the relevant
       page.
 
    .. seealso::
@@ -634,8 +630,8 @@ Why am I seeing multiple errors after uploading a sample manifest?
 
       <br>
 
-  These *Invalid column* errors are likely due to the uploaded manifest not
-  matching the desired sample type.
+  These *Invalid column* or **Field not found** errors are likely due
+  to the uploaded manifest not matching the sample type.
 
   * **Samples uploaded to a Biodata profile** - please ensure that the correct
     sample type is selected from the
@@ -716,7 +712,7 @@ Why am I seeing multiple errors after uploading a sample manifest?
    :height: 4ex
    :class: no-scaled-link
 
-.. |sequence-annotations-component-button| image:: /assets/images/sequence-annotations/buttons/components-sequence-annotations-button.png
+.. |annotations-component-button| image:: /assets/images/annotations/buttons/components-annotations-button.png
    :height: 4ex
    :class: no-scaled-link
 

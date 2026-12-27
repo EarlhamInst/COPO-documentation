@@ -1,21 +1,21 @@
 ====================
-Profile Types Legend
+Profile Type Legend
 ====================
 
-The **Profile types** legend [#f1]_ is displayed at the right of the
+The **PROFILE TYPES** legend [#f1]_ is displayed at the top of the
 **Work profiles** page. It displays the acronym as well as the corresponding
-profile type colour for each profile that has been created.
+colour for each profile type that has been created.
 
 .. hint::
 
    Hover over the |info-icon| icon located beside the profile type acronym in
-   the **Profile types** legend, the backronym for the profile type will be
+   the **PROFILE TYPES** legend, the backronym for the profile type will be
    displayed.
 
 ..  figure:: /assets/images/profiles/ui/profile-types-legend.png
     :alt: Profile Types Legend
     :align: center
-    :height: 50ex
+    :height: 250px
     :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/profiles/ui/profile-types-legend.png
     :class: with-shadow with-border
 
@@ -26,7 +26,7 @@ profile type colour for each profile that has been created.
 
    <br>
 
-.. list-table:: Explanation of Profile Types Legend
+.. list-table:: Explanation of profile type legend
    :width: 100%
    :align: center
    :header-rows: 1
@@ -52,7 +52,7 @@ profile type colour for each profile that has been created.
    * - Teal |teal-circle|
      - GENOMICS
      - Genomics
-   * - Orange |orange-circle|
+   * - Grey |grey-circle|
      - SHARED
      - Shared With Me
 
@@ -78,6 +78,10 @@ profile type colour for each profile that has been created.
    :class: no-scaled-link
 
 .. |green-circle| image:: /assets/images/icons/circle-green.png
+   :height: 4ex
+   :class: no-scaled-link
+
+.. |grey-circle| image:: /assets/images/icons/circle-grey.png
    :height: 4ex
    :class: no-scaled-link
 

@@ -3,7 +3,7 @@
 Choosing a Profile
 ==================
 
-COPO supports multiple profile types, each tailored to specific data
+COPO supports multiple profile types that are tailored to specific data
 submission requirements.
 
 Here is a list of profiles that can be created:
@@ -11,8 +11,8 @@ Here is a list of profiles that can be created:
 .. toctree::
    :maxdepth: 1
 
-   profile-types/biodata/profile-walkthrough-biodata
-   profile-types/tol/profile-walkthrough-tol
+   Biodata <profile-types/biodata/profile-walkthrough-biodata>
+   Tree of Life <profile-types/tol/profile-walkthrough-tol>
 
 .. raw:: html
 

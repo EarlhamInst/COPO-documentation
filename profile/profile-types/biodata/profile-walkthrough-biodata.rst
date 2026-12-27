@@ -53,12 +53,13 @@ Steps to Create a Biodata Profile
 
     .. hint::
 
-      Both profile **Title** and profile **Description** are mandatory form
-      fields.
+       - Fields identified as **REQUIRED** are mandatory form fields.
 
-      Meaningful field values are recommended in the form boxes because the
-      information will appear in submissions of the research objects
-      associated with the profile, in public remote repositories.
+       - Both title and description fields must be at least 20 characters long.
+
+       - Meaningful field values are recommended in the form boxes because the
+         information will appear in submissions of the research objects
+         associated with the profile in public repositories.
 
     .. figure:: /assets/images/profiles/modals/profile-add-profile-form-dialogue-biodata.png
       :alt: Add profile form

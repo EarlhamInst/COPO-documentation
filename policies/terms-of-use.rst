@@ -30,7 +30,7 @@ Terms of Use
   access the service. Through the use of Google Fonts, the website performance
   is optimised and is displayed more beautiful.
 
-  Even though our service self-host Google Fonts on some pages in order to
+  Even though our service self-host Google Fonts on some pages to
   eliminate violating General Data Protection Regulation (GDPR), there are
   other pages in our service that do not. By using the service, you consent
   for the service to use your IP address so that it can load the Google Fonts

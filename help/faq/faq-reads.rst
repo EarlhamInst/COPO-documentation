@@ -3,11 +3,7 @@
 Reads
 -----
 
-.. tip::
-
-   To read the entire answer to a :abbr:`FAQ (Frequently Asked Question)`,
-   click the arrow icon (|collapsible-item-arrow|) below any question to
-   expand or collapse it.
+.. include:: /help/shared/faq-view-tip.inc
 
 .. raw:: html
 
@@ -96,7 +92,7 @@ What causes errors during reads updates?
       both refer to a spreadsheet.
 
    Errors occur due to several reasons. An error message will be displayed
-   detailing the issue(s) encountered and potential resolution(s). If you are
+   detailing the issues encountered and potential resolutions. If you are
    uncertain how to proceed, please contact the
    :email:`COPO team <ei.copo@earlham.ac.uk>`.
 
@@ -407,7 +403,7 @@ What do the library-related field values mean?
            - Restriction site associated DNA marker.
          * - Ribo-Seq
            - Ribosome profiling (also named ribosome footprinting) that uses
-             specialized messenger RNA (mRNA) sequencing to determine which
+             specialised messenger RNA (mRNA) sequencing to determine which
              mRNAs are being actively translated. It produces a
              "global snapshot" of all the ribosomes active in a cell at a
              particular moment, known as a translatome.

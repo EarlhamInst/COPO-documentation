@@ -3,11 +3,7 @@
 Assemblies
 ----------
 
-.. tip::
-
-   To read the entire answer to a :abbr:`FAQ (Frequently Asked Question)`,
-   click the arrow icon (|collapsible-item-arrow|) below any question to
-   expand or collapse it.
+.. include:: /help/shared/faq-view-tip.inc
 
 .. raw:: html
 
@@ -96,10 +92,10 @@ What should I select from the SAMPLE dropdown in the "Add Assembly" form?
      **sraAccession**, follow the format, ``ERSXXXXXXXX``.
 
   * The **SAMPLE** dropdown menu in the **Add Assembly** form will display the
-    sraAccession(s) that are associated with samples that have been submitted
+    sraAccessions that are associated with samples that have been submitted
     in COPO.
 
-  * The sraAccession will be displayed in the **sraAccession** column in any
+  * The sraAccessions will be displayed in the **sraAccession** column in any
     data table that is associated with the profile and samples. In terms of
     assembly submission, the sraAccession will be displayed in the data table
     on the **Reads** page (once reads have been submitted).
@@ -110,7 +106,7 @@ What should I select from the SAMPLE dropdown in the "Add Assembly" form?
 
 .. _faq-assemblies-simultaneous-submission:
 
-Are assemblies and sequence annotations submitted together?
+Are assemblies and annotations submitted together?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. collapse::  Click to view answer
@@ -119,18 +115,18 @@ Are assemblies and sequence annotations submitted together?
 
       <br>
 
-   No, assemblies and sequence annotations are submitted separately in COPO.
+   No, assemblies and annotations are submitted separately in COPO.
 
    It is possible that the notion of `simultaneous submission` arises from the
-   use of the :abbr:`EMBL (and sequence annotations submitted at the)` flat
+   use of the :abbr:`EMBL (and annotations submitted at the)` flat
    file format, which combines both annotated assemblies and sequence
    annotations. This may lead to the impression of a simultaneous submission.
 
-   If you are submitting sequence annotations directly to the
+   If you are submitting annotations directly to the
    :abbr:`ENA (European Nucleotide Archive)`, EMBL files must be used, as
    they include both assemblies and annotations together.
 
-   On the other hand, sequence annotations can be submitted separately to ENA
+   On the other hand, annotations can be submitted separately to ENA
    if your data files are in formats such as ``.gff`` or ``.fasta``.
 
    .. note::

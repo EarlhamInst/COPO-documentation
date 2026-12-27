@@ -3,15 +3,13 @@
 Images
 ------
 
-.. tip::
-
-   To read the entire answer to a :abbr:`FAQ (Frequently Asked Question)`,
-   click the arrow icon (|collapsible-item-arrow|) below any question to
-   expand or collapse it.
+.. include:: /help/shared/faq-view-tip.inc
 
 .. raw:: html
 
   <hr>
+
+.. _faq-images-submission-types:
 
 Which types of image data can be submitted?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -101,9 +99,9 @@ What factors can cause errors when uploading images?
         **Upload Sample Spreadsheet** dialogue. The
         max total image size should be no more than 2GB.
 
-      * Images can only be submitted via a ToL [#f1]_ profile. Please see:
-        :ref:`Steps to Create a Tree of Life Profile <profile-walkthrough-tol>`
-        for guidance.
+      * See: :ref:`Which types of image data can be submitted?
+        <faq-images-submission-types>` :abbr:`FAQ (Frequently Asked Question)`
+        for the types of image data submissions that are supported.
 
       * The file name of sample images must be named as
         ``{Specimen_ID}-{n}.[jpg|png]`` where ``{n}`` is the image number,
@@ -120,7 +118,7 @@ What factors can cause errors when uploading images?
       manifest is uploaded, allowing you to add images in the same session.
 
    Errors occur due to several reasons. An error message will be displayed
-   detailing the issue(s) encountered and potential resolution(s). If you are
+   detailing the issues encountered and potential resolutions. If you are
    uncertain how to proceed, please contact the
    :email:`COPO team <ei.copo@earlham.ac.uk>`.
 
@@ -128,7 +126,7 @@ What factors can cause errors when uploading images?
    limited to:
 
       * Uploading images where the total size of the images exceeds **2GB**
-      * (the maximum allowable file size) may
+        (the maximum allowable file size) may
         result in errors.
 
         Common web browser error messages include ``Error 0: error`` though the
@@ -143,10 +141,6 @@ What factors can cause errors when uploading images?
 .. raw:: html
 
    <br><hr>
-
-.. rubric:: Footnotes
-
-.. [#f1] See term: :term:`Compliance field`
 
 ..
     Images declaration

@@ -29,7 +29,7 @@ Our Standards
 Examples of behaviour that contributes to a positive environment for our
 community include:
 
-* Demonstrating empathy and kindness toward other people
+* Demonstrating empathy and kindness towards other people
 * Being respectful of differing opinions, viewpoints and experiences
 * Giving and gracefully accepting constructive feedback
 * Accepting responsibility and apologising to those affected by our mistakes,
@@ -76,7 +76,7 @@ Scope
 
 This Code of Conduct applies within all community spaces and also applies when
 an individual is officially representing the community in public spaces.
-Examples of representing our community include using an official e-mail
+Examples of representing our community include using an official email
 address,
 posting via an official social media account, or acting as an appointed
 representative at an online or offline event.
@@ -151,8 +151,8 @@ Violating these terms may lead to a permanent ban.
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 **Community Impact**: Demonstrating a pattern of violation of community
-standards, including sustained inappropriate behaviour,  harassment of an
-individual, or aggression toward or disparagement of classes of individuals.
+standards, including sustained inappropriate behaviour, harassment of an
+individual, or aggression towards or disparagement of classes of individuals.
 
 **Consequence**: A permanent ban from any sort of public interaction within
 the community.

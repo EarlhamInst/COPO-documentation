@@ -1,9 +1,9 @@
 .. _fair-data-principles:
 
-COPO’s Approach to FAIR Data
+COPO's Approach to FAIR Data
 ============================
 
-:term:`Findable, Accessible, Interoperable and Reusable (FAIR)<FAIR>`  data
+:term:`Findable, Accessible, Interoperable and Reusable (FAIR)<FAIR>` data
 enables data consumers (people or machines) to find, aggregate and analyse
 data that would otherwise be private or invisible, building on the existing
 web of linked data.

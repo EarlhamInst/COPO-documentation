@@ -12,7 +12,7 @@ This is done by creating a group, adding the profile to the group,
 and assigning the users with whom you want to share the profile.
 
 Examples of research objects are samples, experiment, runs, reads, assemblies
-and sequence annotations.
+and annotations.
 
 .. hint::
 
@@ -28,7 +28,7 @@ and sequence annotations.
    profile has permission to do so.
 
 In general, the **sharer** shall create a profile, create a group, add the
-profile to be shared to the created group then, add the COPO user(s) to the
+profile to be shared to the created group then, add the COPO users to the
 created group.
 
 Thereafter, the shared profile shall appear on the **Work profiles** page of

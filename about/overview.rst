@@ -4,12 +4,12 @@
 Overview
 =========
 
-Collaborative OPen Omics (COPO) is a web platform used researchers and data
+Collaborative OPen Omics (COPO) is a web platform used by researchers and data
 generators to describe the data generated from their research such as samples,
 reads, images and processed data, using community-approved metadata and
 vocabularies [#f1]_. As a metadata broker, COPO uses
 :abbr:`FAIR (Findable, Accessible, Interoperable and Reusable)`-compliant
-[#f2]_ metadata to ensure that the data are findable, accessible,
+[#f2]_ metadata to ensure that the data is findable, accessible,
 interoperable and reusable.
 
 The COPO project is developed by a team of Research Software Engineers at the
@@ -29,16 +29,9 @@ Stay informed about the project by visiting the `News page <news-page_>`__.
 .. note::
 
    The COPO website requires cookies, fonts and the limited processing of your
-   personal data in order to function well. By using the website you are
+   personal data to function well. By using the website you are
    consenting to this. To find out more information, please see our
    :ref:`privacy-notice` and :ref:`terms-of-use`.
-
-.. raw:: html
-
-   <hr>
-
-.. include:: /about/public-repositories-overview.inc
-
 
 .. raw:: html
 
@@ -49,10 +42,10 @@ Stay informed about the project by visiting the `News page <news-page_>`__.
 Accessing COPO
 --------------
 
-COPO can be accessed in two modes: Production and Demo. An ORCID iD is
-required to access the them.
+COPO can be accessed in two modes: Production and Demonstration. An ORCID iD is
+required to access both.
 
-Use the `live website <https://copo-project.org/copo>`__  to access production
+Use the `live website <https://copo-project.org/copo>`__ to access the production
 mode or the `demo website <https://demo.copo-project.org/copo>`__ to access
 demo mode.
 
@@ -62,7 +55,7 @@ demo mode.
    final repository.
 
    **Demo mode** is for testing only; data submitted here is not sent to the
-   final repository and is deleted periodically.
+   final repository and is deleted after 7 days.
 
 .. hint::
 
@@ -102,11 +95,12 @@ Alternatively, click ``Try Demo`` button to access the demo mode.
    :align: center
    :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/ui/orcid-sign-in-form-web-page.png
    :class: with-shadow with-border
+   :height: 500px
 
-   **Enter your Orcid login credentials or click** ``Register now`` **to sign-
-   up for an ORCID account**
+   **Enter your Orcid login credentials or click** ``Register now`` **to sign-up for 
+   an ORCID account**
 
-If the login is successful, a redirection is made to the **Work profiles**
+If the login is successful, a redirection occurs to the **Work profiles**
 page. Refer to the :ref:`profile-types` section for the next steps.
 
 .. raw:: html
@@ -135,6 +129,13 @@ Refer to the :ref:`profile-types` section for the next steps.
    :class: with-shadow with-border
 
    **Email address prompt shown after logging in for the first time**
+
+.. raw:: html
+
+   <hr>
+
+.. include:: /about/shared/public-repositories-overview.inc
+
 
 .. raw:: html
 
