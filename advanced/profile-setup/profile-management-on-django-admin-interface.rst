@@ -138,7 +138,7 @@ Editing data
 Deleting data
 ~~~~~~~~~~~~~
 
-* In the list view, select the checkbox next to the item(s) that you would
+* In the list view, select the checkbox next to the items that you would
   like to delete.
 * Select ``Delete selected item`` from the action dropdown menu and click
   ``Go``.

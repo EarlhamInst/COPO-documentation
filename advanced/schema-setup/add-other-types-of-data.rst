@@ -43,7 +43,7 @@ spreadsheet or checklist [#f3]_.
         * - components
           - This worksheet lists the name and label of each component
             used in the ``data`` worksheet. The component name is indicated
-            by the  ``component_name`` column in the ``data`` worksheet.
+            by the ``component_name`` column in the ``data`` worksheet.
             Components are also regarded as worksheets which group related
             fields together.
 
@@ -242,7 +242,7 @@ With a new checklist type
         of the new data type and match the key (i.e. namespace) that was
         added in the ``standards`` worksheet.
 
-        Similarly, the suffix of the key should match a key in
+        Similarly, the suffix of the key should match a key
         in the ``technologies`` worksheet relevant to your new data type.
         In this example, it is ``_sc_rnaseq`` which represents Single-cell
         RNA Sequencing.
@@ -315,7 +315,7 @@ With a new checklist type
        ```version_xx`` column.
 
      - Terms that have other namespace prefixes in the ``namespace_prefix``
-       column  like ``dwc``, ``dcterms``, ``mixs``, ``faang``, ``tol``,
+       column like ``dwc``, ``dcterms``, ``mixs``, ``faang``, ``tol``,
        and ``schema.org`` can be optional or mandatory for your new data
        type and as such should be marked as ``O`` or ``M`` accordingly or
        left blank if irrelevant.
@@ -536,7 +536,7 @@ Update schema file version (optional)
 If you've made significant changes to the data structure of a main schema
 spreadsheet file, it is recommended to increment the existing version number
 to reflect the changes made or add the path of the new schema file to the
-``COPO_SCHEMA_URL`` list in the `data.py <copo-settings-file_>`__ file
+``COPO_SCHEMA_URL`` dictionary in the `data.py <copo-settings-file_>`__ file
 located in the ``src/main_config/settings`` directory of the project of the
 `COPO-production GitHub repository <copo-github-repository_>`__.
 
@@ -554,18 +554,18 @@ located in the ``src/main_config/settings`` directory of the project of the
    ...
 
    MANIFEST_VERSION =  {
-      "ASG": "2.5",
-      "DTOL": "2.5",
-      "DTOLENV": "2.4",
-      "DTOL_EI": "2.4",
-      "ERGA": "2.5.1",
-      "DTOL_BARCODE": "",
+      'ASG': '2.5',
+      'DTOL': '2.5',
+      'DTOLENV': '2.4',
+      'DTOL_EI': '2.4',
+      'ERGA': '2.5.1',
+      'DTOL_BARCODE': '',
       # Update the version number of existing schemas
-      "COPO_SINGLE_CELL": "0.4",
-      "COPO_IMAGE_REMBI": "0.1",
-      "COPO_IMAGE_STX_FISH": "0.1",
-      "COPO_READ": "0.1",
-      "EI_EDP": "0.1",
+      'COPO_SINGLE_CELL': '0.5',
+      'COPO_IMAGE_REMBI': '0.1',
+      'COPO_IMAGE_STX_FISH': '0.1',
+      'COPO_READ': '0.2',
+      'EI_EDP': '0.1',
       # OR...Add schema name and version number for your new data type here
       # "<data-type-schema-name>": "<version-number>",
    }
@@ -573,19 +573,42 @@ located in the ``src/main_config/settings`` directory of the project of the
    ...
 
 .. code-block:: python
-   :caption: Extend the SINGLE_CELL_SCHEMAS_URL list in data.py
+   :caption: Extend the COPO_SCHEMA_URL dictionary in data.py
 
    ...
 
-   SINGLE_CELL_SCHEMAS_URL = [
-      "COPO_SINGLE_CELL": f"https://github.com/EarlhamInst/COPO-schemas/raw/refs/heads/main/single_cell/singlecell_schema_main_v{MANIFEST_VERSION['COPO_SINGLE_CELL']}.xlsx",
-      "COPO_IMAGE_REMBI": f"https://github.com/EarlhamInst/COPO-schemas/raw/refs/heads/main/images/rembi_image_schema_main_v{MANIFEST_VERSION['COPO_IMAGE_REMBI']}.xlsx",
-      "COPO_IMAGE_STX_FISH": f"https://github.com/EarlhamInst/COPO-schemas/raw/refs/heads/main/images/stx_fish_image_schema_main_v{MANIFEST_VERSION['COPO_IMAGE_STX_FISH']}.xlsx",
-      "COPO_READ": f"https://github.com/EarlhamInst/COPO-schemas/raw/refs/heads/main/reads/reads_schema_main_v{MANIFEST_VERSION['COPO_READ']}.xlsx",
-      "EI_EDP": f"https://github.com/EarlhamInst/COPO-schemas/raw/refs/heads/main/edp/edp_schema_main_v{MANIFEST_VERSION['EI_EDP']}.xlsx",
+   def _copo_schema(schema_name, path, **options):
+      version = MANIFEST_VERSION[schema_name]
+      return {
+         'url': f'{COPO_SCHEMAS_REPOSITORY_URL}/{path}_v{version}.xlsx',
+         'version': version,
+         **options,
+      }
+
+   COPO_SCHEMA_URL = {
+      'COPO_SINGLE_CELL': _copo_schema(
+         'COPO_SINGLE_CELL',
+         'single_cell/singlecell_schema_main',
+         api_manifest_type='single_cell',
+      ),
+      'COPO_IMAGE_REMBI': _copo_schema(
+         'COPO_IMAGE_REMBI',
+         'images/rembi/rembi_image_schema_main',
+         api_manifest_type='rembi_images',
+      ),
+      'COPO_IMAGE_STX_FISH': _copo_schema(
+         'COPO_IMAGE_STX_FISH',
+         'images/stx_fish/stx_fish_image_schema_main',
+         api_manifest_type='stx_fish_images',
+      ),
+      'COPO_READ': _copo_schema(
+         'COPO_READ', 'reads/reads_schema_main', api_manifest_type='copo_read'
+      ),
+      # EDP manifests are not listed by the API
+      'EI_EDP': _copo_schema('EI_EDP', 'edp/edp_schema_main', in_api=False),
       # Add the path to your spreadsheet file here
-      # e.g. "https://raw.githubusercontent.com/EarlhamInst/COPO-schemas/raw/refs/heads/main/<folder-name>/<data-type-name>_schema_main_v{MANIFEST_VERSION['<data-type-schema-name>']}.xlsx"
-   ]
+      # e.g. '<data-type-schema-name>': _copo_schema('<data-type-schema-name>', '<folder-name>/<data-type-name>_schema_main', api_manifest_type='<api-manifest-type>'),
+   }
 
    ...
 
@@ -602,7 +625,7 @@ Persist added data to COPO
 Now that the data structure has been amended and the new data type has been
 added to the spreadsheet file in the
 `COPO-schemas GitHub repository <copo-schemas-directory_>`__,
-the following steps guide how to persist added data type(s) to the COPO
+the following steps guide how to persist added data types to the COPO
 website so that they are available as a dropdown menu option and the new data
 is available within the downloaded spreadsheet file for the respective
 checklist type.
@@ -642,19 +665,17 @@ image.
 .. code-block:: console
    :caption: Execute the Celery command to insert and update the new data in COPO
 
-   celery -A src call src.apps.copo_single_cell_submission.tasks.update_singlecell_schema
+   celery -A src call src.apps.copo_core.tasks.update_manifest_schemas
 
-This command calls the **update_singlecell_schema** Celery job defined in the
-`src/celery.py <copo-celery-file_>`__ file, which in turn calls the
-**update_singlecell_schema** Celery task defined in the
-`src/apps/copo_single_cell_submission/tasks.py
-<copo-single-cell-schemas-tasks-file_>`__ file.
+This command calls the **update_manifest_schemas** Celery task defined in the
+`src/apps/copo_core/tasks.py <copo-core-tasks-file_>`__ file. The task is also
+scheduled in the `src/celery.py <copo-celery-file_>`__ file.
 
-The **updateSchemas** function in the
-`src/apps/copo_single_cell_submission/utils/SingleCellSchemasHandler.py
-<copo-single-cell-schemas-handler-file_>`__ file is then called and is
-responsible for parsing the spreadsheet file from the GitHub repository,
-updating the system's database and by extension the website with the new data.
+The **update_all_schemas** function in the
+`common/schemas/schema_handlers/update.py <copo-schemas-update-file_>`__ file
+is then called and is responsible for loading each spreadsheet file listed in
+``COPO_SCHEMA_URL`` from the GitHub repository, updating the system's database
+and by extension the website with the new data.
 
 To verify that the new data type has been added, navigate to the
 :ref:`Single-cell submission page <single-cell-submissions>` under a
@@ -710,6 +731,6 @@ Related sections
 .. _copo-schemas-directory: https://github.com/EarlhamInst/COPO-schemas
 .. _copo-settings-file: https://raw.githubusercontent.com/EarlhamInst/COPO-production/refs/heads/main/src/main_config/settings/data.py
 .. _copo-single-cell-schema-directory: https://github.com/EarlhamInst/COPO-schemas/tree/main/single_cell
-.. _copo-single-cell-schemas-handler-file: https://raw.githubusercontent.com/EarlhamInst/COPO-production/refs/heads/main/src/apps/copo_single_cell_submission/utils/SingleCellSchemasHandler.py
-.. _copo-single-cell-schemas-tasks-file: https://raw.githubusercontent.com/EarlhamInst/COPO-production/refs/heads/main/src/apps/copo_single_cell_submission/tasks.py
+.. _copo-schemas-update-file: https://raw.githubusercontent.com/EarlhamInst/COPO-production/refs/heads/main/common/schemas/schema_handlers/update.py
+.. _copo-core-tasks-file: https://raw.githubusercontent.com/EarlhamInst/COPO-production/refs/heads/main/src/apps/copo_core/tasks.py
 .. _edp-schema-directory: https://github.com/EarlhamInst/COPO-schemas/tree/main/edp

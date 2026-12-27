@@ -90,11 +90,18 @@ absolute file path of the XML file created in Step 1 to the
 
    ...
 
+   COPO_SCHEMAS_REPOSITORY_URL = (
+      'https://github.com/EarlhamInst/COPO-schemas/raw/refs/heads/main'
+   )
+
+   # To load a local file, use its relative path to the project root directory
+   # e.g. 'sample_checklist_dwc.xml'
    COPO_SAMPLE_CHECKLIST_URL = [
-      "https://raw.githubusercontent.com/EarlhamInst/COPO-schemas/refs/heads/main/samples/sample_checklist_dwc.xml",
-      "https://raw.githubusercontent.com/EarlhamInst/COPO-schemas/refs/heads/main/samples/sample_checklist_faang.xml",
+      f'{COPO_SCHEMAS_REPOSITORY_URL}/samples/sample_checklist_dwc.xml',
+      f'{COPO_SCHEMAS_REPOSITORY_URL}/samples/sample_checklist_faang.xml',
+      f'{COPO_SCHEMAS_REPOSITORY_URL}/samples/sample_checklist_faang_mouse_brain.xml',
       # Add the path to your XML file here
-      # e.g. "https://raw.githubusercontent.com/EarlhamInst/COPO-schemas/refs/heads/main/samples/sample_checklist_your_sample_type.xml"
+      # e.g. f'{COPO_SCHEMAS_REPOSITORY_URL}/samples/sample_checklist_your_sample_type.xml',
    ]
 
    ...

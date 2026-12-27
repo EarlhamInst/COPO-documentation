@@ -36,7 +36,7 @@ The PostgreSQL table **ProfileType** consists of the following fields:
       **Examples**: ``biodata``, ``dtol``, ``asg``, ``erga`` etc.
 
 * ``description`` (String):
-     A detailed description of the profile type.  It provides a comprehensive
+     A detailed description of the profile type. It provides a comprehensive
      understanding of what the profile type represents and its scope.
 
      **Examples**:

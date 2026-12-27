@@ -17,7 +17,7 @@ Component Database Table Structure
 Each component that make up a profile has specific settings and
 functionalities that contribute to the profile's overall purpose.
 
-The PostgresSQL table **Component** consists of the following fields:
+The PostgreSQL table **Component** consists of the following fields:
 
 * ``id`` (Integer): The unique identifier for the component
 * ``name`` (String): The name of the component
@@ -46,22 +46,24 @@ The PostgresSQL table **Component** consists of the following fields:
 
    .. code-block:: console
 
-       id |         name         | title                   | widget_icon      | widget_colour | widget_icon_class   | table_id                  | reverse_url                                               | subtitle            | button_label           | schema_name         | base_component
-      ----+----------------------+-------------------------+------------------+---------------+---------------------+---------------------------+-----------------------------------------------------------+---------------------+------------------------+---------------------+---------------
-        1 | accessions           | Accessions              | sitemap          | pink          | fa fa-sitemap       | accessions_table          | copo_accession:copo_accessions                            |                     | View Accessions        |                     |
-        2 | accessions_schema    | Accessions              | sitemap          | pink          | fa fa-sitemap       | accessions_schema_table   | copo_accessions_schema:copo_accessions_schema             | #component_subtitle | View Accessions        |                     |
-        3 | assembly             | Assembly                | puzzle piece     | violet        | fa fa-puzzle-piece  | assembly_table            | copo_assembly_submission:copo_assembly                    |                     |                        |                     |
-        4 | files                | Data files              | file             | blue          | fa fa-file          | files_table               | copo_file:copo_files                                      |                     |                        |                     |
-        5 | general_sample       | Samples                 | filter           | olive         | fa fa-filter        | sample_table              | copo_sample:copo_general_samples                          | #component_subtitle | Manage Sample metadata |                     |
-        6 | images_rembi         | General                 | image            | coral-pink    | fa fa-image         | singlecell_table          | copo_single_cell_submission:copo_singlecell               | #component_subtitle |                        | COPO_IMAGE_REMBI    | singlecell
-        7 | images_stx_fish      | Spatial Transcriptomics | image            | terra-cotta   | fa fa-image         | singlecell_table          | copo_single_cell_submission:copo_singlecell               | #component_subtitle |                        | COPO_IMAGE_STX_FISH | singlecell
-        8 | profile              | Work profiles           |                  |               |                     | copo_profiles_table       |                                                           | #component_subtitle |                        |                     |
-        9 | read                 | Reads                   | dna              | orange        | fa fa-dna           | read_table                | copo_read_submission:copo_reads                           | #component_subtitle |                        |                     |
-       10 | reads_schema         | Reads                   | dna              | orange        | fa fa-dna           | singlecell_table          | copo_single_cell_submission:copo_singlecell               | #component_subtitle |                        | COPO_READ           | singlecell
-       11 | sample               | Samples                 | filter           | olive         | fa fa-filter        | sample_table              | copo_sample:copo_samples                                  |                     | Manage Sample metadata |                     |
-       12 | seqannotation        | Sequence annotations    | tag              | yellow        | fa fa-tag           | seqannotation_table       | copo_seq_annotation_submission:copo_seq_annotation        |                     |                        |                     |
-       13 | singlecell           | Single-cell             | bacterium        | green         | fa fa-bacterium     | singlecell_table          | copo_single_cell_submission:copo_singlecell               | #component_subtitle |                        | COPO_SINGLE_CELL    |
-       14 | taggedseq            | Barcoding manifests     | barcode          | red           | fa fa-barcode       | tagged_seq_table          | copo_barcoding_submission:copo_taggedseq                  | #component_subtitle |                        |                     |
+       id | name              | title                   | button_label    | widget_icon    | widget_colour | widget_icon_class    | material_icon | table_id                | reverse_url                                        | subtitle            | base_component    | schema_name         | upload_folder | show_count
+      ----+-------------------+-------------------------+-----------------+----------------+---------------+----------------------+---------------+-------------------------+----------------------------------------------------+---------------------+-------------------+---------------------+---------------+------------
+        1 | accessions        | Accessions              | Accessions      | database       | pink          | fa fa-database       | storage       | accessions_table        | copo_accession:copo_accessions                     |                     | accessions        |                     |               | f
+        2 | accessions_schema | Accessions              | Accessions      | database       | pink          | fa fa-database       | storage       | accessions_schema_table | copo_accessions_schema:copo_accessions_schema      | #component_subtitle | accessions_schema |                     |               | f
+        3 | assembly          | Assemblies              | Assemblies      | puzzle piece   | violet        | fa fa-layer-group    | layers        | assembly_table          | copo_assembly_submission:copo_assembly             |                     | assembly          |                     |               | t
+        4 | files             | Data files              | Data files      | file           | blue          | fa fa-folder-open    | folder_open   | files_table             | copo_file:copo_files                               |                     | files             |                     |               | t
+        5 | general_sample    | Samples                 | Samples         | lab            | olive         | fa fa-vial           | labs          | sample_table            | copo_sample:copo_general_samples                   | #component_subtitle | general_sample    |                     |               | t
+        6 | lims_integration  | LIMS integration        | LIMS            | clipboard list | grey          | fa fa-clipboard-list | lab_profile   | singlecell_table        | copo_schema_submission:copo_schema_component       | #component_subtitle | singlecell        | EI_EDP              | lims          | t
+        7 | profile           | Work profiles           | Work profiles   |                |               |                      |               | copo_profiles_table     |                                                    | #component_subtitle | profile           |                     |               | f
+        8 | read              | Reads                   | Reads           | dna            | orange        | fa fa-microscope     | genetics      | read_table              | copo_read_submission:copo_reads                    | #component_subtitle | read              |                     |               | t
+        9 | reads_schema      | Reads                   | Reads           | dna            | orange        | fa fa-microscope     | genetics      | singlecell_table        | copo_schema_submission:copo_schema_component       | #component_subtitle | singlecell        | COPO_READ           | read          | t
+       10 | rembi             | Images                  | Images          | image          | teal          | fa fa-images         | photo_library | singlecell_table        | copo_schema_submission:copo_schema_component       | #component_subtitle | singlecell        | COPO_IMAGE_REMBI    | images        | t
+       11 | sample            | Samples                 | Samples         | lab            | olive         | fa fa-vial           | labs          | sample_table            | copo_sample:copo_samples                           |                     | sample            |                     |               | t
+       12 | seqannotation     | Annotations             | Annotations     | tag            | yellow        | fa fa-file-lines     | edit_note     | seqannotation_table     | copo_seq_annotation_submission:copo_seq_annotation |                     | seqannotation     |                     |               | t
+       13 | singlecell        | Single-cell             | Single-cell     | microscope     | green         | fa fa-microscope     | microbiology  | singlecell_table        | copo_schema_submission:copo_schema_component       | #component_subtitle | singlecell        | COPO_SINGLE_CELL    | singlecell    | t
+       14 | stx_fish          | Spatial Transcriptomics | Spatial (image) | image          | violet        | fa fa-flask          | biotech       | singlecell_table        | copo_schema_submission:copo_schema_component       | #component_subtitle | singlecell        | COPO_IMAGE_STX_FISH | images        | t
+       15 | taggedseq         | Barcoding manifests     | Barcoding       | barcode        | red           | fa fa-barcode        | barcode       | tagged_seq_table        | copo_barcoding_submission:copo_taggedseq           | #component_subtitle | taggedseq         |                     |               | t
+
 
 .. raw:: html
 
@@ -113,7 +115,7 @@ The PostgresSQL table **Component** consists of the following fields:
          Biological samples, obtained as part of a project, are described and
          managed in this component.
 
-   * **seqannotation**: Sequence Annotations component
+   * **seqannotation**: Annotations component
 
          Specific features, in this component, are marked in a Deoxyribonucleic
          acid (DNA), Ribonucleic acid (RNA) or protein sequence with
@@ -149,7 +151,7 @@ Creation of Component
 
 .. seealso::
 
-   * :ref:`Django application structure <project-application-structure>`  for
+   * :ref:`Django application structure <project-application-structure>` for
      an snapshot of Django application's structure
 
 To create a component in the project, a Django application has to be created
@@ -179,7 +181,7 @@ used in the COPO project through the links provided below:
 * `Samples component Django application \
   <copo-github-samples-app_>`__ |external-link-icon|
 
-* `Sequence annotations component Django application \
+* `Annotations component Django application \
   <copo-github-sequence-annotation-app_>`__ |external-link-icon|
 
 Other Django applications created in the COPO project can be found in the
@@ -216,7 +218,7 @@ Other Django applications created in the COPO project can be found in the
 
 .. code-block:: bash
    :caption: Create a css folder inside the static folder in the app directory
-             to store  CSS files
+             to store CSS files
 
    mkdir myapp/static/myapp/css
    cd myapp/static/myapp/css
@@ -262,14 +264,22 @@ Other Django applications created in the COPO project can be found in the
              directory
 
    from django.shortcuts import render
-   from .models import ProfileType, Component
+   from .models import Component, ProfileType, RecordActionButton
 
    def index(request):
        profile_type_models = ProfileType.objects.all()
        component_models = Component.objects.all()
+       record_action_button_models = RecordActionButton.objects.all()
 
-       return render(request, 'myapp/index.html', {'profile_type_def':
-       profile_type_models, 'component_def': component_models})
+       return render(
+           request,
+           'myapp/component.html',
+           {
+               'profile_type_def': profile_type_models,
+               'component_def': component_models,
+               'record_action_button_def': record_action_button_models,
+           },
+       )
 
 .. raw:: html
 
@@ -293,7 +303,7 @@ Create the following files in the application directory:
   section for more information.
 
 * ``models.py`` - to define database models. See the :ref:`Defining Django
-  models <django-model-definition>` section    for more information.
+  models <django-model-definition>` section for more information.
 
 * ``tests.py`` - to write tests for the Django application.
 
@@ -348,7 +358,7 @@ Visualisation of Created Component
       * |samples-component-button|
       * |reads-component-button|
       * |assembly-component-button|
-      * |sequence-annotations-component-button|
+      * |annotations-component-button|
       * |barcoding-manifest-component-button|
       * |accessions-component-button|
 
@@ -415,7 +425,7 @@ Related Topics
 
          Research objects refer to files, reads, assemblies, samples,
          barcodes (also known as targeted sequences in European Nucleotide
-         Archive (ENA)) and sequence annotations.
+         Archive (ENA)) and annotations.
 
          Both Tree of Life (ToL) profile and Biodata profile are considered as
          *project* or *study* research objects.
@@ -468,7 +478,7 @@ Related Topics
    :height: 5.5ex
    :class: no-scaled-link
 
-.. |sequence-annotations-component-button| image:: /assets/images/sequence-annotations/buttons/components-sequence-annotations-button.png
+.. |annotations-component-button| image:: /assets/images/annotations/buttons/components-annotations-button.png
    :height: 5ex
    :class: no-scaled-link
 

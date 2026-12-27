@@ -1,29 +1,58 @@
 # myapp/views.py
+import jsonpickle
+import pandas as pd
+from django.http import HttpResponse
 from django.shortcuts import render
 from django.views import View
+
 from .models import TitleButton
-import pandas as pd
+
+# get_resolver() formats a value for display in the table. See the
+# COPO-production repository: common/utils/html_tags_utils.py
 from .utils import get_resolver
+
 
 class TitleButtonView(View):
     def get(self, request):
         my_models = TitleButton.objects.all()
-        return render(request, 'myapp/index.html', {'title_button_def': my_models})
+        return render(request, 'myapp/component.html', {'title_button_def': my_models})
+
+
+class DAComponent:
+    # Placeholder for the data access class. Your own version must also define
+    # get_collection_handle(), get_schema() and get_all_records_columns_server(),
+    # which generate_server_side_table_records() calls below.
+    # Full version (COPO-production repository): common/dal/copo_base_da.py
+    def __init__(self, profile_id=None, component=str(), subcomponent=str()):
+        self.profile_id = profile_id
+        self.component = component
+        self.subcomponent = subcomponent
+
+
 class BrokerVisuals:
+    # Shortened to the method needed to display a table of records.
+    # Full version (COPO-production repository): src/apps/copo_core/broker_da.py
     def __init__(self, **kwargs):
         self.param_dict = kwargs
-        self.component = self.param_dict.get("component", str())
+        # parameter "component"  = component#subcomponent
+        components = self.param_dict.get("component", str()).split("#")
+        self.component = components[0]
+        self.subcomponent = components[1] if len(components) > 1 else str()
+
         self.profile_id = self.param_dict.get("profile_id", str())
         self.user_id = self.param_dict.get("user_id", str())
         self.context = self.param_dict.get("context", dict())
         self.request_dict = self.param_dict.get("request_dict", dict())
-        self.da_object = self.param_dict.get("da_object", DAComponent(self.profile_id, self.component))
+        self.da_object = self.param_dict.get(
+            "da_object", DAComponent(self.profile_id, self.component, self.subcomponent)
+        )
 
     def do_server_side_table_data(self):
         self.context["component"] = self.component
-        request_dict = self.param_dict.get("request_dict", dict())
 
-        data = generate_server_side_table_records(self.profile_id, component=self.component, request=request_dict)
+        data = generate_server_side_table_records(
+            self.profile_id, da_object=self.da_object, request=self.request_dict
+        )
         self.context["draw"] = data["draw"]
         self.context["records_total"] = data["records_total"]
         self.context["records_filtered"] = data["records_filtered"]
@@ -31,34 +60,28 @@ class BrokerVisuals:
 
         return self.context
 
-class DAComponent:
-    def __init__(self, profile_id=None, component=str()):
-        self.profile_id = profile_id
-        self.component = component
+
 def visualize(request):
     context = dict()
 
     task = request.POST.get("task", str())
     profile_id = request.session.get("profile_id", str())
 
+    # The component is given as "component" or "component#subcomponent"
     component = request.POST.get("component", str())
-    da_object = DAComponent(profile_id=profile_id, component=request.POST.get("component", str()))
+    name, _, subcomponent = component.partition("#")
+    da_object = DAComponent(
+        profile_id=profile_id, component=name, subcomponent=subcomponent
+    )
 
-    if component in da_dict:
-        da_object = da_dict[component](profile_id=profile_id)
-
-    target_id = request.POST.get("target_id", None)
-
-    if component == "read" and target_id:
-        target_id = target_id.split("_")[0]
-
-    broker_visuals = BrokerVisuals(context=context,
-                                   profile_id=profile_id,
-                                   request=request,
-                                   user_id=request.user.id,
-                                   component=request.POST.get("component", str()),
-                                   target_id=target_id,
-                                   da_object=da_object)
+    broker_visuals = BrokerVisuals(
+        context=context,
+        profile_id=profile_id,
+        user_id=request.user.id,
+        component=component,
+        da_object=da_object,
+        request_dict=request.POST.dict(),
+    )
 
     task_dict = dict(server_side_table_data=broker_visuals.do_server_side_table_data)
 
@@ -67,6 +90,7 @@ def visualize(request):
 
     out = jsonpickle.encode(context, unpicklable=False)
     return HttpResponse(out, content_type='application/json')
+
 
 def get_not_deleted_flag():
     """

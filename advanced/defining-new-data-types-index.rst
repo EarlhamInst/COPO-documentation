@@ -8,4 +8,4 @@ Defining New Data Types
    :maxdepth: 2
 
    data-setup/add-sample-data-types
-   data-setup/add-other-types-of-data
+   schema-setup/add-other-types-of-data

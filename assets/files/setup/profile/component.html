@@ -1,7 +1,6 @@
 <!-- myapp/templates/myapp/component.html -->
 {% load static %}
 <!DOCTYPE html>
-<meta charset="utf-8">
 <html lang="en">
     <head>
         <meta charset="utf-8">
@@ -14,50 +13,99 @@
         <script src="{% static 'myapp/js/myapp.js' %}"></script>
 
         <script>
+            // Note: 'escapejs' escapes quotes and special characters in the Django variable.
+            // Backticks are used instead of single quotes + backslashes to handle
+            // multiline strings and embedded template logic safely.
+            const record_action_button_def = {
+            {% for button in record_action_button_def %}
+            {{ button.name }}: {
+                template: [
+                `<div class="tiny ui basic dtables-dbuttons {{ button.icon_colour }} button copo-dt copo-tooltip {% if 'submit' in button.action %}submit-btn{% endif %}"`,
+                ` data-container="body"`,
+                ` data-action="{{ button.action|escapejs }}"`,
+                ` data-error-message="{{ button.error_message|escapejs }}"`,
+                ` data-btntype="{{ button.type|escapejs }}"`,
+                ` {% if button.tour_id %} data-tour-id="{{ button.tour_id|escapejs }}"{% endif %}`,
+                ` title="{{ button.title|escapejs }}"`,
+                ` tabindex="0">`,
+                ` <i class="{{ button.icon_class|escapejs }}"></i>`,
+                ` <span class="action-label" style="padding-left: 3px;">{{ button.label|escapejs }}</span>`,
+                `</div>`
+                ].join(''),
+                action: '{{ button.action|escapejs }}',
+                title: '{{ button.title|escapejs }}',
+                label: '{{ button.label|escapejs }}',
+                icon_class: '{{ button.icon_class|escapejs }}'
+            }{% if not forloop.last %},{% endif %}
+            {% endfor %}
+            };
+
+
             const component_def = {
-              {% for component in component_def %}
+            {% for component in component_def %}
                 {{ component.name|lower }}:  {
-                  component: '{{ component.name }}',
-                  title: '{{ component.title }}',
-                  {% if component.subtitle %}
-                  subtitle: '{{ component.subtitle }}',
-                  {% endif %}
-                  iconClass: '{{ component.widget_icon_class }}',
-                  semanticIcon: '{{ component.widget_icon }}',
-                  buttons: [ {% for button in component.title_buttons.all %} '{{ button.name }}', {% endfor %} ],
-                  sidebarPanels: ['copo-sidebar-info'],
-                  colorClass: '{{ component.widget_colour_class }}',
-                  color: '{{ component.widget_colour }}',
-                  tableID: '{{ component.table_id }}',
-                  recordActions: [ {% for button in component.recordaction_buttons.all %} '{{ button.name }}', {% endfor %} ],
-                  url: "{% if component.reverse_url %}{% url component.reverse_url profile_id='999' %}{% endif %}",
+                component: '{{ component.base_component }}',
+                title: '{{ component.title|default:"" }}',
+                {% if component.subtitle %}
+                    subtitle: '{{ component.subtitle }}',
+                {% endif %}
+                {% if  component.group_name %}
+                    groupName: '{{ component.group_name }}',
+                {% endif %}
+                buttonLabel: '{{ component.button_label|default:"" }}',
+                schema_name: '{{ component.schema_name }}',
+                tableID: '{{ component.table_id }}',
+                url: "{% if component.schema_name %}{% url 'copo_schema_submission:copo_schema_component' profile_id='999' ui_component=component.name %}{% elif component.reverse_url %}{% url component.reverse_url  profile_id='999' ui_component=component.name %}{% endif %}",
+                semanticIcon: '{{ component.widget_icon|default:"" }}',
+                iconClass: '{{ component.widget_icon_class|default:"" }}',
+                materialIcon: '{{ component.material_icon|default:"" }}',
+                color: '{{ component.widget_colour }}',
+                colorClass: '{{ component.widget_colour_class }}',
+                buttons: [ {% for button in component.title_buttons.all %} '{{ button.name }}', {% endfor %} ],
+                recordActions: [ {% for button in component.recordaction_buttons.all %} '{{ button.name }}', {% endfor %} ],
+                sidebarPanels: ['copo-sidebar-info'],
+                tourMessages: {{ component.tour_config.messages|default:'{}'|safe }},
+                tourMessageOverrides: {{ component.tour_config.message_overrides|default:'{}'|safe }},
+                tourOrder: {{ component.tour_config.order|default:'[]'|safe }},
+                tourStages: {{ component.tour_config.stages|default:'{}'|safe }},
+                showCount: {{ component.show_count|yesno:"true,false" }},
                 },
-              {% endfor %}
+            {% endfor %}
+            }
+            
+            const profile_type_def = {
+            {% for profile_type in profile_type_def %}
+                {{ profile_type.type|lower }}:  {
+                title: '{{ profile_type.type | upper }}',
+                description: '{{ profile_type.description|escapejs }}',
+                widget_colour: '{{ profile_type.widget_colour }}',
+                components: [ {% for component in profile_type.components.all  %} '{{ component.name }}', {% endfor %} ],
+                actionButtons:[
+                    {% for action in profile_type.action_buttons.all %}
+                    '{{ action.name }}'{% if not forloop.last %},{% endif %}
+                    {% endfor %}
+                ],
+                tourId: '{{ profile_type.tour_id|default:"" }}',
+                },    
+            {% endfor %}
             }
 
-        const title_button_def = {
-          {% autoescape off %}
-              {% for button in title_button_def %}
-                {{ button.name  }} : {
-                  template: `{{ button.template }}`,
-                  additional_attr: '{{ button.additional_attr }}',
-                  },
-              {% endfor  %}
-          {% endautoescape %}
-        }
+            function get_profile_components(profile_type) {
+            if (!profile_type) return []; // No profile type is provided
 
-        const profile_type_def = {
-          {% for profile_type in profile_type_def %}
-            {{ profile_type.type|lower }}:  {
-              title: '{{ profile_type.type | upper }}',
-              widget_colour: '{{ profile_type.widget_colour }}',
-              components: [ {% for component in profile_type.components.all  %} '{{ component.name }}', {% endfor %} ]
-            },
-          {% endfor %}
-        }
-        function get_profile_components(profile_type) {
-            return profile_type_def[profile_type.toLowerCase()].components.map(component => component_def[component]);
-        }
+            const key = profile_type.toLowerCase();
+
+            if (!(key in profile_type_def)) return []; // Profile type is not defined
+
+            const profile = profile_type_def[key];
+            
+            // Check if 'components' array exists for the profile type
+            if (!profile.components || !Array.isArray(profile.components)) return [];
+
+            return profile.components
+                .filter((name) => name in component_def)
+                .map((name) => ({ ...component_def[name], name }));
+            }
         </script>
     </head>
     <body>

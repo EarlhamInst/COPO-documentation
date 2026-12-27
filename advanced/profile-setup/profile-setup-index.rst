@@ -51,12 +51,12 @@ Select a link below to learn how to configure each part.
 2. Defining Django Model
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-Define the  model in a ``models.py`` Python file. This model describes the
+Define the model in a ``models.py`` Python file. This model describes the
 structure of the database table.
 
 .. note::
 
-   The  ``models.py`` file should be located in the same directory as the
+   The ``models.py`` file should be located in the same directory as the
    ``admin.py`` file. It can be used to define all models for the Django
    application. There is **no** need to create a separate model file for
    each model.
@@ -74,6 +74,16 @@ structure of the database table.
    .. literalinclude:: /assets/files/setup/profile/profile-type-model.py
       :language: python
       :caption: ProfileType Python Django model definition
+
+.. raw:: html
+
+   <br>
+
+.. collapse:: AssociatedProfileType model
+
+   .. literalinclude:: /assets/files/setup/profile/associated-profile-type-model.py
+      :language: python
+      :caption: AssociatedProfileType Python Django model definition
 
 .. raw:: html
 
@@ -132,7 +142,7 @@ and makes it available in the Django Admin interface.
 
 .. note::
 
-   * The  ``admin.py`` file should be located in the same directory as the
+   * The ``admin.py`` file should be located in the same directory as the
    * ``models.py`` file. It can be used to register all models with the Django
      Admin interface. There is **no** need to create a separate admin file
      for each model.
@@ -189,24 +199,42 @@ Run the following commands in the terminal to create and apply migrations:
 5. Automating Profile Creation with manage.py
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-After registering the models, create a ``setup-profile-types.py`` Django
+After registering the models, create a ``setup_profile_types.py`` Django
 management command to automate the profile and subpart creation. Store this
 command in the ``management/commands/`` directory of the Django app.
 
 .. hint::
 
    Click the |collapsible-item-arrow| button below to view the contents of the
-   Python management command file, ``setup-profile-types.py``. The actual
+   Python management command file, ``setup_profile_types.py``. The actual
    implementation may vary based on your specific requirements.
 
    View the implementation of the COPO
    `management command on GitHub <copo-github-management-command-file_>`__.
 
+.. important::
+
+   The example command depends on the following. It will fail if any of them
+   are missing:
+
+   * **Associated profile type records** (such as ASG, DTOL and ERGA). The
+     command looks these up but does not create them. In COPO, they are created
+     by the `setup_associated_profile_types command
+     <copo-github-associated-profile-types-command-file_>`__, which must be
+     run first.
+
+   * `profile_components_description.py
+     <copo-github-components-description-file_>`__ and
+     `profile_components_tour_config.py
+     <copo-github-components-tour-config-file_>`__, located in the same
+     directory as the command. They contain the description and quick tour
+     text for each component.
+
 .. collapse:: Setup profile management command
 
    .. literalinclude:: /assets/files/setup/profile/setup-profile-types.py
       :language: python
-      :caption: Python **setup-profile-types.py** Python management command
+      :caption: Python **setup_profile_types.py** Python management command
                 file contents
 
 .. raw:: html
@@ -274,3 +302,6 @@ Related Topics
 .. _copo-github-admin-file: https://github.com/EarlhamInst/COPO-production/blob/main/src/apps/copo_core/admin.py
 .. _copo-github-models-file: https://github.com/EarlhamInst/COPO-production/blob/main/src/apps/copo_core/models.py
 .. _copo-github-management-command-file: https://raw.githubusercontent.com/EarlhamInst/COPO-production/refs/heads/main/src/apps/copo_core/management/commands/setup_profile_types.py
+.. _copo-github-associated-profile-types-command-file: https://github.com/EarlhamInst/COPO-production/blob/main/src/apps/copo_core/management/commands/setup_associated_profile_types.py
+.. _copo-github-components-description-file: https://github.com/EarlhamInst/COPO-production/blob/main/src/apps/copo_core/management/commands/profile_components_description.py
+.. _copo-github-components-tour-config-file: https://github.com/EarlhamInst/COPO-production/blob/main/src/apps/copo_core/management/commands/profile_components_tour_config.py

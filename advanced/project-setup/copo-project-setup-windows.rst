@@ -12,7 +12,7 @@ Linux** through the following steps.
 #. Navigate to Control Panel --> Programs --> Turn Windows Features On Or Off
 #. Enable the **Windows Subsystem for Linux** option in the list
 #. Click the **OK** button
-#. Click **Restart now** when you’re prompted to restart your computer
+#. Click **Restart now** when you're prompted to restart your computer
 #. Open Microsoft Store (MS) from the **Start** menu and search for **Linux**
    in the store or open this
    `link <https://apps.microsoft.com/detail/9n6svws3rx71?hl=en-GB&gl=GB>`__ to find
@@ -28,7 +28,7 @@ Linux** through the following steps.
    The first time that the Linux environment is launched, one is prompted to
    enter a UNIX username and password.
 
-   These don’t have to match your Windows username and password, but will be
+   These don't have to match your Windows username and password, but will be
    used within the Linux environment.
 
 .. hint::
@@ -36,7 +36,7 @@ Linux** through the following steps.
    In the Ubuntu terminal (which can be found in the Microsoft Store or from
    the **Start** menu or by searching for **Ubuntu** using the search bar):
 
-   * To copy text: highlight desired text then, ``right-click``
+   * To copy text: highlight text then, ``right-click``
    * To paste text: ``right-click``
 
 .. warning::

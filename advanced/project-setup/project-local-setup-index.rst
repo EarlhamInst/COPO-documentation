@@ -114,7 +114,7 @@ Step 3: Create a Docker Image
          :caption: Edit the local Docker compose file to reflect the Docker
                    image tag
 
-         vim  local.copo.compose.linux.yaml
+         vim local.copo.compose.linux.yaml
 
    .. tab-item:: On Mac OS
 
@@ -131,7 +131,7 @@ Step 3: Create a Docker Image
          :caption: Edit the local Docker compose file to reflect the Docker
                    image tag
 
-         vim  local.copo.compose.mac.yaml
+         vim local.copo.compose.mac.yaml
 
 .. code-block:: yaml
    :caption: Edit the image tag for the "copo_web" service in the Docker
@@ -193,14 +193,14 @@ Step 4: Build Docker Image
       .. code-block:: bash
          :caption: Build Docker image
 
-         docker build . -f  'deployment/web/Dockerfile_local_linux' -t local_copo_web:v1.0.0
+         docker build . -f 'deployment/web/Dockerfile_local_linux' -t local_copo_web:v1.0.0
 
    .. tab-item:: On Mac OS
 
       .. code-block:: bash
          :caption: Build Docker image
 
-         docker build . -f  'deployment/web/Dockerfile_local_mac' -t local_copo_web:v1.0.0
+         docker build . -f 'deployment/web/Dockerfile_local_mac' -t local_copo_web:v1.0.0
 
 
 * The Docker image tag, ``local_copo_web:v1.0.0``, references the tag that was
@@ -278,6 +278,9 @@ Step 6: Execute Celery & Django commands
    python manage.py setup_sequencing_centres
    python manage.py social_accounts
 
+Optionally: Running `python manage.py setup_all` will execute all the above
+commands in one go.
+
 .. code-block:: console
    :caption: Enter the **copo/copo-mongo** Docker container
 
@@ -324,7 +327,7 @@ Step 6: Execute Celery & Django commands
    :caption: Run additional Django commands in the **local_copo_web** Docker
              container
 
-   python manage.py setup_schemas
+   python manage.py setup_form_schemas
    python manage.py setup_associated_profile_types
    python manage.py setup_profile_types
    python manage.py setup_news
@@ -346,7 +349,7 @@ Step 6: Execute Celery & Django commands
    sudo -i
 
    # Execute celery commands
-   celery -A src call src.apps.copo_single_cell_submission.tasks.update_singlecell_schema
+   celery -A src call src.apps.copo_core.tasks.update_manifest_schemas
    celery -A src call src.apps.copo_core.tasks.update_ena_read_checklist
    celery -A src call src.apps.copo_core.tasks.update_ena_checklist
    celery -A src call src.apps.copo_core.tasks.update_ena_read_platform
@@ -388,7 +391,7 @@ Then, search for and install the following extensions:
   `Docker Desktop website <https://www.docker.com/products/docker-desktop>`__.
 
 * **Studio 3T Community Edition**: a :abbr:`GUI (Graphical User Interface)`
-  application that allows  you to manage your MongoDB databases. It can be
+  application that allows you to manage your MongoDB databases. It can be
   downloaded from the `Studio 3T website <https://studio3t.com/download/>`__.
 
   .. code-block:: bash

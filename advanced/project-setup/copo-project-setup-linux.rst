@@ -18,7 +18,7 @@ Install Python
    sudo apt -y install software-properties-common
    sudo add-apt-repository ppa:deadsnakes/ppa
    sudo apt update
-   sudo apt -y install python3.8
+   sudo apt -y install python3.12
 
 .. raw:: html
 
@@ -29,7 +29,7 @@ Install Python Development Tools
 
 .. code-block:: bash
 
-   sudo apt -y install python3.8-distutils
+   sudo apt -y install python3.12-dev python3.12-venv
    sudo apt -y install build-essential libssl-dev libffi-dev
    sudo apt -y install libxml2-dev libxslt1-dev python3-django
    sudo apt update && sudo apt install -y default-jre rsync git nano
@@ -190,8 +190,11 @@ command: ``python3 -m venv venv``
     pip3 install -r requirements/base.txt
     pip3 install celery
     python manage.py migrate && python manage.py social_accounts && python
-    manage.py setup_groups && python manage.py setup_schemas && python
-    manage.py createcachetable && supervisord -c celery.conf && supervisorctl
+    manage.py setup_groups && python manage.py setup_form_schemas && python
+    manage.py createcachetable && python manage.py setup_profile_types &&
+    python manage.py setup_associated_profile_types &&
+    python manage.py setup_news && python manage.py setup_sequencing_centres
+    && supervisord -c celery.conf && supervisorctl
     -c celery.conf start all
     python manage.py createsuperuser
 
@@ -235,7 +238,7 @@ command: ``python3 -m venv venv``
 
    * **Possible error #2**: text index required for $text query
 
-     **Solution #3**: Create an index in the SampleCollection in mongoDB:
+     **Solution #3**: Create an index in the SampleCollection in MongoDB:
      ``db.SampleCollection.createIndex( { "$**": "text" } )``
 
 .. raw:: html

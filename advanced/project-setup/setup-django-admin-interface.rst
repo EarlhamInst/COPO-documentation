@@ -27,7 +27,7 @@ configured correctly:
         ...
    ]
 
-**URLs**: Ensure that the admin URLs are included in the project’s ``urls.py``
+**URLs**: Ensure that the admin URLs are included in the project's ``urls.py``
 file.
 
 .. code-block:: python
