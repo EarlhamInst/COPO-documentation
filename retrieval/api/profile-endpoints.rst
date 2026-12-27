@@ -51,12 +51,10 @@ Create Profile Record
 
          <br>
 
-      .. note::
+      .. include:: /retrieval/shared/endpoint-auth-tip.inc
 
-         Authentication is required in order to use this API method. Create an
-         API key from the :ref:`/apiKey API endpoint <endpoints-api-key>`
-         before using this method.
-
+      * **title** (required): The title of the profile.
+      * **description** (required): The description of the profile.
       * **type** (required): The type of profile to be created. [#f1]_
 
    .. raw:: html
@@ -66,9 +64,9 @@ Create Profile Record
    **Usage**
 
     Please include at least the ``title``, ``description`` and ``type``
-    parameter values in the API URL to create a profile record for the
+    parameter values in the request to create a profile record for the
     authenticated user. Replace ``<title>``, ``<description>`` and ``<type>``
-    with the desired values.
+    with the values.
 
     .. tab-set::
 
@@ -76,7 +74,7 @@ Create Profile Record
 
           .. code-block:: bash
 
-             $ curl -X POST "https://copo-project.org/api/profiles" -H "accept: */*" -H "Content-Type: application/json" -d "{"title":"<title>", "description":"<"description>","type":"<type>"}"
+             $ curl -X POST "https://copo-project.org/api/profiles" -H "accept: */*" -H "Authorization: token <token>" -H "Content-Type: application/json" -d '{"title":"<title>", "description":"<description>","type":"<type>"}'
 
    **Example**
 
@@ -90,7 +88,7 @@ Create Profile Record
 
           .. code-block:: bash
 
-             $ curl -X POST "https://copo-project.org/api/profiles" -H "accept: */*" -H  "Content-Type: application/json" -d "{"title": "Sample profile", "description": "A profile to record sample objects.", "type": "Biodata"}"
+             $ curl -X POST "https://copo-project.org/api/profiles" -H "accept: */*" -H "Authorization: token <token>" -H "Content-Type: application/json" -d '{"title": "Sample profile", "description": "A profile to record sample objects.", "type": "Biodata"}'
 
 .. raw:: html
 
@@ -107,11 +105,7 @@ Fetch Profile Records
 
    **Usage**
 
-    .. note::
-
-       Authentication is required in order to use this API method. Create an
-       API key from the :ref:`/apiKey API endpoint <endpoints-api-key>` before
-       using this method.
+    .. include:: /retrieval/shared/endpoint-auth-tip.inc
 
     This endpoint retrieves all profile records associated with the
     authenticated user.
@@ -128,7 +122,7 @@ Fetch Profile Records
 
           .. code-block:: bash
 
-             $ curl -X GET "https://copo-project.org/api/profiles" -H  "accept: */*"
+             $ curl -X GET "https://copo-project.org/api/profiles" -H "accept: */*" -H "Authorization: token <token>"
 
 .. raw:: html
 
@@ -149,12 +143,12 @@ Fetch Profile Record by ID
 
          <br>
 
-      * **profile_id** (optional): A hexadecimal identifier of a profile.
+      * **profile_id** (required): A hexadecimal identifier of a profile.
 
       To apply filters, append them to the API URL as follows:
       ``profiles/<profile_id>``
 
-      Replace ``<profile_id>`` with the desired value. See the example below.
+      Replace ``<profile_id>`` with the value. See the example below.
 
    .. raw:: html
 
@@ -162,11 +156,7 @@ Fetch Profile Record by ID
 
    **Usage**
 
-    .. note::
-
-       Authentication is required in order to use this API method. Create an
-       API key from the :ref:`/apiKey API endpoint <endpoints-api-key>` before
-       using this method.
+    .. include:: /retrieval/shared/endpoint-auth-tip.inc
 
     This endpoint retrieves a profile record matching the provided profile ID
     for the authenticated user.
@@ -183,7 +173,7 @@ Fetch Profile Record by ID
 
           .. code-block:: bash
 
-             $ curl -X GET "https://copo-project.org/api/profiles/<profile_id>" -H  accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/profiles/<profile_id>" -H "accept: application/json" -H "Authorization: token <token>"
 
    **Example**
 
@@ -202,7 +192,7 @@ Fetch Profile Record by ID
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-project.org/api/profiles/68a5e2804d9676aef9074394 -H  "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/profiles/68a5e2804d9676aef9074394" -H "accept: application/json" -H "Authorization: token <token>"
 
 .. raw:: html
 
@@ -227,15 +217,18 @@ Update Profile Record by ID
 
          Profile types cannot be changed once a profile has been created. An
          error will be returned if you attempt to do so. The initial profile
-         type must be retained and included in the update request in order to
-         update the other fields(s).
+         type must be retained and included in the update request to
+         update the other fields.
 
       * **profile_id** (required): A hexadecimal identifier of a profile.
+      * **title** (required): The title of the profile.
+      * **description** (required): The description of the profile.
+      * **type** (required): The initial type of the profile. [#f1]_
 
       To apply filters, append them to the API URL as follows:
       ``profiles/<profile_id>``
 
-      Replace ``<profile_id>`` with the desired value. See the example below.
+      Replace ``<profile_id>`` with the value. See the example below.
 
    .. raw:: html
 
@@ -243,34 +236,24 @@ Update Profile Record by ID
 
    **Usage**
 
-    .. note::
-
-       Authentication is required in order to use this API method. Create an
-       API key from the :ref:`/apiKey API endpoint <endpoints-api-key>` before
-       using this method.
+    .. include:: /retrieval/shared/endpoint-auth-tip.inc
 
     This endpoint updates a profile record that matches the provided profile
-    ID. Replace ``<title>`` and  ``<description>`` with the desired values.
+    ID. Replace ``<title>``, ``<description>`` and ``<type>`` with the values.
 
     .. tab-set::
-
-       .. tab-item:: Web Browser
-
-          .. code-block:: console
-
-             https://copo-project.org/api/profiles/<profile_id>
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: bash
 
-             $ curl -X PUT "https://copo-project.org/api/profiles/<profile_id>" -H  accept: application/json" -H  "Content-Type: application/json" -d "{"title": "<title>", "description": "<description>", "type": "<type>"}"
+             $ curl -X PUT "https://copo-project.org/api/profiles/<profile_id>" -H "accept: application/json" -H "Authorization: token <token>" -H "Content-Type: application/json" -d '{"title": "<title>", "description": "<description>", "type": "<type>"}'
 
    **Example**
 
     To update the ``description`` of the profile matching the ID
     ``68a5e2804d9676aef9074394``, use the URL below. Note that in that
-    example, the initial ``title`` and ``type`` values are be retained in the
+    example, the initial ``title`` and ``type`` values are retained in the
     update request.
 
     .. tab-set::
@@ -279,7 +262,7 @@ Update Profile Record by ID
 
           .. code-block:: bash
 
-             $ curl -X PUT "https://copo-project.org/api/profiles/68a5e2804d9676aef9074394" -H  "accept: application/json" -H  "Content-Type: application/json" -d "{"title": "Sample profile", "description": "A profile to record sample and single-cell objects.", "type": "Biodata"}"
+             $ curl -X PUT "https://copo-project.org/api/profiles/68a5e2804d9676aef9074394" -H "accept: application/json" -H "Authorization: token <token>" -H "Content-Type: application/json" -d '{"title": "Sample profile", "description": "A profile to record sample and single-cell objects.", "type": "Biodata"}'
 
 .. raw:: html
 
@@ -308,14 +291,10 @@ Fetch Data File Names by Profile ID
 
    **Usage**
 
-    .. note::
-
-       Authentication is required in order to use this API method. Create an
-       API key from the :ref:`/apiKey API endpoint <endpoints-api-key>`
-       before using this method.
+    .. include:: /retrieval/shared/endpoint-auth-tip.inc
 
     This endpoint retrieves data file names for a profile by profile ID.
-    Replace ``{profile_id}`` with the desired value.
+    Replace ``{profile_id}`` with the value.
 
     .. tab-set::
 
@@ -329,7 +308,7 @@ Fetch Data File Names by Profile ID
 
           .. code-block:: bash
 
-             $ curl -X GET "https://copo-project.org/api/profiles/{profile_id}/files" -H  accept: application/json" -H  "Content-Type: application/json" -d "{"title": "<title>", "description": "<description>", "type": "<type>"}"
+             $ curl -X GET "https://copo-project.org/api/profiles/{profile_id}/files" -H "accept: application/json" -H "Authorization: token <token>"
 
    **Example**
 
@@ -348,7 +327,7 @@ Fetch Data File Names by Profile ID
 
           .. code-block:: bash
 
-             $ curl -X GET "https://copo-project.org/api/profiles/68a5e2804d9676aef9074394/files" -H "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/profiles/68a5e2804d9676aef9074394/files" -H "accept: application/json" -H "Authorization: token <token>"
 
 .. raw:: html
 
@@ -370,6 +349,8 @@ Fetch Data File Upload URL by Profile ID
          <br>
 
       * **profile_id** (required): A hexadecimal identifier of a profile.
+      * **file_names** (required): A list of the names of the files to be
+        uploaded.
 
    .. raw:: html
 
@@ -377,47 +358,32 @@ Fetch Data File Upload URL by Profile ID
 
    **Usage**
 
-    .. note::
+    .. include:: /retrieval/shared/endpoint-auth-tip.inc
 
-       Authentication is required in order to use this API method. Create an
-       API key from the  :ref:`/apiKey API endpoint <endpoints-api-key>`
-       before using this method.
-
-    This endpoint retrieves ``curl`` URL command  file names for a profile by
-    profile ID. Replace ``{profile_id}`` with the desired value.
+    This endpoint retrieves presigned URLs for uploading files to a profile by
+    profile ID. Replace ``{profile_id}`` and ``<file_name>`` with the values.
 
     .. tab-set::
-
-       .. tab-item:: Web Browser
-
-          .. code-block:: console
-
-             https://copo-project.org/api/profiles/{profile_id}/files/presignedurls
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: bash
 
-             $ curl -X GET "https://copo-project.org/api/profiles/{profile_id}/files/presignedurls" -H accept: application/json" -H  "Content-Type: application/json" -d "{"title": "<title>", "description": "<description>", "type": "<type>"}"
+             $ curl -X POST "https://copo-project.org/api/profiles/{profile_id}/files/presignedurls" -H "accept: application/json" -H "Authorization: token <token>" -H "Content-Type: application/json" -d '{"file_names": ["<file_name>"]}'
 
    **Example**
 
-    To retrieve the data files uploaded for the profile matching the ID
-    ``68a5e2804d9676aef9074394``, use the following URL:
+    To retrieve the presigned URLs for uploading the files,
+    ``sample1_R1.fastq.gz`` and ``sample1_R2.fastq.gz``, to the profile
+    matching the ID ``68a5e2804d9676aef9074394``, use the following URL:
 
     .. tab-set::
-
-       .. tab-item:: Web Browser
-
-          .. code-block:: console
-
-             https://copo-project.org/api/profiles/68a5e2804d9676aef9074394/files/presignedurls
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: bash
 
-             $ curl -X GET "https://copo-project.org/api/profiles/68a5e2804d9676aef9074394/files" -H "accept: application/json"
+             $ curl -X POST "https://copo-project.org/api/profiles/68a5e2804d9676aef9074394/files/presignedurls" -H "accept: application/json" -H "Authorization: token <token>" -H "Content-Type: application/json" -d '{"file_names": ["sample1_R1.fastq.gz", "sample1_R2.fastq.gz"]}'
 
 .. raw:: html
 
@@ -427,6 +393,24 @@ Fetch Single-cell Checklists
 """"""""""""""""""""""""""""
 
 .. collapse:: Show endpoint details
+
+   .. raw:: html
+
+      <br>
+
+   .. collapse:: Show API query parameters
+
+      .. raw:: html
+
+         <br>
+
+      * **schema_name** (required): The name of the schema.
+
+        Options include:
+
+        * ``copo_single_cell``
+        * ``copo_image_rembi``
+        * ``copo_image_stx_fish``
 
    .. raw:: html
 
@@ -448,13 +432,13 @@ Fetch Single-cell Checklists
 
           .. code-block:: console
 
-             https://copo-project.org/api/profiles/singlecells/checklists
+             https://copo-project.org/api/profiles/schema/<schema_name>/checklists
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: bash
 
-             $ curl -X GET "https://copo-project.org/api/profiles/singlecells/checklists" -H  accept: application/json" -H
+             $ curl -X GET "https://copo-project.org/api/profiles/schema/<schema_name>/checklists" -H "accept: application/json"
 
 .. raw:: html
 
@@ -475,11 +459,7 @@ Fetch Studies in a profile
 
          <br>
 
-      .. note::
-
-         Authentication is required in order to use this API method. Create an
-         API key from the :ref:`/apiKey API endpoint <endpoints-api-key>`
-         before using this method.
+      .. include:: /retrieval/shared/endpoint-auth-tip.inc
 
       * **profile_id** (required): A hexadecimal identification number of the
         profile.
@@ -522,8 +502,8 @@ Fetch Studies in a profile
     parameter values in the API URL to retrieve studies that are associated
     with the provided profile ID.
 
-    Replace ``<profile_id>``,  ``<schema_name>`` and  ``<token>`` with the
-    desired values.
+    Replace ``<profile_id>``, ``<schema_name>`` and ``<token>`` with the
+    values.
 
     .. tab-set::
 
@@ -537,7 +517,7 @@ Fetch Studies in a profile
 
           .. code-block:: bash
 
-             $ curl -X GET "https://copo-project.org/api/profiles/<profile_id>/schema/<schema_name>/studies" -H  accept: -H  "accept: application/json" -H  "Authorization: token <token>"
+             $ curl -X GET "https://copo-project.org/api/profiles/<profile_id>/schema/<schema_name>/studies" -H "accept: application/json" -H "Authorization: token <token>"
 
    **Example**
 
@@ -557,7 +537,7 @@ Fetch Studies in a profile
 
           .. code-block:: bash
 
-             $ curl -X GET "https://copo-project.org/api/profiles/68deb1fa4036b3903e261aee/schema/copo_single_cell/studies" -H  "accept: application/json" -H  "Authorization: token 02adb0423492488ee3d4495b94cd1241ebf10551"
+             $ curl -X GET "https://copo-project.org/api/profiles/68deb1fa4036b3903e261aee/schema/copo_single_cell/studies" -H "accept: application/json" -H "Authorization: token <token>"
 
     .. raw:: html
 
@@ -580,7 +560,7 @@ Fetch Studies in a profile
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-project.org/api/profiles/68deb1fa4036b3903e261aee/schema/copo_single_cell/studies?checklist_id=version_dwc_sc_rnaseq" -H  "accept: application/json" -H  "Authorization: token 02adb0423492488ee3d4495b94cd1241ebf10551"
+             $ curl -X GET "https://copo-project.org/api/profiles/68deb1fa4036b3903e261aee/schema/copo_single_cell/studies?checklist_id=version_dwc_sc_rnaseq" -H "accept: application/json" -H "Authorization: token <token>"
 
 .. raw:: html
 
@@ -601,11 +581,7 @@ Update Studies
 
          <br>
 
-      .. note::
-
-         Authentication is required in order to use this API method. Create an
-         API key from the :ref:`/apiKey API endpoint <endpoints-api-key>`
-         before using this method.
+      .. include:: /retrieval/shared/endpoint-auth-tip.inc
 
       * **profile_id** (required): A hexadecimal identification number of the
         profile.
@@ -651,22 +627,16 @@ Update Studies
     spreadsheet file to retrieve studies that are associated with the provided
     profile ID.
 
-    Replace ``<profile_id>``,  ``<schema_name>`` and  ``<token>`` with the
-    desired values.
+    Replace ``<profile_id>``, ``<schema_name>`` and ``<token>`` with the
+    values.
 
     .. tab-set::
-
-       .. tab-item:: Web Browser
-
-          .. code-block:: bash
-
-             https://copo-project.org/api/profiles/<profile_id>/schema/<schema_name>/studies
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X POST "https://copo-project.org/api/profiles/<profile_id>/schema/<schema_name>/studies" -H  "accept: application/json" -H  "Authorization: token <token>" -H  "Content-Type: multipart/form-data" -F "checklist_id=<checklist_id>" -F "file=@<file_name>.xlsx;type=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+             $ curl -X POST "https://copo-project.org/api/profiles/<profile_id>/schema/<schema_name>/studies" -H "accept: application/json" -H "Authorization: token <token>" -H "Content-Type: multipart/form-data" -F "checklist_id=<checklist_id>" -F "file=@<file_name>.xlsx;type=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
    **Example**
 
@@ -677,17 +647,11 @@ Update Studies
 
     .. tab-set::
 
-       .. tab-item:: Web Browser
-
-          .. code-block:: bash
-
-             https://copo-project.org/api/profiles/68deb1fa4036b3903e261aee/schema/copo_single_cell/studies
-
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X POST "https://copo-project.org/api/profiles/68deb1fa4036b3903e261aee/schema/copo_single_cell/studies" -H  "accept: application/json" -H  "Authorization: token 02adb0423492488ee3d4495b94cd1241ebf10551" -H  "Content-Type: multipart/form-data" -F "checklist_id=version_mixs_sc_rnaseq" -F "file=@copo_single_cell_manifest_version_mixs_sc_rnaseq.xlsx;type=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+             $ curl -X POST "https://copo-project.org/api/profiles/68deb1fa4036b3903e261aee/schema/copo_single_cell/studies" -H "accept: application/json" -H "Authorization: token <token>" -H "Content-Type: multipart/form-data" -F "checklist_id=version_mixs_sc_rnaseq" -F "file=@copo_single_cell_manifest_version_mixs_sc_rnaseq.xlsx;type=application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
 .. raw:: html
 
@@ -708,16 +672,9 @@ Export Study Data by Study ID (Spreadsheet or JSON-LD)
 
          <br>
 
-      .. tip::
-
-         Filters are applied by appending them as query parameters in the API
-         URL. See the **Usage** and **Example** sections for details.
-
-      .. note::
-
-         Authentication is required in order to use this API method. Create an
-         API key from the :ref:`/apiKey API endpoint <endpoints-api-key>`
-         before using this method.
+      .. include:: /retrieval/shared/endpoint-query-tip.inc
+         
+      .. include:: /retrieval/shared/endpoint-auth-tip.inc
 
       * **profile_id** (required): A hexadecimal identification number of the
         profile.
@@ -750,7 +707,7 @@ Export Study Data by Study ID (Spreadsheet or JSON-LD)
     This endpoint returns a spreadsheet or JSON-LD (JavaScript Object Notation
     for Linked Data) file of a study (or project) within a profile by study
     ID, profile ID and schema name. Replace ``<profile_id>``,
-    ``<schema_name>``, ``<study_id>`` with the desired value.
+    ``<schema_name>``, ``<study_id>`` with the value.
 
     .. tab-set::
 
@@ -765,8 +722,7 @@ Export Study Data by Study ID (Spreadsheet or JSON-LD)
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-project.org/api/profiles/<profile_id>/schema/<schema_name>/studies/<study_id>" -H  accept:
-             application/json" -H
+             $ curl -X GET "https://copo-project.org/api/profiles/<profile_id>/schema/<schema_name>/studies/<study_id>" -H "accept: application/json" -H "Authorization: token <token>"
 
    **Example**
 
@@ -787,7 +743,7 @@ Export Study Data by Study ID (Spreadsheet or JSON-LD)
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-project.org/api/profiles/68deb1fa4036b3903e261aee/schema/copo_single_cell/studies/study1" -H  "accept: application/json" -H  "Authorization: token 02adb0423492488ee3d4495b94cd1241ebf10551"
+             $ curl -X GET "https://copo-project.org/api/profiles/68deb1fa4036b3903e261aee/schema/copo_single_cell/studies/study1" -H "accept: application/json" -H "Authorization: token <token>"
 
 .. raw:: html
 
@@ -808,304 +764,7 @@ Submit Study to Public Repository
 
          <br>
 
-      .. note::
-
-         Authentication is required in order to use this API method. Create an
-         API key from the :ref:`/apiKey API endpoint <endpoints-api-key>`
-         before using this method.
-
-      * **profile_id** (required): A hexadecimal identification number of the
-        profile.
-
-      * **schema_name** (required): The name of the schema.
-
-        Options include:
-
-        * ``copo_single_cell``
-        * ``copo_image_rembi``
-        * ``copo_image_stx_fish``
-
-      * **study_id** (required): A unique reference identifier of a
-        study (or project) within a profile.
-
-      * **repository** (optional): The public repository to which the study
-        (or project) will be submitted. [#f2]_
-
-        Options include:
-
-        * **ena** (European Nucleotide Archive)
-        * **zenodo** (Zenodo)
-
-   .. raw:: html
-
-      <br>
-
-   .. hint::
-
-      The words, ``manifest`` and ``checklist`` are used interchangeably. They
-      both refer to a spreadsheet.
-
-   **Usage**
-
-    This endpoint submits a study (or project) within a profile to a public
-    repository by study ID, profile ID and schema name. Replace
-    ``<profile_id>``, ``<schema_name>``, ``<study_id>`` and ``<repository>``
-    with the desired value.
-
-    .. tab-set::
-
-       .. tab-item:: Web Browser
-
-          .. code-block:: bash
-
-             https://copo-project.org/api/profiles/<profile_id>/schema/<schema_name>/studies/<study_id>/action/submit?repository=<repository>
-
-       .. tab-item:: Command Line (curl)
-
-          .. code-block:: console
-
-             curl -X POST "https://copo-project.org/api/profiles/<profile_id>/schema/<schema_name>/studies/<study_id>/action/submit?repository=<repository>" -H  "accept: application/json" -H  "Authorization: token <token>" -d ""
-
-   **Example**
-
-    To retrieve a spreadsheet format of the study (or project) with the study
-    ID, ``study1``, within the profile matching the ID
-    ``68deb1fa4036b3903e261aee`` and schema, ``copo_single_cell``, use the
-    following URL:
-
-    .. tab-set::
-
-       .. tab-item:: Web Browser
-
-          .. code-block:: bash
-
-             https://copo-project.org/api/profiles/68deb1fa4036b3903e261aee/schema/copo_single_cell/studies/study1/action/submit?repository=ena
-
-       .. tab-item:: Command Line (curl)
-
-          .. code-block:: console
-
-             $ curl -X GET "https://copo-project.org/api/profiles/68deb1fa4036b3903e261aee/schema/copo_single_cell/studies/study1/action/submit?repository=ena" -H  "accept: application/json" -H  "Authorization: token 02adb0423492488ee3d4495b94cd1241ebf10551"
-
-.. raw:: html
-
-   <br>
-
-Fetch Study Submission Status
-""""""""""""""""""""""""""""""
-
-.. collapse:: Show endpoint details
-
-   .. raw:: html
-
-      <br>
-
-   .. collapse:: Show API query parameters
-
-      .. raw:: html
-
-         <br>
-
-      .. note::
-
-         Authentication is required in order to use this API method. Create an
-         API key from the :ref:`/apiKey API endpoint <endpoints-api-key>`
-         before using this method.
-
-      * **profile_id** (required): A hexadecimal identification number of the
-        profile.
-
-      * **schema_name** (required): The name of the schema.
-
-        Options include:
-
-        * ``copo_single_cell``
-        * ``copo_image_rembi``
-        * ``copo_image_stx_fish``
-
-      * **study_id** (required): A unique reference identifier of a
-        study (or project) within a profile.
-
-      * **repository** (optional): The public repository to which the study
-        (or project) will be submitted. [#f2]_
-
-        Options include:
-
-        * **ena** (European Nucleotide Archive)
-        * **zenodo** (Zenodo)
-
-   .. raw:: html
-
-      <br>
-
-   .. hint::
-
-      The words, ``manifest`` and ``checklist`` are used interchangeably. They
-      both refer to a spreadsheet.
-
-   **Usage**
-
-    This endpoint submits a study (or project) within a profile to a public
-    repository by study ID, profile ID and schema name. Replace
-    ``<profile_id>``, ``<schema_name>``, ``<study_id>`` and ``<repository>``
-    with the desired value.
-
-    .. tab-set::
-
-       .. tab-item:: Web Browser
-
-          .. code-block:: bash
-
-             https://copo-project.org/api/profiles/<profile_id>/schema/<schema_name>/studies/<study_id>/action/submit?repository=<repository>
-
-       .. tab-item:: Command Line (curl)
-
-          .. code-block:: console
-
-             curl -X POST "https://copo-project.org/api/profiles/<profile_id>/schema/<schema_name>/studies/<study_id>/action/submit?repository=<repository>" -H  "accept: application/json" -H  "Authorization: token <token>" -d ""
-
-   **Example**
-
-    To retrieve a spreadsheet format of the study (or project) with the study
-    ID, ``study1``, within the profile matching the ID
-    ``68deb1fa4036b3903e261aee`` and schema, ``copo_single_cell``, use the
-    following URL:
-
-    .. tab-set::
-
-       .. tab-item:: Web Browser
-
-          .. code-block:: bash
-
-             https://copo-project.org/api/profiles/68deb1fa4036b3903e261aee/schema/copo_single_cell/studies/study1/action/submit?repository=ena
-
-       .. tab-item:: Command Line (curl)
-
-          .. code-block:: console
-
-             $ curl -X GET "https://copo-project.org/api/profiles/68deb1fa4036b3903e261aee/schema/copo_single_cell/studies/study1/action/submit?repository=ena" -H  "accept: application/json" -H  "Authorization: token 02adb0423492488ee3d4495b94cd1241ebf10551"
-
-.. raw:: html
-
-   <br>
-
-Fetch Study Submission Accession Number
-"""""""""""""""""""""""""""""""""""""""
-
-.. collapse:: Show endpoint details
-
-   .. raw:: html
-
-      <br>
-
-   .. collapse:: Show API query parameters
-
-      .. raw:: html
-
-         <br>
-
-      .. note::
-
-         Authentication is required in order to use this API method. Create an
-         API key from the :ref:`/apiKey API endpoint <endpoints-api-key>`
-         before using this method.
-
-      * **profile_id** (required): A hexadecimal identification number of the
-        profile.
-
-      * **schema_name** (required): The name of the schema.
-
-        Options include:
-
-        * ``copo_single_cell``
-        * ``copo_image_rembi``
-        * ``copo_image_stx_fish``
-
-      * **study_id** (required): A unique reference identifier of a
-        study (or project) within a profile.
-
-      * **repository** (optional): The public repository to which the study
-        (or project) will be submitted. [#f2]_
-
-        Options include:
-
-        * **ena** (European Nucleotide Archive)
-        * **zenodo** (Zenodo)
-
-   .. raw:: html
-
-      <br>
-
-   .. hint::
-
-      The words, ``manifest`` and ``checklist`` are used interchangeably. They
-      both refer to a spreadsheet.
-
-   **Usage**
-
-    This endpoint retrieves the accession number of a study (or project) that
-    was submitted to a public repository by study ID, profile ID and
-    schema name. Replace ``<profile_id>``, ``<schema_name>`` and
-    ``<study_id>`` with the desired value.
-
-    .. tab-set::
-
-       .. tab-item:: Web Browser
-
-          .. code-block:: bash
-
-             https://copo-project.org/api/profiles/<profile_id>/schema/<schema_name>/studies/<study_id>/action/accession?repository=<repository>
-
-       .. tab-item:: Command Line (curl)
-
-          .. code-block:: console
-
-             curl -X POST "https://copo-project.org/api/profiles/<profile_id>/schema/<schema_name>/studies/<study_id>/action/accession?repository=<repository>" -H  "accept: application/json" -H  "Authorization: token <token>" -d ""
-
-   **Example**
-
-    To retrieve the submission accession number for the study (or project)
-    with study ID ``study1`` within the profile ``68deb1fa4036b3903e261aee``
-    and schema ``copo_single_cell`` from Zenodo, use the following URL:
-
-    .. tab-set::
-
-       .. tab-item:: Web Browser
-
-          .. code-block:: bash
-
-             https://copo-project.org/api/profiles/68deb1fa4036b3903e261aee/schema/copo_single_cell/studies/study1/action/accession?repository=zenodo
-
-       .. tab-item:: Command Line (curl)
-
-          .. code-block:: console
-
-             $ curl -X GET "https://copo-project.org/api/profiles/68deb1fa4036b3903e261aee/schema/copo_single_cell/studies/study1/action/accession?repository=zenodo" -H  "accept: application/json" -H  "Authorization: token 02adb0423492488ee3d4495b94cd1241ebf10551"
-
-.. raw:: html
-
-   <br>
-
-Publish Study
-"""""""""""""
-
-.. collapse:: Show endpoint details
-
-   .. raw:: html
-
-      <br>
-
-   .. collapse:: Show API query parameters
-
-      .. raw:: html
-
-         <br>
-
-      .. note::
-
-         Authentication is required in order to use this API method. Create an
-         API key from the :ref:`/apiKey API endpoint <endpoints-api-key>`
-         before using this method.
+      .. include:: /retrieval/shared/endpoint-auth-tip.inc
 
       * **profile_id** (required): A hexadecimal identification number of the
         profile.
@@ -1143,7 +802,88 @@ Publish Study
     This endpoint submits a study (or project) within a profile to a public
     repository by study ID, profile ID and schema name. Replace
     ``<profile_id>``, ``<schema_name>``, ``<study_id>`` and ``<repository>``
-    with the desired value.
+    with the value.
+
+    .. tab-set::
+
+       .. tab-item:: Command Line (curl)
+
+          .. code-block:: console
+
+             curl -X POST "https://copo-project.org/api/profiles/<profile_id>/schema/<schema_name>/studies/<study_id>/action/submit?repository=<repository>" -H "accept: application/json" -H "Authorization: token <token>" -d ""
+
+   **Example**
+
+    To submit the study (or project) with the study ID, ``study1``, within the
+    profile matching the ID ``68deb1fa4036b3903e261aee`` and schema,
+    ``copo_single_cell``, to ENA, use the following URL:
+
+    .. tab-set::
+
+       .. tab-item:: Command Line (curl)
+
+          .. code-block:: console
+
+             $ curl -X POST "https://copo-project.org/api/profiles/68deb1fa4036b3903e261aee/schema/copo_single_cell/studies/study1/action/submit?repository=ena" -H "accept: application/json" -H "Authorization: token <token>" -d ""
+
+.. raw:: html
+
+   <br>
+
+Fetch Study Submission Status
+""""""""""""""""""""""""""""""
+
+.. collapse:: Show endpoint details
+
+   .. raw:: html
+
+      <br>
+
+   .. collapse:: Show API query parameters
+
+      .. raw:: html
+
+         <br>
+
+      .. include:: /retrieval/shared/endpoint-auth-tip.inc
+
+      * **profile_id** (required): A hexadecimal identification number of the
+        profile.
+
+      * **schema_name** (required): The name of the schema.
+
+        Options include:
+
+        * ``copo_single_cell``
+        * ``copo_image_rembi``
+        * ``copo_image_stx_fish``
+
+      * **study_id** (required): A unique reference identifier of a
+        study (or project) within a profile.
+
+      * **repository** (required): The public repository to which the study
+        (or project) will be submitted. [#f2]_
+
+        Options include:
+
+        * **ena** (European Nucleotide Archive)
+        * **zenodo** (Zenodo)
+
+   .. raw:: html
+
+      <br>
+
+   .. hint::
+
+      The words, ``manifest`` and ``checklist`` are used interchangeably. They
+      both refer to a spreadsheet.
+
+   **Usage**
+
+    This endpoint retrieves the submission status of a study (or project)
+    within a profile to a public repository by study ID, profile ID and
+    schema name. Replace ``<profile_id>``, ``<schema_name>``, ``<study_id>``
+    and ``<repository>`` with the value.
 
     .. tab-set::
 
@@ -1151,33 +891,211 @@ Publish Study
 
           .. code-block:: bash
 
-             https://copo-project.org/api/profiles/<profile_id>/schema/<schema_name>/studies/<study_id>/action/publish?repository=<repository>
+             https://copo-project.org/api/profiles/<profile_id>/schema/<schema_name>/studies/<study_id>/action/submit?repository=<repository>
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             curl -X POST "https://copo-project.org/api/profiles/<profile_id>/schema/<schema_name>/studies/<study_id>/action/publish?repository=<repository>" -H  "accept: application/json" -H  "Authorization: token <token>" -d ""
+             curl -X GET "https://copo-project.org/api/profiles/<profile_id>/schema/<schema_name>/studies/<study_id>/action/submit?repository=<repository>" -H "accept: application/json" -H "Authorization: token <token>"
+
+   **Example**
+
+    To retrieve the ENA submission status of the study (or project) with the
+    study ID, ``study1``, within the profile matching the ID
+    ``68deb1fa4036b3903e261aee`` and schema, ``copo_single_cell``, use the
+    following URL:
+
+    .. tab-set::
+
+       .. tab-item:: Web Browser
+
+          .. code-block:: bash
+
+             https://copo-project.org/api/profiles/68deb1fa4036b3903e261aee/schema/copo_single_cell/studies/study1/action/submit?repository=ena
+
+       .. tab-item:: Command Line (curl)
+
+          .. code-block:: console
+
+             $ curl -X GET "https://copo-project.org/api/profiles/68deb1fa4036b3903e261aee/schema/copo_single_cell/studies/study1/action/submit?repository=ena" -H "accept: application/json" -H "Authorization: token <token>"
+
+.. raw:: html
+
+   <br>
+
+Fetch Study Submission Accession Number
+"""""""""""""""""""""""""""""""""""""""
+
+.. collapse:: Show endpoint details
+
+   .. raw:: html
+
+      <br>
+
+   .. collapse:: Show API query parameters
+
+      .. raw:: html
+
+         <br>
+
+      .. include:: /retrieval/shared/endpoint-auth-tip.inc
+
+      * **profile_id** (required): A hexadecimal identification number of the
+        profile.
+
+      * **schema_name** (required): The name of the schema.
+
+        Options include:
+
+        * ``copo_single_cell``
+        * ``copo_image_rembi``
+        * ``copo_image_stx_fish``
+
+      * **study_id** (required): A unique reference identifier of a
+        study (or project) within a profile.
+
+      * **repository** (optional): The public repository to which the study
+        (or project) will be submitted. [#f2]_
+
+        Options include:
+
+        * **ena** (European Nucleotide Archive)
+        * **zenodo** (Zenodo)
+
+      * **return_type** (optional): Output format for the results. Options
+        include **json** (default) and **csv**
+
+   .. raw:: html
+
+      <br>
+
+   .. hint::
+
+      The words, ``manifest`` and ``checklist`` are used interchangeably. They
+      both refer to a spreadsheet.
+
+   **Usage**
+
+    This endpoint retrieves the accession number of a study (or project) that
+    was submitted to a public repository by study ID, profile ID and
+    schema name. Replace ``<profile_id>``, ``<schema_name>`` and
+    ``<study_id>`` with the value.
+
+    .. tab-set::
+
+       .. tab-item:: Web Browser
+
+          .. code-block:: bash
+
+             https://copo-project.org/api/profiles/<profile_id>/schema/<schema_name>/studies/<study_id>/action/accession?repository=<repository>
+
+       .. tab-item:: Command Line (curl)
+
+          .. code-block:: console
+
+             curl -X GET "https://copo-project.org/api/profiles/<profile_id>/schema/<schema_name>/studies/<study_id>/action/accession?repository=<repository>" -H "accept: application/json" -H "Authorization: token <token>"
+
+   **Example**
+
+    To retrieve the submission accession number for the study (or project)
+    with study ID ``study1`` within the profile ``68deb1fa4036b3903e261aee``
+    and schema ``copo_single_cell`` from Zenodo, use the following URL:
+
+    .. tab-set::
+
+       .. tab-item:: Web Browser
+
+          .. code-block:: bash
+
+             https://copo-project.org/api/profiles/68deb1fa4036b3903e261aee/schema/copo_single_cell/studies/study1/action/accession?repository=zenodo
+
+       .. tab-item:: Command Line (curl)
+
+          .. code-block:: console
+
+             $ curl -X GET "https://copo-project.org/api/profiles/68deb1fa4036b3903e261aee/schema/copo_single_cell/studies/study1/action/accession?repository=zenodo" -H "accept: application/json" -H "Authorization: token <token>"
+
+.. raw:: html
+
+   <br>
+
+Publish Study
+"""""""""""""
+
+.. collapse:: Show endpoint details
+
+   .. raw:: html
+
+      <br>
+
+   .. collapse:: Show API query parameters
+
+      .. raw:: html
+
+         <br>
+
+      .. include:: /retrieval/shared/endpoint-auth-tip.inc
+
+      * **profile_id** (required): A hexadecimal identification number of the
+        profile.
+
+      * **schema_name** (required): The name of the schema.
+
+        Options include:
+
+        * ``copo_single_cell``
+        * ``copo_image_rembi``
+        * ``copo_image_stx_fish``
+
+      * **study_id** (required): A unique reference identifier of a
+        study (or project) within a profile.
+
+      * **repository** (required): The public repository to which the study
+        (or project) will be submitted. [#f2]_
+
+        Options include:
+
+        * **ena** (European Nucleotide Archive)
+        * **zenodo** (Zenodo)
+
+   .. raw:: html
+
+      <br>
+
+   .. hint::
+
+      The words, ``manifest`` and ``checklist`` are used interchangeably. They
+      both refer to a spreadsheet.
+
+   **Usage**
+
+    This endpoint publishes a study (or project) within a profile to a public
+    repository by study ID, profile ID and schema name. Replace
+    ``<profile_id>``, ``<schema_name>``, ``<study_id>`` and ``<repository>``
+    with the value.
+
+    .. tab-set::
+
+       .. tab-item:: Command Line (curl)
+
+          .. code-block:: console
+
+             curl -X POST "https://copo-project.org/api/profiles/<profile_id>/schema/<schema_name>/studies/<study_id>/action/publish?repository=<repository>" -H "accept: application/json" -H "Authorization: token <token>" -d ""
 
    **Example**
 
     To publish a study (or project) with study ID ``study1`` within the
     profile ``68deb1fa4036b3903e261aee`` and schema ``copo_single_cell``
-    from Zenodo, use the following URL:
+    to ENA, use the following URL:
 
     .. tab-set::
-
-       .. tab-item:: Web Browser
-
-          .. code-block:: bash
-
-             https://copo-project.org/api/profiles/68deb1fa4036b3903e261aee/schema/copo_single_cell/studies/study1/action/publish?repository=ena
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-project.org/api/profiles/68deb1fa4036b3903e261aee/schema/copo_single_cell/studies/study1/action/publish?repository=ena" -H  "accept: application/json" -H  "Authorization: token 02adb0423492488ee3d4495b94cd1241ebf10551"
+             $ curl -X POST "https://copo-project.org/api/profiles/68deb1fa4036b3903e261aee/schema/copo_single_cell/studies/study1/action/publish?repository=ena" -H "accept: application/json" -H "Authorization: token <token>" -d ""
 
 .. raw:: html
 

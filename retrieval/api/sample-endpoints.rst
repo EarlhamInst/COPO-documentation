@@ -48,10 +48,7 @@ Fetch Sample Records by Project
 
          <br>
 
-      .. tip::
-
-         Filters are applied by appending them as query parameters in the API
-         URL. See the **Usage** and **Example** sections for details.
+      .. include:: /retrieval/shared/endpoint-query-tip.inc
 
       * **project** (required): The name of the project [#f1]_. Multiple
         projects can be provided as a comma (,) separated list in this
@@ -68,14 +65,14 @@ Fetch Sample Records by Project
 
     * Please include at least the ``project`` parameter value in the API URL
       to retrieve a list of ``copo_id`` [#f5]_ values for sample records
-      within that project. Replace ``{project}`` with the desired project name.
+      within that project. Replace ``{project}`` with the project name.
 
     * To apply filters, append them to the API URL as follows:
       ``sample/{project}?return_type=<return_type>``. Replace ``{project}``
-      and ``<return_type>`` with the desired values. See the example section
+      and ``<return_type>`` with the values. See the example section
       below for full usage with optional filters.
 
-    * After having retrieved the ``copo_id`` values, you can use them to
+    * After retrieving the ``copo_id`` values, you can use them to
       retrieve full sample information using the
       :ref:`sample-api-endpoint-sample-by-copo-id` endpoint.
 
@@ -111,9 +108,7 @@ Fetch Sample Records by Project
 
           .. code-block:: console
 
-              $ curl -X GET "https://copo-
-              project.org/api/sample/asg%2Cdtol%2Cerga" -H  "accept:
-              application/json"
+              $ curl -X GET "https://copo-project.org/api/sample/asg%2Cdtol%2Cerga" -H "accept: application/json"
 
 .. raw:: html
 
@@ -134,10 +129,7 @@ Fetch Sample Records by Associated Project Type
 
          <br>
 
-      .. tip::
-
-         Filters are applied by appending them as query parameters in the API
-         URL. See the **Usage** and **Example** sections for details.
+      .. include:: /retrieval/shared/endpoint-query-tip.inc
 
       * **values** (required): The subproject or secondary project to filter
         the results. [#f4]_
@@ -154,7 +146,7 @@ Fetch Sample Records by Associated Project Type
    **Usage**
 
     * Please include at least the ``values`` parameter value in the API URL to
-      retrieve sample records  given associated project type(s) in COPO.
+      retrieve sample records given associated project types in COPO.
 
     * To apply filters, append them to the API URL as follows:
       ``sample/associated_tol_project?values=<values>&standard=<standard>&retur
@@ -166,22 +158,18 @@ Fetch Sample Records by Associated Project Type
 
           .. code-block:: bash
 
-             https://copo-project.org/api/sample/associated_tol_project
+             https://copo-project.org/api/sample/associated_tol_project?values=<values>
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-
-             project.org/api/sample/associated_tol_project" -H  "accept:
-             application/json"
+             $ curl -X GET "https://copo-project.org/api/sample/associated_tol_project?values=<values>" -H "accept: application/json"
 
    **Example**
 
-     To retrieve the profile titles and associated tube or well IDs for the
-     ``ASG`` profile type and ``ERGA_COMMUNITY`` associated profile type
-     between 1st January, 2025 and 1st May, 2025 in CSV format, use the
-     following URL.
+     To retrieve sample records for the ``ERGA_COMMUNITY`` associated project
+     type in CSV format, use the following URL.
 
      The browser method will prompt a download of the CSV while the curl
      method is helpful if you are scripting or working in a terminal
@@ -193,18 +181,13 @@ Fetch Sample Records by Associated Project Type
 
           .. code-block:: bash
 
-             https://copo-project.org/api/?profile_type=ASG&associated_profile_
-             type=ERGA_COMMUNITY&d_from=2025-01-01T00:00:00+00:0&d_to=2025-05-
-             01T00:00:00+00:0&return_type=csv
+             https://copo-project.org/api/sample/associated_tol_project?values=ERGA_COMMUNITY&return_type=csv
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-project.org/api/?profile_type=ASG&asso
-             ciated_profile_type=ERGA_COMMUNITY&d_from=2025-01-
-             01T00:00:00+00:0&d_to=2025-05-01T00:00:00+00:0&return_type=csv" -H
-             "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/sample/associated_tol_project?values=ERGA_COMMUNITY&return_type=csv" -H "accept: application/json"
 
 .. raw:: html
 
@@ -225,13 +208,16 @@ Fetch Sample Project Fields by Manifest Version
 
          <br>
 
-      .. tip::
+      .. include:: /retrieval/shared/endpoint-query-tip.inc
 
-         Filters are applied by appending them as query parameters in the API
-         URL. See the **Usage** and **Example** sections for details.
-
-      * **manifest_type** (optional): The type of the manifest [#f1]_. If no
-        type is provided, all manifest types are used.
+      * **project** (required): The name of the project [#f1]_. Options
+        include **ASG**, **DTOL**, **DTOLENV** and **ERGA**
+      * **manifest_version** (optional): The version of the manifest, for
+        example, **2.5**. Include a version because requests without one can
+        return an error that lists the available versions.
+      * **standard** (optional): The :ref:`standard <mapping-api-standards>`
+        to query the endpoint. Options include: **tol** (default), **dwc**,
+        **ena** and **mixs**
       * **return_type** (optional): Output format for the results. Options
         include **json** (default) and **csv**
 
@@ -241,26 +227,28 @@ Fetch Sample Project Fields by Manifest Version
 
    **Usage**
 
+    This endpoint returns the sample fields of a project for the specified
+    manifest version. Replace ``<project>`` and ``<manifest_version>`` with
+    the values.
+
     .. tab-set::
 
        .. tab-item:: Web Browser
 
           .. code-block:: bash
 
-             https://copo-project.org/api/manifest/current_version
+             https://copo-project.org/api/sample/project/manifest_version/fields?project=<project>&manifest_version=<manifest_version>
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-
-             project.org/api/manifest/current_version" -H  "accept:
-             application/json"
+             $ curl -X GET "https://copo-project.org/api/sample/project/manifest_version/fields?project=<project>&manifest_version=<manifest_version>" -H "accept: application/json"
 
    **Example**
 
-    To retrieve sample fields for the ``ASG`` project using the latest
-    manifest version in CSV format, use the URL below.
+    To retrieve sample fields for the ``ASG`` project using manifest version
+    ``2.5`` in CSV format, use the URL below.
 
     The browser method will prompt a download of the CSV while the curl method
     is helpful if you are scripting or working in a terminal environment.
@@ -271,15 +259,13 @@ Fetch Sample Project Fields by Manifest Version
 
           .. code-block:: bash
 
-             https://copo-project.org/api/manifest/current_version?manifest_typ
-             e=ASG&return_type=csv
+             https://copo-project.org/api/sample/project/manifest_version/fields?project=ASG&manifest_version=2.5&return_type=csv
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-project.org/api/manifest/current_versi
-             on?manifest_type=ASG&return_type=csv" -H  "accept: */*"
+             $ curl -X GET "https://copo-project.org/api/sample/project/manifest_version/fields?project=ASG&manifest_version=2.5&return_type=csv" -H "accept: */*"
 
 .. raw:: html
 
@@ -300,9 +286,9 @@ Fetch Profile Titles & Associated Tube or Well IDs
 
          <br>
 
-      * **profile_type** (required): The type of profile to be created. [#f1]_
-      * **associated_profile_type** (optional): The subproject or secondary
-        profile type to filter the results. [#f2]_
+      * **project** (required): The name of the project. [#f1]_
+      * **associated_tol_project** (optional): The subproject or secondary
+        project to filter the results. [#f4]_
       * **d_from** (optional): Start date for filtering (format: YYYY-MM-
         DDTHH:MM:SS+00:00)
       * **d_to** (optional): End date for filtering (format: YYYY-MM-
@@ -314,15 +300,15 @@ Fetch Profile Titles & Associated Tube or Well IDs
 
       ::
 
-         profile/tube_or_well_ids?
-         profile_type=<profile_type>&associated_profile
-         _type=<associated_profile_type>&
+         sample/tube_or_well_ids?
+         project=<project>&
+         associated_tol_project=<associated_tol_project>&
          d_from=<d_from>&d_to=<d_to>&
          return_type=<return_type>
 
 
-      Replace ``<profile_type>``, ``<associated_profile_type>``, ``<d_from>``,
-      ``<d_to>`` and ``<return_type>`` with the desired values. See the
+      Replace ``<project>``, ``<associated_tol_project>``, ``<d_from>``,
+      ``<d_to>`` and ``<return_type>`` with the values. See the
       example below.
 
    .. raw:: html
@@ -331,10 +317,9 @@ Fetch Profile Titles & Associated Tube or Well IDs
 
    **Usage**
 
-    Please include at least the ``profile_type`` parameter value in the API
+    Please include at least the ``project`` parameter value in the API
     URL to retrieve a list of profile titles and associated tube or well IDs
-    for the specified profile type. Replace ``<profile_type>`` with the
-    desired value.
+    for the specified project. Replace ``<project>`` with the value.
 
     .. tab-set::
 
@@ -342,18 +327,18 @@ Fetch Profile Titles & Associated Tube or Well IDs
 
           .. code-block:: bash
 
-             https://copo-project.org/api/profile/tube_or_well_ids?profile_type=<profile_type>
+             https://copo-project.org/api/sample/tube_or_well_ids?project=<project>
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X POST "https://copo-project.org/api/profile/tube_or_well_ids?profile_type=<profile_type>" -H  "accept: */*" -d ""
+             $ curl -X GET "https://copo-project.org/api/sample/tube_or_well_ids?project=<project>" -H "accept: */*"
 
    **Example**
 
     To retrieve the profile titles and associated tube or well IDs for the
-    ``ERGA`` profile type and ``ERGA_COMMUNITY`` associated profile type
+    ``ERGA`` project and ``ERGA_COMMUNITY`` associated project type
     between 1st January, 2025 and 1st May, 2025 in CSV format, use the
     following URL.
 
@@ -366,18 +351,13 @@ Fetch Profile Titles & Associated Tube or Well IDs
 
           .. code-block:: bash
 
-             https://copo-project.org/api/?profile_type=ERGA&associated_profile
-             _type=ERGA_COMMUNITY&d_from=2025-01-01T00:00:00+00:0&d_to=2025-05-
-             01T00:00:00+00:0&return_type=csv
+             https://copo-project.org/api/sample/tube_or_well_ids?project=ERGA&associated_tol_project=ERGA_COMMUNITY&d_from=2025-01-01T00:00:00+00:00&d_to=2025-05-01T00:00:00+00:00&return_type=csv
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X POST "https://copo-project.org/api/profile/tube_or_well_
-             ids?profile_type=ERGA&associated_profile_type=ERGA_COMMUNITY&d_fro
-             m=2025-01-01T00:00:00+00:0&d_to=2025-05-
-             01T00:00:00+00:0&return_type=csv" -H  "accept: */*" -d ""
+             $ curl -X GET "https://copo-project.org/api/sample/tube_or_well_ids?project=ERGA&associated_tol_project=ERGA_COMMUNITY&d_from=2025-01-01T00:00:00+00:00&d_to=2025-05-01T00:00:00+00:00&return_type=csv" -H "accept: */*"
 
 .. raw:: html
 
@@ -398,10 +378,7 @@ Fetch Sample Records between Dates
 
          <br>
 
-      .. tip::
-
-         Filters are applied by appending them as query parameters in the API
-         URL. See the **Usage** and **Example**  sections for details.
+      .. include:: /retrieval/shared/endpoint-query-tip.inc
 
       * **from** (required): Start date for filtering (format: YYYY-MM-
         DDTHH:MM:SS+00:00)
@@ -421,7 +398,7 @@ Fetch Sample Records between Dates
 
     Please include at least the ``from`` and ``to`` parameter values in the
     API URL to retrieve sample records. Replace ``{from}`` and ``{to}`` with
-    the desired start and end dates respectively.
+    the start and end dates respectively.
 
     .. tab-set::
 
@@ -448,15 +425,13 @@ Fetch Sample Records between Dates
 
           .. code-block:: bash
 
-             https://copo-project.org/api/sample/2025-01-01T00:00:00+00:0/2025-05-01T00:00:00+00:0
+             https://copo-project.org/api/sample/2025-01-01T00:00:00+00:00/2025-05-01T00:00:00+00:00
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-project.org/api/sample/2025-01-
-             01T00:00:00+00:0/2025-05-01T00:00:00+00:0" -H  "accept:
-             application/json"
+             $ curl -X GET "https://copo-project.org/api/sample/2025-01-01T00:00:00+00:00/2025-05-01T00:00:00+00:00" -H "accept: application/json"
 
 .. raw:: html
 
@@ -479,10 +454,7 @@ Fetch Updatable Fields by Project
 
          <br>
 
-      .. tip::
-
-         Filters are applied by appending them as query parameters in the API
-         URL. See the **Usage** and **Example** sections for details.
+      .. include:: /retrieval/shared/endpoint-query-tip.inc
 
       * **project** (required): The name of the project [#f1]_. Multiple
         projects can be provided as a comma (,) separated list in this
@@ -503,12 +475,12 @@ Fetch Updatable Fields by Project
     * Please include at least the ``project`` parameter value in the API URL
       to retrieve list of fields that can be updated when a manifest is
       reuploaded/resubmitted in COPO based on that project. Replace
-      ``<project>`` with the desired project name.
+      ``<project>`` with the project name.
 
     * To apply filters, append them to the API URL as follows:
       ``sample/updatable_fields?project=<project>&standard=<standard>&return_ty
       pe=<return_type>``. Replace ``<project>``, ``<standard>`` and
-      ``<return_type>`` with the desired values. See the example section below
+      ``<return_type>`` with the values. See the example section below
       for full usage with optional filters.
 
     .. tab-set::
@@ -539,15 +511,13 @@ Fetch Updatable Fields by Project
 
           .. code-block:: bash
 
-             https://copo-project.org/api/sample/updatable_fields?project=DTOL&
-             standard=dwc&return_type=csv
+             https://copo-project.org/api/sample/updatable_fields?project=DTOL&standard=dwc&return_type=csv
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-              $ curl -X GET "https://copo-project.org/api/sample/updatable_fiel
-              ds?project=DTOL&standard=dwc&return_type=csv" -H  "accept: */*"
+              $ curl -X GET "https://copo-project.org/api/sample/updatable_fields?project=DTOL&standard=dwc&return_type=csv" -H "accept: */*"
 
 .. raw:: html
 
@@ -570,10 +540,7 @@ Fetch Sample Records by COPO ID
 
          <br>
 
-      .. tip::
-
-         Filters are applied by appending them as query parameters in the API
-         URL. See the **Usage** and **Example** sections for details.
+      .. include:: /retrieval/shared/endpoint-query-tip.inc
 
       * **copo_ids** (required): The unique identifier of the sample record
         [#f5]_. Multiple copo IDs can be provided as a comma (,) separated
@@ -607,9 +574,7 @@ Fetch Sample Records by COPO ID
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-
-             project.org/api/sample/copo_id/{copo_ids}" -H  "accept:
-             application/json"
+             $ curl -X GET "https://copo-project.org/api/sample/copo_id/{copo_ids}" -H "accept: application/json"
 
    **Example**
 
@@ -625,20 +590,13 @@ Fetch Sample Records by COPO ID
 
           .. code-block:: bash
 
-             https://copo-project.org/api/sample/copo_id/67e14bbf5b9e8a38259f95
-             eb%2C67e14bbf5b9e8a38259f95ec%2C67e14bbf5b9e8a38259f95ed%2C67e14bb
-             f5b9e8a38259f95ee%2C67e14bbf5b9e8a38259f95ef%2C67e14bbf5b9e8a38259
-             f95f0%2C67e14bbf5b9e8a38259f95f1
+             https://copo-project.org/api/sample/copo_id/67e14bbf5b9e8a38259f95eb%2C67e14bbf5b9e8a38259f95ec%2C67e14bbf5b9e8a38259f95ed%2C67e14bbf5b9e8a38259f95ee%2C67e14bbf5b9e8a38259f95ef%2C67e14bbf5b9e8a38259f95f0%2C67e14bbf5b9e8a38259f95f1
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-project.org/api/sample/copo_id/67e14bb
-             f5b9e8a38259f95eb%2C67e14bbf5b9e8a38259f95ec%2C67e14bbf5b9e8a38259
-             f95ed%2C67e14bbf5b9e8a38259f95ee%2C67e14bbf5b9e8a38259f95ef%2C67e1
-             4bbf5b9e8a38259f95f0%2C67e14bbf5b9e8a38259f95f1" -H  "accept:
-             application/json"
+             $ curl -X GET "https://copo-project.org/api/sample/copo_id/67e14bbf5b9e8a38259f95eb%2C67e14bbf5b9e8a38259f95ec%2C67e14bbf5b9e8a38259f95ed%2C67e14bbf5b9e8a38259f95ee%2C67e14bbf5b9e8a38259f95ef%2C67e14bbf5b9e8a38259f95f0%2C67e14bbf5b9e8a38259f95f1" -H "accept: application/json"
 
 .. raw:: html
 
@@ -659,15 +617,12 @@ Fetch Sample Records by Biosample Accession
 
          <br>
 
-      .. tip::
+      .. include:: /retrieval/shared/endpoint-query-tip.inc
 
-         Filters are applied by appending them as query parameters in the API
-         URL. See the **Usage** and **Example** sections for details.
-
-      * **biosampleAccessions** (required): The accession number (s) assigned
+      * **biosampleAccessions** (required): The accession numbers assigned
         by :abbr:`ENA (European Nucleotide Archive)` [#f2]_ after sample
-        submission  accession(s) of the sample records to be retrieved.
-        Multiple biosample accessions [#f6]_  can be provided as a comma (,)
+        submission accessions of the sample records to be retrieved.
+        Multiple biosample accessions [#f6]_ can be provided as a comma (,)
         separated list in this endpoint. Commas (,) are represented as ``%2C``
         URL-encoded values in the API :abbr:`URL (Uniform Resource Locator)`.
       * **standard** (optional): The :ref:`standard <mapping-api-standards>` to
@@ -684,12 +639,12 @@ Fetch Sample Records by Biosample Accession
 
     * Please include at least the ``biosampleAccessions`` parameter value in
       the API URL to retrieve sample records by biosample accession. Replace
-      ``{biosampleAccessions}`` with the  desired biosample accession(s).
+      ``{biosampleAccessions}`` with the biosample accessions.
 
     * To apply filters, append them to the API URL as follows:
       ``sample/biosampleAccession/{biosampleAccessions}?standard=<standard>&ret
       urn_type=<return_type>``. Replace ``{biosampleAccessions}``,
-      ``<standard>`` and ``<return_type>`` with the desired values.
+      ``<standard>`` and ``<return_type>`` with the values.
       See the example section below for full usage with optional filters.
 
     This results in full sample information for the sample record returned
@@ -701,16 +656,13 @@ Fetch Sample Records by Biosample Accession
 
           .. code-block:: bash
 
-            https://copo-
-            project.org/api/sample/biosampleAccessions/{biosampleAccessions}
+            https://copo-project.org/api/sample/biosampleAccession/{biosampleAccessions}
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-
-             project.org/api/sample/biosampleAccessions/{biosampleAccessions}"
-             -H  "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/sample/biosampleAccession/{biosampleAccessions}" -H "accept: application/json"
 
    **Example**
 
@@ -725,17 +677,13 @@ Fetch Sample Records by Biosample Accession
 
           .. code-block:: bash
 
-             https://copo-project.org/api/sample/biosampleAccessions/SAMEA12816
-             320%2CSAMEA115502883%2CSAMEA112168601%2CSAMEA112168603?standard=mi
-             xs&return_type=json
+             https://copo-project.org/api/sample/biosampleAccession/SAMEA12816320%2CSAMEA115502883%2CSAMEA112168601%2CSAMEA112168603?standard=mixs&return_type=json
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-project.org/api/sample/biosampleAccess
-             ions/SAMEA12816320%2CSAMEA115502883%2CSAMEA112168601%2CSAMEA112168
-             603?standard=mixs&return_type=json" -H  "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/sample/biosampleAccession/SAMEA12816320%2CSAMEA115502883%2CSAMEA112168601%2CSAMEA112168603?standard=mixs&return_type=json" -H "accept: application/json"
 
 .. raw:: html
 
@@ -756,15 +704,12 @@ Fetch Sample Records by Field and Values
 
          <br>
 
-      .. tip::
-
-         Filters are applied by appending them as query parameters in the API
-         URL. See the **Usage** and **Example**  sections for details.
+      .. include:: /retrieval/shared/endpoint-query-tip.inc
 
       * **field** (required): The field to filter the sample records by.
         Choose from the list of available fields in this
         `endpoint <sample-api-method-get-by-field-value_>`__.
-      * **values** (required): The value(s) of the field to filter the sample
+      * **values** (required): The values of the field to filter the sample
         records by. Multiple values can be provided as a comma (,) separated
         list in this endpoint. Commas (,) are represented as ``%2C``
         URL-encoded values in the API :abbr:`URL (Uniform Resource Locator)`.
@@ -790,13 +735,13 @@ Fetch Sample Records by Field and Values
 
     * Please include at least the ``field`` and ``values`` parameter values in
       the API URL to retrieve sample records by field and values. Replace
-      ``{field}`` with the desired field name and ``{values}`` with the
-      desired value(s).
+      ``{field}`` with the field name and ``{values}`` with the
+      values.
 
     * To apply filters, append them to the API URL as follows:
       ``sample/sample_field/{field}/{values}?standard=<standard>&return_type=<r
       eturn_type>``. Replace ``{field}``, ``{values}``, ``<standard>`` and
-      ``<return_type>`` with the desired values. See the example section
+      ``<return_type>`` with the values. See the example section
       below for full usage with optional filters.
 
     .. tab-set::
@@ -811,9 +756,7 @@ Fetch Sample Records by Field and Values
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-
-             project.org/api/sample/sample_field/{field}/{values}" -H  "accept:
-             application/json"
+             $ curl -X GET "https://copo-project.org/api/sample/sample_field/{field}/{values}" -H "accept: application/json"
 
    **Example**
 
@@ -831,17 +774,13 @@ Fetch Sample Records by Field and Values
 
           .. code-block:: bash
 
-            https://copo-project.org/api/sample/sample_field/SCIENTIFIC_NAME/Ma
-            rifugia%20cavatica%2CGraellsia%20isabellae%2CValencia%20hispanica?r
-            eturn_type=csv
+            https://copo-project.org/api/sample/sample_field/SCIENTIFIC_NAME/Marifugia%20cavatica%2CGraellsia%20isabellae%2CValencia%20hispanica?return_type=csv
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-project.org/api/sample/sample_field/SC
-             IENTIFIC_NAME/Marifugia%20cavatica%2CGraellsia%20isabellae%2CValen
-             cia%20hispanica?return_type=csv" -H  "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/sample/sample_field/SCIENTIFIC_NAME/Marifugia%20cavatica%2CGraellsia%20isabellae%2CValencia%20hispanica?return_type=csv" -H "accept: application/json"
 
 .. raw:: html
 
@@ -862,10 +801,7 @@ Fetch Sample Records by Sequencing Centre
 
          <br>
 
-      .. tip::
-
-         Filters are applied by appending them as query parameters in the API
-         URL. See the **Usage** and **Example** sections for details.
+      .. include:: /retrieval/shared/endpoint-query-tip.inc
 
       * **sequencing_centre** (required): The name of the sequencing centre
         used to filter sample records. Choose from the
@@ -883,7 +819,7 @@ Fetch Sample Records by Sequencing Centre
 
     Please include at least the ``sequencing_centre`` parameter value in the
     API URL to retrieve full sample information for that sequencing centre.
-    Replace ``<sequencing-centre>`` with the desired sequencing centre name.
+    Replace ``<sequencing-centre>`` with the sequencing centre name.
 
     .. tab-set::
 
@@ -891,16 +827,13 @@ Fetch Sample Records by Sequencing Centre
 
           .. code-block:: bash
 
-             https://copo-project.org/api/sample/sequencing_centre?sequencing_c
-             entre=<sequencing-centre>
+             https://copo-project.org/api/sample/sequencing_centre?sequencing_centre=<sequencing-centre>
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-project.org/api/sample/sequencing_cent
-             re?sequencing_centre=<sequencing-centre>" -H  "accept:
-             application/json"
+             $ curl -X GET "https://copo-project.org/api/sample/sequencing_centre?sequencing_centre=<sequencing-centre>" -H "accept: application/json"
 
    **Example**
 
@@ -913,16 +846,13 @@ Fetch Sample Records by Sequencing Centre
 
           .. code-block:: bash
 
-             https://copo-project.org/api/sample/sequencing_centre?sequencing_c
-             entre=EARLHAM%20INSTITUTE
+             https://copo-project.org/api/sample/sequencing_centre?sequencing_centre=EARLHAM%20INSTITUTE
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-            $ curl -X GET "https://copo-project.org/api/sample/sequencing_centr
-            e?sequencing_centre=EARLHAM%20INSTITUTE" -H  "accept:
-            application/json"
+            $ curl -X GET "https://copo-project.org/api/sample/sequencing_centre?sequencing_centre=EARLHAM%20INSTITUTE" -H "accept: application/json"
 
 .. raw:: html
 
@@ -943,13 +873,10 @@ Fetch Sample Records by Taxon ID
 
          <br>
 
-      .. tip::
+      .. include:: /retrieval/shared/endpoint-query-tip.inc
 
-         Filters are applied by appending them as query parameters in the API
-         URL. See the **Usage** and **Example**  sections for details.
-
-      * **taxon_ids** (required): The taxon ID(s) of the sample records to be
-        retrieved. Multiple taxon IDs can be  provided as a comma (,)
+      * **taxon_ids** (required): The taxon IDs of the sample records to be
+        retrieved. Multiple taxon IDs can be provided as a comma (,)
         separated list in this endpoint. Commas (,) are represented as ``%2C``
         URL-encoded values in the API :abbr:`URL (Uniform Resource Locator)`.
       * **standard** (optional): The :ref:`standard <mapping-api-standards>`
@@ -966,13 +893,13 @@ Fetch Sample Records by Taxon ID
 
     * Please include at least the ``taxon_ids`` parameter values in the API
       URL to retrieve sample records by taxon IDs. Replace ``{taxon_ids}``
-      in the URL below with the taxon ID(s) of the sample records to be
+      in the URL below with the taxon IDs of the sample records to be
       retrieved.
 
     * To apply filters, append them to the API URL as follows:
       ``sample/taxon_id/{taxon_ids}?standard=<standard>&return_type=<return_typ
       e>``. Replace ``{taxon_ids}``, ``<standard>`` and ``<return_type>``
-      with the desired values. See the example section below for full usage
+      with the values. See the example section below for full usage
       with multiple taxon IDs and optional filters.
 
     .. tab-set::
@@ -987,9 +914,7 @@ Fetch Sample Records by Taxon ID
 
           .. code-block:: console
 
-            $ curl -X GET "https://copo-
-            project.org/api/sample/taxon_id/{taxon_ids}" -H  "accept:
-            application/json"
+            $ curl -X GET "https://copo-project.org/api/sample/taxon_id/{taxon_ids}" -H "accept: application/json"
 
    **Example**
 
@@ -1007,15 +932,13 @@ Fetch Sample Records by Taxon ID
 
           .. code-block:: bash
 
-             https://copo-project.org/api/sample/taxon_id/6344%2C199168%2C26148
-             11?standard=mixs
+             https://copo-project.org/api/sample/taxon_id/6344%2C199168%2C2614811?standard=mixs
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-project.org/api/sample/taxon_id/6344%2
-             C199168%2C2614811?standard=mixs" -H  "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/sample/taxon_id/6344%2C199168%2C2614811?standard=mixs" -H "accept: application/json"
 
 .. raw:: html
 
@@ -1036,19 +959,9 @@ Fetch Sample Records that have Image Submissions
 
          <br>
 
-      .. tip::
+      .. include:: /retrieval/shared/endpoint-query-tip.inc
 
-         Filters are applied by appending them as query parameters in the API
-         URL. See the **Usage** and **Example** sections for details.
-
-      * **profile_type** (required): The name of the project. [#f1]_
-      * **associated_profile_type** (optional): The associated project type of
-        the sample records. This is the project type that the sample is a
-        subproject of.
-
-        For example, a sample may be associated with a project type of
-        :abbr:`BGE (Biodiversity Genomics Europe)` but the sample itself may
-        be an :abbr:`ERGA (European Reference Genome Atlas)` sample.
+      * **project** (required): The name of the project. [#f1]_
       * **d_from** (optional): Start date for filtering (format: YYYY-MM-
         DDTHH:MM:SS+00:00)
       * **d_to** (optional): End date for filtering (format: YYYY-MM-
@@ -1067,9 +980,9 @@ Fetch Sample Records that have Image Submissions
       ``<project>`` with the name of the project.
 
     * To apply filters, append them to the API URL as follows:
-      ``sample/with_submitted_bioimages?project=<project>&from=<date>&to=<date>
-      &return_type=<return_type>``. Replace ``<project>``, ``<from>``,
-      ``<to>`` and ``<return_type>`` with the project name, start date, end
+      ``sample/with_submitted_bioimages?project=<project>&d_from=<d_from>&d_to
+      =<d_to>&return_type=<return_type>``. Replace ``<project>``, ``<d_from>``,
+      ``<d_to>`` and ``<return_type>`` with the project name, start date, end
       date and return type respectively. See the example below.
 
     .. tab-set::
@@ -1078,21 +991,19 @@ Fetch Sample Records that have Image Submissions
 
           .. code-block:: bash
 
-            https://copo-
-            project.org/api/sample/with_submitted_bioimages?project=<project>
+            https://copo-project.org/api/sample/with_submitted_bioimages?project=<project>
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-            $ curl -X GET "https://copo-
-            project.org/api/sample/with_submitted_bioimages?project=<project>"
-            -H  "accept: application/json"
+            $ curl -X GET "https://copo-project.org/api/sample/with_submitted_bioimages?project=<project>" -H "accept: application/json"
 
    **Example**
 
-    Additional filters like ``from``, ``to`` and ``return_type`` are optional.
-    Replace each parameter with the desired values. To retrieve sample records
+    Additional filters like ``d_from``, ``d_to`` and ``return_type`` are
+    optional.
+    Replace each parameter with the values. To retrieve sample records
     with image submissions for the project ``ERGA`` between 1st January, 2025
     and 1st May, 2025 and return the results in CSV format, use the following.
 
@@ -1105,17 +1016,13 @@ Fetch Sample Records that have Image Submissions
 
           .. code-block:: bash
 
-             https://copo-project.org/api/sample/with_submitted_bioimages?proje
-             ct=erga&from=2025-01-01T00:00:00+00:0&to=2025-05-
-             01T00:00:00+00:0&return_type=csv
+             https://copo-project.org/api/sample/with_submitted_bioimages?project=erga&d_from=2025-01-01T00:00:00+00:00&d_to=2025-05-01T00:00:00+00:00&return_type=csv
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-              $ curl -X GET "https://copo-project.org/api/sample/with_submitted
-              _bioimages?project=erga&from=2025-01-01T00:00:00+00:0&to=2025-05-
-              01T00:00:00+00:0&return_type=csv" -H  "accept: application/json"
+              $ curl -X GET "https://copo-project.org/api/sample/with_submitted_bioimages?project=erga&d_from=2025-01-01T00:00:00+00:00&d_to=2025-05-01T00:00:00+00:00&return_type=csv" -H "accept: application/json"
 
 .. raw:: html
 

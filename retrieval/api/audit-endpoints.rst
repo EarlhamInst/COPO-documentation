@@ -90,7 +90,7 @@ Fetch Sample Updates
    **Example**
 
     To retrieve sample updates for the sample with the COPO ID
-    ``67d461e318e6e19d10b37901`` in the project ``DTOL`` by the  updatable
+    ``67d461e318e6e19d10b37901`` in the project ``DTOL`` by the updatable
     field `SCIENTIFIC_NAME` and return the results in JSON format, use the
     following:
 
@@ -100,17 +100,13 @@ Fetch Sample Updates
 
           .. code-block:: bash
 
-             https://copo-project.org/api/audit/samples?copo_id=67d461e318e6e19
-             d10b37901&project=DTOL&updatable_field=SCIENTIFIC_NAME&return_type
-             =json
+             https://copo-project.org/api/audit/samples?copo_id=67d461e318e6e19d10b37901&project=DTOL&updatable_field=SCIENTIFIC_NAME&return_type=json
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-project.org/api/audit/samples?copo_id=
-             67d461e318e6e19d10b37901&project=DTOL&updatable_field=SCIENTIFIC_N
-             AME&return_type=json" -H  "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/audit/samples?copo_id=67d461e318e6e19d10b37901&project=DTOL&updatable_field=SCIENTIFIC_NAME&return_type=json" -H "accept: application/json"
 
 .. raw:: html
 
@@ -167,9 +163,7 @@ Fetch Sample Updates Between Dates
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-
-             project.org/api/audit/sample/{from}/{to}" -H  "accept:
-             application/json"
+             $ curl -X GET "https://copo-project.org/api/audit/sample/{from}/{to}" -H "accept: application/json"
 
    **Example**
 
@@ -182,16 +176,13 @@ Fetch Sample Updates Between Dates
 
           .. code-block:: bash
 
-             https://copo-project.org/api/audit/sample/2025-01-
-             01T00:00:00+00:0/2025-05-01T00:00:00+00:0?return_type=csv
+             https://copo-project.org/api/audit/sample/2025-01-01T00:00:00+00:00/2025-05-01T00:00:00+00:00?return_type=csv
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-project.org/api/audit/sample/2025-01-
-             01T00:00:00+00:0/2025-05-01T00:00:00+00:0?return_type=csv" -H
-             "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/audit/sample/2025-01-01T00:00:00+00:00/2025-05-01T00:00:00+00:00?return_type=csv" -H "accept: application/json"
 
 .. raw:: html
 
@@ -214,13 +205,10 @@ Fetch Sample Updates by Manifest ID
 
          <br>
 
-      * **manifest_id** (required): The manifest ID (s) assigned to sample
+      * **manifest_id** (required): The manifest IDs assigned to sample
         records. Multiple manifest IDs can be provided as a comma (,)
         separated list in this endpoint. Commas (,) are represented as ``%2C``
         URL-encoded values in the API :abbr:`URL (Uniform Resource Locator)`.
-      * **standard** (optional): The :ref:`standard <mapping-api-standards>`
-        to query the endpoint. Options include **tol** (default), **dwc**,
-        **ena** and **mixs**.
       * **return_type** (optional): Output format for the results. Options
         include **json** (default) and **csv**
 
@@ -229,10 +217,9 @@ Fetch Sample Updates by Manifest ID
         ::
 
            audit/sample/manifest_id/{manifest_id}?
-           standard=<standard>&return_type=<return_type>
+           return_type=<return_type>
 
-        Replace ``{manifest_id}``, ``<standard>`` and ``<return_type>`` with
-        the desired values. See the example below.
+        Replace ``{manifest_id}`` and ``<return_type>`` with the values. See the example below.
 
    .. raw:: html
 
@@ -242,7 +229,7 @@ Fetch Sample Updates by Manifest ID
 
     Please include at least the ``manifest_id`` value to retrieve a list of
     sample updates by manifest :abbr:`IDs (Identifications)` [#f2]_. Replace
-    ``{manifest_id}`` in the URL below with the desired manifest ID(s).
+    ``{manifest_id}`` in the URL below with the manifest IDs.
 
     .. tab-set::
 
@@ -250,22 +237,19 @@ Fetch Sample Updates by Manifest ID
 
           .. code-block:: bash
 
-             https://copo-
-             project.org/api/audit/sample/manifest_id/{manifest_id}
+             https://copo-project.org/api/audit/sample/manifest_id/{manifest_id}
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-
-             project.org/api/audit/sample/manifest_id/{manifest_id}" -H
-             "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/audit/sample/manifest_id/{manifest_id}" -H "accept: application/json"
 
    **Example**
 
     To retrieve sample records with the manifest IDs -
     ``f8e5c23d-f735-439f-bfaf-a6886e31741e`` and
-    ``046632f0-0869-4a3b-b3c3-cd22158b4b12`` in the **ena** standard and
+    ``046632f0-0869-4a3b-b3c3-cd22158b4b12`` and
     return the results in **csv** format, use the following.
 
     The browser method will prompt a download of the CSV while the curl method
@@ -277,18 +261,13 @@ Fetch Sample Updates by Manifest ID
 
           .. code-block:: bash
 
-             https://copo-project.org/api/sample/manifest_id/f8e5c23d-f735-
-             439f-bfaf-a6886e31741e%2C046632f0-0869-4a3b-b3c3-
-             cd22158b4b12?standard=ena&return_type=csv
+             https://copo-project.org/api/audit/sample/manifest_id/f8e5c23d-f735-439f-bfaf-a6886e31741e%2C046632f0-0869-4a3b-b3c3-cd22158b4b12?return_type=csv
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-project.org/api/sample/manifest_id/f8e
-             5c23d-f735-439f-bfaf-a6886e31741e%2C046632f0-0869-4a3b-b3c3-
-             cd22158b4b12?standard=ena&return_type=csv" -H  "accept:
-             application/json"
+             $ curl -X GET "https://copo-project.org/api/audit/sample/manifest_id/f8e5c23d-f735-439f-bfaf-a6886e31741e%2C046632f0-0869-4a3b-b3c3-cd22158b4b12?return_type=csv" -H "accept: application/json"
 
 .. raw:: html
 
@@ -327,7 +306,7 @@ Fetch Sample Updates by Update Type
           project=<project>&return_type=<return_type>
 
         Replace ``{update_type}``, ``<project>`` and ``<return_type>`` with
-        the desired values. See the example below.
+        the values. See the example below.
 
    .. raw:: html
 
@@ -337,7 +316,7 @@ Fetch Sample Updates by Update Type
 
     Please include at least the ``update_type`` value to retrieve a list of
     sample updates by update type. Replace ``{update_type}`` in the URL below
-    with the desired value.
+    with the value.
 
     .. tab-set::
 
@@ -345,16 +324,13 @@ Fetch Sample Updates by Update Type
 
           .. code-block:: bash
 
-             https://copo-
-             project.org/api/audit/sample/update_type/{update_type}
+             https://copo-project.org/api/audit/sample/update_type/{update_type}
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-
-             project.org/api/audit/sample/update_type/{update_type}" -H
-             "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/audit/sample/update_type/{update_type}" -H "accept: application/json"
 
    **Example**
 
@@ -368,16 +344,13 @@ Fetch Sample Updates by Update Type
 
             .. code-block:: bash
 
-               https://copo-project.org/api/audit/sample/update_type/user?proje
-               ct=ASG&project=DTOL&project=ERGA
+               https://copo-project.org/api/audit/sample/update_type/user?project=ASG&project=DTOL&project=ERGA
 
         .. tab-item:: Command Line (curl)
 
             .. code-block:: console
 
-               $ curl -X GET "https://copo-project.org/api/audit/sample/update_
-               type/user?project=ASG&project=DTOL&project=ERGA" -H  "accept:
-               application/json"
+               $ curl -X GET "https://copo-project.org/api/audit/sample/update_type/user?project=ASG&project=DTOL&project=ERGA" -H "accept: application/json"
 
 .. raw:: html
 
@@ -416,7 +389,7 @@ Fetch Sample Updates by Field and Field Value
         ``/audit/sample/{field}/{field_value}?return_type=<return_type>``.
 
         Replace ``{field}``, ``{field_value}`` and ``<return_type>`` with the
-        desired values. See the example below.
+        values. See the example below.
 
    .. raw:: html
 
@@ -426,7 +399,7 @@ Fetch Sample Updates by Field and Field Value
 
     Please include at least the ``field`` and ``field_value`` values to
     retrieve a list of sample updates by field and field value. Replace
-    ``{field}`` and ``{field_value}`` in the URL below with the desired field
+    ``{field}`` and ``{field_value}`` in the URL below with the field
     and field value.
 
     .. tab-set::
@@ -441,9 +414,7 @@ Fetch Sample Updates by Field and Field Value
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-
-             project.org/api/audit/sample/{field}/{field_value}" -H  "accept:
-             application/json"
+             $ curl -X GET "https://copo-project.org/api/audit/sample/{field}/{field_value}" -H "accept: application/json"
 
     **Example**
 
@@ -457,16 +428,13 @@ Fetch Sample Updates by Field and Field Value
 
            .. code-block:: bash
 
-              https://copo-
-              project.org/api/audit/sample/SPECIMEN_ID/ERGA_JB_4431_00001
+              https://copo-project.org/api/audit/sample/SPECIMEN_ID/ERGA_JB_4431_00001
 
         .. tab-item:: Command Line (curl)
 
            .. code-block:: console
 
-              $ curl -X GET "https://copo-
-              project.org/api/audit/sample/SPECIMEN_ID/ERGA_JB_4431_00001" -H
-              "accept: application/json"
+              $ curl -X GET "https://copo-project.org/api/audit/sample/SPECIMEN_ID/ERGA_JB_4431_00001" -H "accept: application/json"
 
 .. raw:: html
 

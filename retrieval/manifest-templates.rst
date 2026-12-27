@@ -70,7 +70,7 @@ The following are various ways to retrieve a SOP for a manifest:
 
    * Select a manifest option from the dropdown menu in the
      **Manifest/Checklist Type** column
-   * Click the **Download** button for the desired manifest to reveal the
+   * Click the **Download** button for the manifest to reveal the
      download options
    * Click the **Standard Operating Procedure (SOP)** option to download the
      SOP.

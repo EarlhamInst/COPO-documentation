@@ -59,7 +59,7 @@ Fetch Mapped fields for the latest manifest version
       =<project>&standard=<standard>&return_type=<return_type>``.
 
       Replace ``<project>``, ``<standard>`` and ``<return_type>`` with the
-      desired values. See the example below.
+      values. See the example below.
 
    .. raw:: html
 
@@ -69,7 +69,7 @@ Fetch Mapped fields for the latest manifest version
 
     Please include at least the ``project`` parameter value in the API URL to
     retrieve the mapped fields for the latest manifest version. Replace
-    ``<project>`` with the desired project name.
+    ``<project>`` with the project name.
 
     .. tab-set::
 
@@ -83,7 +83,7 @@ Fetch Mapped fields for the latest manifest version
 
           .. code-block:: bash
 
-             $ curl -X GET "https://copo-project.org/api/mapping?project=<project>" -H  "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/mapping?project=<project>" -H "accept: application/json"
 
    **Example**
 
@@ -102,7 +102,7 @@ Fetch Mapped fields for the latest manifest version
 
           .. code-block:: bash
 
-             $ curl -X GET "https://copo-project.org/api/mapping?project=dtol&standard=dwc" -H  "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/mapping?project=dtol&standard=dwc" -H "accept: application/json"
 
 .. raw:: html
 

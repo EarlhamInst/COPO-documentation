@@ -32,7 +32,7 @@ successful submissions:
    and which project the approving sample manager belongs to.
 
    The **Status** column indicates the current status of the submission. Once
-   the submission are approved and has been successful, the status will be
+   the submission is approved and has been successful, the status will be
    marked as **accepted**.
 
 Accessions can be explored through the following ways:

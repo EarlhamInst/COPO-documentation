@@ -41,7 +41,7 @@ Retrieve Total Number of COPO Users
 
           .. code-block:: bash
 
-             $ curl -X GET "https://copo-project.org/api/stats/number_of_users" -H  "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/stats/number_of_users" -H "accept: application/json"
 
 .. raw:: html
 
@@ -77,12 +77,12 @@ Retrieve Number of Sample Records by Type and Date
 
     * Please include at least the ``sample_type`` parameter value in the API
       URL to retrieve the total number of samples for that sample type.
-      Replace ``{sample_type}`` with the desired value.
+      Replace ``{sample_type}`` with the value.
 
     * To apply filters, append them to the API URL as follows:
       ``sample_type/{sample_type}?d_from=<start_date>&d_to=<end_date>``.
       Replace ``{sample_type}``, ``<start_date>`` and ``<end_date>`` with
-      the desired values. See the example below.
+      the values. See the example below.
 
     * If no sample type, no start date and no end date are provided, COPO will
       return the total number of samples.
@@ -118,7 +118,7 @@ Retrieve Number of Sample Records by Type and Date
 
           .. code-block:: bash
 
-             $ curl -X GET "https://copo-project.org/api/stats/number_of_samples/asg?d_from=2025-01-01T00:00:00+00:00&d_to=2025-05-01T00:00:00+00:00" -H  "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/stats/number_of_samples/asg?d_from=2025-01-01T00:00:00+00:00&d_to=2025-05-01T00:00:00+00:00" -H "accept: application/json"
 
 .. raw:: html
 
@@ -181,7 +181,7 @@ Fetch Associated Tree of Life (ToL) Projects Brokered by COPO
 
           .. code-block:: bash
 
-             $ curl -X GET "https://copo-project.org/api/stats/associated_tol_projects" -H  "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/stats/associated_tol_projects" -H "accept: application/json"
 
 .. raw:: html
 

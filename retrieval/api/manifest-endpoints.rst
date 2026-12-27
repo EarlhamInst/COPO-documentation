@@ -50,12 +50,27 @@ Fetch Manifests
 
       <br>
 
+   .. collapse:: Show API query parameters
+
+      .. raw:: html
+
+         <br>
+
+      .. include:: /retrieval/shared/endpoint-query-tip.inc
+
+      * **return_type** (optional): Output format for the results. Options
+        include **json** (default) and **csv**
+
+   .. raw:: html
+
+      <br>
+
    **Usage**
 
     * This endpoint returns a list of manifest :abbr:`IDs (Identifications)`
       of sample records.
 
-    * After having retrieved a ``manifest_id`` value, you can use it to
+    * After retrieving a ``manifest_id`` value, you can use it to
       retrieve full sample information using the
       :ref:`manifest-api-endpoint-sample-record-by-manifest-id` endpoint or
       updates using the
@@ -73,7 +88,7 @@ Fetch Manifests
 
           .. code-block:: bash
 
-             $ curl -X GET "https://copo-project.org/api/manifest" -H  "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/manifest" -H "accept: application/json"
 
 .. raw:: html
 
@@ -94,10 +109,7 @@ Fetch Manifests Filtered by Sequencing Centre
 
          <br>
 
-      .. tip::
-
-         Filters are applied by appending them as query parameters in the API
-         URL. See the **Usage** and **Example** sections for details.
+      .. include:: /retrieval/shared/endpoint-query-tip.inc
 
       * **sequencing_centre** (required): The name of the sequencing centre
         used to filter sample records. Choose from the
@@ -115,7 +127,7 @@ Fetch Manifests Filtered by Sequencing Centre
 
     Please include at least the ``sequencing_centre`` parameter value in the
     API URL to retrieve a list of manifest IDs records by that sequencing
-    centre. Replace ``<sequencing-centre>`` with the desired sequencing centre
+    centre. Replace ``<sequencing-centre>`` with the sequencing centre
     name.
 
     .. tab-set::
@@ -130,7 +142,7 @@ Fetch Manifests Filtered by Sequencing Centre
 
           .. code-block:: bash
 
-             $ curl -X GET "https://copo-project.org/api/manifest/sequencing_centre?sequencing_centre=<sequencing-centre>" -H  "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/manifest/sequencing_centre?sequencing_centre=<sequencing-centre>" -H "accept: application/json"
 
    **Example**
 
@@ -149,7 +161,7 @@ Fetch Manifests Filtered by Sequencing Centre
 
           .. code-block:: bash
 
-             $ curl -X GET "https://copo-project.org/api/manifest/sequencing_centre?sequencing_centre=EARLHAM%20INSTITUTE" -H  "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/manifest/sequencing_centre?sequencing_centre=EARLHAM%20INSTITUTE" -H "accept: application/json"
 
 .. raw:: html
 
@@ -170,10 +182,7 @@ Fetch Current Manifest Versions
 
          <br>
 
-      .. tip::
-
-         Filters are applied by appending them as query parameters in the API
-         URL. See the **Usage** and **Example** sections for details.
+      .. include:: /retrieval/shared/endpoint-query-tip.inc
 
       * **manifest_type** (optional): The type of the manifest [#f2]_. If no
         manifest type is provided, COPO returns a list of project names along
@@ -199,7 +208,7 @@ Fetch Current Manifest Versions
 
           .. code-block:: bash
 
-             $ curl -X GET "https://copo-project.org/api/manifest/current_version" -H  "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/manifest/current_version" -H "accept: application/json"
 
    **Example**
 
@@ -241,10 +250,7 @@ Fetch Sample in Manifest by Manifest ID
 
          <br>
 
-      .. tip::
-
-         Filters are applied by appending them as query parameters in the API
-         URL. See the **Usage** and **Example** sections for details.
+      .. include:: /retrieval/shared/endpoint-query-tip.inc
 
       * **manifest_id** (required): The manifest ID [#f1]_ assigned to sample
         records.
@@ -262,7 +268,7 @@ Fetch Sample in Manifest by Manifest ID
 
     Please include at least the ``manifest_id`` parameter value in the API URL
     to retrieve sample records for that manifest. Replace ``{manifest_id}``
-    with the desired manifest ID.
+    with the manifest ID.
 
     .. tab-set::
 
@@ -276,7 +282,7 @@ Fetch Sample in Manifest by Manifest ID
 
           .. code-block:: bash
 
-             $ curl -X GET "https://copo-project.org/api/manifest/{manifest_id}" -H  "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/manifest/{manifest_id}" -H "accept: application/json"
 
    **Example**
 
@@ -296,7 +302,7 @@ Fetch Sample in Manifest by Manifest ID
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-project.org/api/manifest/f8e5c23d-f735-439f-bfaf-a6886e31741e?return_type=rocrate" -H  "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/manifest/f8e5c23d-f735-439f-bfaf-a6886e31741e?return_type=rocrate" -H "accept: application/json"
 
 .. raw:: html
 
@@ -317,10 +323,7 @@ Fetch Manifests between Dates
 
          <br>
 
-      .. tip::
-
-         Filters are applied by appending them as query parameters in the API
-         URL. See the **Usage** and **Example** sections for details.
+      .. include:: /retrieval/shared/endpoint-query-tip.inc
 
       * **from** (required): Start date for filtering (format: YYYY-MM-
         DDTHH:MM:SS+00:00)
@@ -338,7 +341,7 @@ Fetch Manifests between Dates
     Please include at least the ``from`` and ``to`` parameter values in the
     API URL to retrieve a list of manifest :abbr:`IDs (Identifications)`
     [#f1]_ in a given date period. Replace ``{from}`` and ``{to}`` with the
-    desired start and end dates respectively.
+    start and end dates respectively.
 
     .. tab-set::
 
@@ -352,8 +355,7 @@ Fetch Manifests between Dates
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-project.org/api/manifest/{from}/{to}"
-             -H  "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/manifest/{from}/{to}" -H "accept: application/json"
 
     **Example**
 
@@ -366,16 +368,13 @@ Fetch Manifests between Dates
 
           .. code-block:: bash
 
-             https://copo-project.org/api/manifest/2025-01-
-             01T00:00:00+00:00/2025-05-01T00:00:00+00:00
+             https://copo-project.org/api/manifest/2025-01-01T00:00:00+00:00/2025-05-01T00:00:00+00:00
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-project.org/api/manifest/2025-01-
-             01T00:00:00+00:00/2025-05-01T00:00:00+00:00" -H  "accept:
-             application/json"
+             $ curl -X GET "https://copo-project.org/api/manifest/2025-01-01T00:00:00+00:00/2025-05-01T00:00:00+00:00" -H "accept: application/json"
 
 .. raw:: html
 
@@ -396,10 +395,7 @@ Fetch Manifests between Dates for a Project
 
          <br>
 
-      .. tip::
-
-         Filters are applied by appending them as query parameters in the API
-         URL. See the **Usage** and **Example** sections for details.
+      .. include:: /retrieval/shared/endpoint-query-tip.inc
 
       * **project** (required): The name of the project [#f2]_
       * **from** (required): Start date for filtering (format: YYYY-MM-
@@ -417,8 +413,8 @@ Fetch Manifests between Dates for a Project
 
     Please include at least the ``project``, ``from`` and ``to`` parameter
     values in the API URL to retrieve a list of manifest
-    :abbr:`IDs (Identifications)`  [#f1]_  in a given date period for that
-    project. Replace ``{project}``, ``{from}`` and ``{to}`` with the desired
+    :abbr:`IDs (Identifications)` [#f1]_ in a given date period for that
+    project. Replace ``{project}``, ``{from}`` and ``{to}`` with the
     start and end dates respectively.
 
     .. tab-set::
@@ -433,9 +429,7 @@ Fetch Manifests between Dates for a Project
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-
-             project.org/api/manifest/{project}/{from}/{to}" -H  "accept:
-             application/json"
+             $ curl -X GET "https://copo-project.org/api/manifest/{project}/{from}/{to}" -H "accept: application/json"
 
     **Example**
 
@@ -449,16 +443,13 @@ Fetch Manifests between Dates for a Project
 
           .. code-block:: bash
 
-             https://copo-project.org/api/manifest/erga/2025-01-
-             01T00:00:00+00:00/2025-05-01T00:00:00+00:00
+             https://copo-project.org/api/manifest/erga/2025-01-01T00:00:00+00:00/2025-05-01T00:00:00+00:00
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-project.org/api/manifest/erga/2025-01-
-             01T00:00:00+00:00/2025-05-01T00:00:00+00:00" -H  "accept:
-             application/json"
+             $ curl -X GET "https://copo-project.org/api/manifest/erga/2025-01-01T00:00:00+00:00/2025-05-01T00:00:00+00:00" -H "accept: application/json"
 
 .. raw:: html
 
@@ -479,10 +470,7 @@ Fetch Sample Status in a Manifest
 
          <br>
 
-      .. tip::
-
-         Filters are applied by appending them as query parameters in the API
-         URL. See the **Usage** and **Example** sections for details.
+      .. include:: /retrieval/shared/endpoint-query-tip.inc
 
       * **manifest_id** (required):The manifest ID [#f1]_ assigned to sample
         records.
@@ -497,7 +485,7 @@ Fetch Sample Status in a Manifest
 
     Please include at least the ``manifest_id`` parameter value in the API URL
     to retrieve minimal sample status information for each sample for that
-    manifest ID. Replace ``{manifest_id}`` with the desired manifest ID.
+    manifest ID. Replace ``{manifest_id}`` with the manifest ID.
 
     .. tab-set::
 
@@ -511,9 +499,7 @@ Fetch Sample Status in a Manifest
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-
-             project.org/api/manifest/{manifest_id}/sample_status" -H  "accept:
-             application/json"
+             $ curl -X GET "https://copo-project.org/api/manifest/{manifest_id}/sample_status" -H "accept: application/json"
 
    **Example**
 
@@ -530,16 +516,13 @@ Fetch Sample Status in a Manifest
 
           .. code-block:: bash
 
-             https://copo-project.org/api/manifest/f8e5c23d-f735-439f-bfaf-
-             a6886e31741e/sample_status?return_type=csv
+             https://copo-project.org/api/manifest/f8e5c23d-f735-439f-bfaf-a6886e31741e/sample_status?return_type=csv
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X GET "https://copo-project.org/api/manifest/f8e5c23d-
-             f735-439f-bfaf-a6886e31741e/sample_status?return_type=csv" -H
-             "accept: application/json"
+             $ curl -X GET "https://copo-project.org/api/manifest/f8e5c23d-f735-439f-bfaf-a6886e31741e/sample_status?return_type=csv" -H "accept: application/json"
 
 .. raw:: html
 
@@ -560,15 +543,11 @@ Validate Manifest by Profile ID
 
          <br>
 
-      .. note::
-
-         Authentication is required in order to use this API method. Create an
-         API key from the :ref:`/apiKey API endpoint <endpoints-api-key>`
-         before using this method.
+      .. include:: /retrieval/shared/endpoint-auth-tip.inc
 
       * **profile_id** (required): The identifier of the profile associated
         with the manifest to be validated.
-      * **file** (optional): The manifest file to be validated. This should be
+      * **file** (required): The manifest file to be validated. This should be
         a valid **CSV** or **XLSX** manifest file.
 
    .. raw:: html
@@ -577,29 +556,22 @@ Validate Manifest by Profile ID
 
    **Usage**
 
-    * Please include at least the ``profile_id`` parameter value in the API
-      URL to validate a manifest associated with that profile and receive
-      the validation report ID. Replace ``{profile_id}`` with the profile ID.
+    * Please include the ``profile_id`` and ``file`` parameter values in the
+      request to validate a manifest associated with that profile and receive
+      the validation report ID. Replace ``<profile_id>`` with the profile ID
+      and ``<path-to-manifest-file>`` with the location of the manifest file.
 
-    * After having retrieved the validation report ID, you can use it to
+    * After retrieving the validation report ID, you can use it to
       retrieve the validation report using the
       :ref:`manifest-api-endpoint-validation-report-by-id` endpoint.
 
     .. tab-set::
 
-       .. tab-item:: Web Browser
-
-          .. code-block:: bash
-
-             https://copo-project.org/api/manifest/validate
-
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X POST "https://copo-project.org/api/manifest/validate" -H
-             "accept: */*" -d "title=<title>&description=<description>&profile_
-             type=<profile_type>"
+             $ curl -X POST "https://copo-project.org/api/manifest/validate" -H "accept: */*" -H "Authorization: token <token>" -F "profile_id=<profile_id>" -F "file=@<path-to-manifest-file>"
 
 .. raw:: html
 
@@ -622,11 +594,7 @@ Validate Manifest by Report ID
 
          <br>
 
-      .. note::
-
-         Authentication is required in order to use this API method. Create
-         an API key from the :ref:`/apiKey API endpoint <endpoints-api-key>`
-         before using this method.
+      .. include:: /retrieval/shared/endpoint-auth-tip.inc
 
       **validation_report_id** (required): The identifier of the validation
       report.
@@ -637,24 +605,16 @@ Validate Manifest by Report ID
 
    **Usage**
 
-    Please include the ``validation_report_id`` parameter value in the API URL
-    to retrieve the manifest validation  report associated with that ID.
+    Please include the ``validation_report_id`` parameter value in the request
+    to retrieve the manifest validation report associated with that ID.
 
     .. tab-set::
-
-       .. tab-item:: Web Browser
-
-          .. code-block:: bash
-
-             https://copo-project.org/api/manifest/validate/report
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X POST "https://copo-
-             project.org/api/manifest/validate/report" -H  "accept: */*" -d "ti
-             tle=<title>&description=<description>&profile_type=<profile_type>"
+             $ curl -X POST "https://copo-project.org/api/manifest/validate/report" -H "accept: */*" -H "Authorization: token <token>" -d "validation_report_id=<validation_report_id>"
 
 .. raw:: html
 
@@ -671,22 +631,16 @@ Validate Manifest
 
    **Usage**
 
-    This endpoint all manifest validations performed by the authenticated user.
+    This endpoint returns all manifest validations performed by the
+    authenticated user.
 
     .. tab-set::
-
-       .. tab-item:: Web Browser
-
-          .. code-block:: bash
-
-             https://copo-project.org/api/manifest/validations
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: console
 
-             $ curl -X POST "https://copo-
-             project.org/api/manifest/validations/" -H  "accept: */*" -d ""
+             $ curl -X POST "https://copo-project.org/api/manifest/validations" -H "accept: */*" -H "Authorization: token <token>" -d ""
 
 .. raw:: html
 

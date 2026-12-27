@@ -55,22 +55,16 @@ Obtain an API key for authentication
    **Usage**
 
     Please include at least the ``username`` and ``password`` parameter values
-    in the API URL to obtain an API key for authentication. Replace
-    ``<username>`` and ``<password>`` with the desired values.
+    in the request to obtain an API key for authentication. Replace
+    ``<username>`` and ``<password>`` with the values.
 
     .. tab-set::
-
-       .. tab-item:: Web Browser
-
-          .. code-block:: console
-
-             https://copo-project.org/api/apiKey
 
        .. tab-item:: Command Line (curl)
 
           .. code-block:: bash
 
-             $ curl -X POST "https://copo-project.org/api/apiKey" -H  "accept: application/json" -H  "Content-Type: application/x-www-form-urlencoded" -d "username=<username>&password=<password>"
+             $ curl -X POST "https://copo-project.org/api/apiKey/" -H "accept: application/json" -H "Content-Type: application/x-www-form-urlencoded" -d "username=<username>&password=<password>"
 
 
    **Example**
@@ -84,7 +78,7 @@ Obtain an API key for authentication
 
           .. code-block:: bash
 
-             $ curl -X POST "https://copo-project.org/api/apiKey" -H  "accept: application/json" -H  "Content-Type: application/x-www-form-urlencoded" -d "username=janedoe&password=password123"
+             $ curl -X POST "https://copo-project.org/api/apiKey/" -H "accept: application/json" -H "Content-Type: application/x-www-form-urlencoded" -d "username=janedoe&password=password123"
 
    .. note::
 
