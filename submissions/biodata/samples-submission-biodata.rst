@@ -124,10 +124,7 @@ Upload Samples
 
    .. note::
 
-      Please ensure that the manifest that you are uploading matches the
-      checklist type selected in step 1. You will encounter errors if the
-      uploaded manifest does not correspond with the selected dropdown menu
-      checklist option.
+      .. include:: /submissions/shared/checklist-match.inc
 
    .. figure:: /assets/images/samples/biodata/ui/samples-pointer-to-add-manifest-button-biodata.png
       :alt: Pointer to 'Add or update samples from spreadsheet' button
@@ -211,9 +208,7 @@ Submit Samples
 
    .. note::
 
-      Please ensure that the selected record is under the desired checklist
-      option. If not, choose another option from the dropdown menu, then
-      select a row in the data table.
+      .. include:: /submissions/shared/selected-record.inc
 
    .. raw:: html
 
@@ -244,23 +239,14 @@ Make Data Public
 View Submission Status
 ~~~~~~~~~~~~~~~~~~~~~~
 
-.. hint::
-
-   The **Data status & progress** legend, located on the right side of the
-   data table, shows the different stages of submission processing. Hover over
-   the |info-icon| to see description for each status.
-
-   For more details, see the :ref:`faq-data-status-and-progress-legend`
-   :abbr:`FAQ (Frequently Asked Question)` section.
+.. include:: /submissions/shared/status-legend.inc
 
 The submission will be scheduled for processing after the
 |submit-record-button-ena| button is clicked.
 The row of the submitted record will be highlighted in green indicating that
 the submission has been successful.
 
-If the submission was unsuccessful or has not been assigned any accessions,
-the table row will be highlighted in red. Its status is indicated in the
-following columns:
+.. include:: /submissions/shared/failed-submission.inc
 
 * **STATUS** - Displays the status returned from the repository, European
   Nucleotide Archive (ENA), assigned to the project
@@ -275,8 +261,7 @@ following columns:
 View Accessions
 ~~~~~~~~~~~~~~~
 
-Accessions are unique identifiers assigned to submissions after they have been
-successfully submitted to public repositories.
+.. include:: /submissions/shared/accession-definition.inc
 
 The accession columns are:
 
@@ -286,15 +271,7 @@ The accession columns are:
 * **SRAACCESSION** - the :abbr:`SRA (Sequence Read Archive )` [#f5]_ accession
   is the secondary identifier for the sample submission.
 
-Clicking any accession in the data table will open the corresponding record in
-the associated repository. You can also find the same record by searching for
-the accession directly in the repository.
-
-.. tip::
-
-   Alternatively, click the |accessions-component-icon| icon located in the
-   top-right corner of the data table to navigate to the **Accessions** page
-   that displays accessions for all submissions.
+.. include:: /submissions/shared/view-accession-records.inc
 
 .. raw:: html
 

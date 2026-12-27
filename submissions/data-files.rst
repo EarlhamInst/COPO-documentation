@@ -57,7 +57,7 @@ Submit Files from your Local (Computer) System
    The total **maximum** file size that can be uploaded from your local
    (computer) system is around **2 GB**. If you have a file larger than 2 GB
    or have multiple files whose combined total size exceeds 2 GB, please
-   :ref:`submit the file(s) via the terminal <files-submission-via-terminal>`.
+   :ref:`submit the files via the terminal <files-submission-via-terminal>`.
 
 #. Click the |add-files-via-computer-button| button on the Data files page to
    add a new file by browsing your local file system
@@ -90,11 +90,11 @@ Submit Files from your Local (Computer) System
 
       <br>
 
-#. The new file(s) will be displayed on the **Files** page after a successful
+#. The new files will be displayed on the **Files** page after a successful
    submission.
 
     .. figure:: /assets/images/files/ui/files-uploaded1.png
-      :alt: File(s) submitted
+      :alt: Files submitted
       :align: center
       :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/files/ui/files-uploaded1.png
       :class: with-shadow with-border
@@ -137,7 +137,7 @@ Submit Data Files via the Terminal
       <br>
 
 #. A **Move Data** dialogue is displayed. Follow the instructions displayed
-   then, click the **Process** button to submit the file(s) to the profile.
+   then, click the **Process** button to submit the files to the profile.
 
     .. figure:: /assets/images/files/modals/files-move-data-dialogue.png
       :alt: Move Data dialogue
@@ -167,7 +167,7 @@ Submit Data Files via the Terminal
       :class: with-shadow with-border
       :height: 400px
 
-      **Move Data dialogue: Input the file name(s) returned after having ran
+      **Move Data dialogue: Input the file names returned after running
       the** $ ``ls - F1`` **command in the terminal. Then, click
       the** ``Process`` **button.**
 
@@ -214,7 +214,7 @@ Submit Data Files via the Terminal
 
       <br>
 
-#. The new file(s) will be displayed on the **Files** page after a successful
+#. The new files will be displayed on the **Files** page after a successful
    file submission via the terminal i.e. after the command has been executed
    successfully in the terminal.
 
@@ -224,7 +224,7 @@ Submit Data Files via the Terminal
        :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/files/ui/files-uploaded2.png
        :class: with-shadow with-border
 
-       **Files submission: Files page displaying the uploaded file(s)**
+       **Files submission: Files page displaying the uploaded files**
 
    .. raw:: html
 
@@ -257,23 +257,23 @@ submitted to European Nucleotide Archive (ENA).
 
 The upload status from COPO to :abbr:`ENA (European Nucleotide Archive)` is
 displayed in the **ENA FILE UPLOAD STATUS** column. This status shows whether
-the file(s) have been successfully uploaded to
+the files have been successfully uploaded to
 :abbr:`ENA (European Nucleotide Archive)` after submission.
 
-The file processing status of the file(s) uploaded to the
+The file processing status of the files uploaded to the
 :abbr:`ENA (European Nucleotide Archive)` can be checked in the column,
-**ENA FILE PROCESSING STATUS**, on the reads, sequence annotations or assembly
+**ENA FILE PROCESSING STATUS**, on the reads, annotations or assembly
 page. This status indicates that :abbr:`ENA (European Nucleotide Archive)`
-is verifying and validating the submitted file(s).
+is verifying and validating the submitted files.
 
 The **ENA FILE PROCESSING STATUS** column is highlighted with a red rectangle
 border in the image below:
 
-.. figure:: /assets/images/sequence-annotations/ui/sequence-annotations-pointer-to-ena-file-processing-status-column.png
+.. figure:: /assets/images/annotations/ui/annotations-pointer-to-ena-file-processing-status-column.png
    :alt: ENA (European Nucleotide Archive) File Processing Status column on
          the reads, annotations or assembly page
    :align: center
-   :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/sequence-annotations/ui/sequence-annotations-pointer-to-ena-file-processing-status-column.png
+   :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/annotations/ui/annotations-pointer-to-ena-file-processing-status-column.png
    :class: with-shadow with-border
 
 .. raw:: html
@@ -283,12 +283,12 @@ border in the image below:
 .. hint::
 
    * Rows with a status of **File archived: PUBLIC** or
-     **File archived: PRIVATE** or in a green colour indicate that the file(s)
+     **File archived: PRIVATE** or in a green colour indicate that the files
      have been successfully submitted to
      :abbr:`ENA (European Nucleotide Archive)`.
 
    * Rows with a status of **Invalid file integrity: PRIVATE** or in a red
-     colour indicate that the file(s) failed to be submitted to
+     colour indicate that the files failed to be submitted to
      :abbr:`ENA (European Nucleotide Archive)`.
 
    * According to :abbr:`ENA (European Nucleotide Archive)`, accessions that

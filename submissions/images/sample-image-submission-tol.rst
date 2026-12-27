@@ -54,7 +54,7 @@ Uploading Sample Images
    **Sample Images** tab in the dialogue.
 
    .. figure:: /assets/images/samples/modals/samples-upload-spreadsheet-dialogue-with-images-uploaded.png
-      :alt: Upload sample spreadsheet dialogue with image(s) uploaded
+      :alt: Upload sample spreadsheet dialogue with images uploaded
       :align: center
       :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/samples/modals/samples-upload-spreadsheet-dialogue-with-images-uploaded.png
       :class: with-shadow with-border
@@ -125,7 +125,7 @@ On Samples page
       <br>
 
    .. figure:: /assets/images/samples/ui/samples-pointer-to-view-images-button.png
-      :alt: Samples page with sample record(s) selected and a pointer to the
+      :alt: Samples page with sample records selected and a pointer to the
             'View images' button
       :align: center
       :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/samples/ui/samples-pointer-to-view-images-button.png
@@ -146,7 +146,7 @@ On Samples page
 
    .. figure:: /assets/images/samples/modals/samples-view-images-dialogue-with-images-displayed.png
       :alt: View images popup dialogue with images displayed for selected sample
-            record(s)
+            records
       :align: center
       :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/samples/modals/samples-view-images-dialogue-with-images-displayed.png
       :class: with-shadow with-border
@@ -164,7 +164,7 @@ On Samples page
 
    .. figure:: /assets/images/samples/modals/samples-view-images-dialogue-with-no-images-exist-message.png
       :alt: No images exist message in popup dialogue for selected sample
-            record(s)
+            records
       :align: center
       :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/samples/modals/samples-view-images-dialogue-with-no-images-exist-message.png
       :class: with-shadow with-border

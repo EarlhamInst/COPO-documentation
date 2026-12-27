@@ -109,10 +109,7 @@ Upload Data
 
    .. note::
 
-      * Please ensure that the manifest that you are uploading matches the
-        checklist type selected in step 1. You will encounter errors if the
-        uploaded manifest does not correspond with the selected dropdown menu
-        checklist option.
+      * .. include:: /submissions/shared/checklist-match.inc
 
       * The colour of the |add-barcoding-manifest-manifest-button| button is
         based on the type of profile that you are submitting a barcoding
@@ -171,7 +168,7 @@ Upload Data
    page after a successful submission.
 
    .. figure:: /assets/images/barcoding/ui/barcoding-manifests-uploaded.png
-      :alt: Barcoding manifest(s) submitted
+      :alt: Barcoding manifests submitted
       :align: center
       :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/barcoding/ui/barcoding-manifests-uploaded.png
       :class: with-shadow with-border
@@ -207,9 +204,7 @@ Submit Data
 
    .. note::
 
-      Please ensure that the selected record is under the desired checklist
-      option. If not, choose another option from the dropdown menu, then
-      select a row in the data table.
+      .. include:: /submissions/shared/selected-record.inc
 
    .. figure:: /assets/images/barcoding/ui/barcoding-manifests-pointer-to-submit-barcoding-manifest-button.png
       :alt: Submit Barcoding manifest button
@@ -261,23 +256,14 @@ Make Data Public
 View Submission Status
 ----------------------
 
-.. hint::
-
-   The **Data status & progress** legend, located on the right side of the
-   data table, shows the different stages of submission processing. Hover over
-   the |info-icon| to see description for each status.
-
-   For more details, see the :ref:`faq-data-status-and-progress-legend`
-   :abbr:`FAQ (Frequently Asked Question)` section.
+.. include:: /submissions/shared/status-legend.inc
 
 The submission will be scheduled for processing after the
 |submit-record-button| button is clicked.
 The row of the submitted record will be highlighted in green indicating that
 the submission has been successful.
 
-If the submission was unsuccessful or has not been assigned any accessions,
-the table row will be highlighted in red. Its status is indicated in the
-following columns:
+.. include:: /submissions/shared/failed-submission.inc
 
 * **STATUS** - Displays the status returned from the repository, European
   Nucleotide Archive (ENA), assigned to the project
@@ -293,23 +279,14 @@ following columns:
 View Accessions
 ---------------
 
-Accessions are unique identifiers assigned to submissions after they have been
-successfully submitted to public repositories.
+.. include:: /submissions/shared/accession-definition.inc
 
 The accession columns are:
 
 * **ACCESSION** - Displays the unique identifier assigned by European
   Nucleotide Archive (ENA) after a successful submission.
 
-Clicking any accession in the data table will open the corresponding record in
-the associated repository. You can also find the same record by searching for
-the accession directly in the repository.
-
-.. tip::
-
-   Alternatively, click the |accessions-component-icon| icon located in the
-   top-right corner of the data table to navigate to the **Accessions** page
-   that displays accessions for all submissions.
+.. include:: /submissions/shared/view-accession-records.inc
 
 .. raw:: html
 

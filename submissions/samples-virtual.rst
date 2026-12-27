@@ -15,7 +15,7 @@ Please follow the steps below to submit virtual samples [#f1]_:
 
         * Files **must** be uploaded before reads submission can be made.
         * Reads submission is required before making a virtual sample
-        * submission.
+          submission.
 
 #. All virtual sample submissions require a description.
 

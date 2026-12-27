@@ -14,19 +14,9 @@ Prerequisites & Notes
      profile (ToL) [#f1]_. For reads submissions under Biodata
      profiles [#f2]_, see :ref:`reads-submission-biodata` section.
 
-   * A Tree of Life profile is needed to proceed with this section. Refer to
-     :ref:`Steps to Create a Tree of Life Profile <profile-walkthrough-tol>`
-     to create one. Skip this step if you have already done so.
+   * .. include:: /submissions/shared/profile-needed.inc
 
-.. note::
-
-  * Once reads have been submitted, they **cannot** be deleted.
-
-  * Submit samples before uploading Reads manifests. See
-    :ref:`Samples submission <samples-submission-tol>` for details.
-
-  * Upload all required data files before submitting
-    Reads manifests. See: :ref:`files`.
+.. include:: /submissions/shared/reads-prerequisites.inc
 
 .. raw:: html
 
@@ -37,17 +27,11 @@ Prerequisites & Notes
 Accessing the Reads Page
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-The Reads [#f3]_ page can be accessed via the **Components** button or via the
-components icon navigation pane when viewing another component's page
-associated with a Tree of Life profile [#f1]_.
+.. include:: /submissions/shared/reads-access-overview.inc
 
 .. _accessing-reads-page-via-components-button-tol:
 
-Using the Components Button
-^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Click the |reads-component-button| component button in the **Components**
-section as shown below:
+.. include:: /submissions/shared/reads-components-button.inc
 
 .. figure:: /assets/images/reads/tol/buttons/reads-button-pointer-tol.png
    :alt: Reads profile component button
@@ -85,7 +69,7 @@ Using the Components Icon Navigation Pane
 Upload Reads
 ~~~~~~~~~~~~
 
-1. Click the dropdown menu to choose a checklist [#f4]_.
+1. Click the dropdown menu to choose a checklist [#checklist]_.
 
    Currently, only one option is available.
 
@@ -119,14 +103,9 @@ Upload Reads
 
       <br>
 
-2. Click the |reads-blank-manifest-download-button-tol| button to download
-   a blank manifest [#f5]_.
+2. .. include:: /submissions/shared/download-manifest-step.inc
 
-   A manifest is a spreadsheet file used to record metadata for submission.
-
-3. Fill in the downloaded manifest then, click the
-   |add-reads-manifest-button-tol| button to upload it from your local
-   (computer) system.
+3. .. include:: /submissions/shared/upload-manifest-step.inc
 
    .. warning::
 
@@ -138,16 +117,13 @@ Upload Reads
 
    .. note::
 
-      * The colour of the |add-reads-manifest-button-tol| button is based on
+      * The colour of the |add-manifest-button| button is based on
         the type of profile that you are making a submission to.
 
         See the :ref:`profile-types-legend` section regarding the colour code
         for the various types of project profiles on COPO.
 
-      * Please ensure that the manifest that you are uploading matches the
-        checklist type selected in step 1. You will encounter errors if the
-        uploaded manifest does not correspond with the selected dropdown menu
-        checklist option.
+      * .. include:: /submissions/shared/checklist-match.inc
 
    .. tip::
 
@@ -169,9 +145,7 @@ Upload Reads
 
       <br>
 
-4. A dialogue is displayed. Click the |reads-upload-button-tol|
-   button in the dialogue to choose the spreadsheet file from your local
-   system.
+4. .. include:: /submissions/shared/choose-spreadsheet-step.inc
 
    .. figure:: /assets/images/reads/tol/modals/reads-upload-spreadsheet-dialogue-tol.png
       :alt: Upload Reads spreadsheet dialogue
@@ -186,8 +160,7 @@ Upload Reads
 
       <br>
 
-5. The uploaded data is shown in a preview before final submission. Click
-   the |finish-button| button to finalise the upload.
+5. .. include:: /submissions/shared/preview-step.inc
 
    .. figure:: /assets/images/reads/tol/modals/reads-dialogue-with-uploaded-data-tol.png
       :alt: Dialogue with uploaded Reads data
@@ -202,8 +175,7 @@ Upload Reads
 
       <br>
 
-6. The new reads data will be displayed on the **Reads** page
-   after a successful validation.
+6. .. include:: /submissions/shared/uploaded-data-step.inc
 
    .. figure:: /assets/images/reads/tol/ui/reads-page-with-uploaded-data-tol.png
       :alt: Reads data uploaded
@@ -222,8 +194,7 @@ Submit Reads
 
 .. note::
 
-   * Follow the steps in :ref:`submit-manifest-reads-tol` to upload data
-     before proceeding with the submission.
+   * .. include:: /submissions/shared/submit-prerequisite.inc
 
    * The following repositories are supported for Reads submissions:
 
@@ -236,9 +207,7 @@ Submit Reads
 
    .. note::
 
-      Please ensure that the selected record is under the desired checklist
-      option. If not, choose another option from the dropdown menu, then
-      select a row in the data table.
+      .. include:: /submissions/shared/selected-record.inc
 
    .. figure:: /assets/images/reads/tol/ui/reads-pointer-to-submit-reads-button-tol.png
       :alt: Reads data uploaded
@@ -252,18 +221,14 @@ Submit Reads
 
       <br>
 
-8. Wait for the submission process to be completed. The submitted record's
-   status and accessions can be viewed in the data table's respective columns.
-   See the sections below for details.
+8. .. include:: /submissions/shared/wait-for-submission-step.inc
 
 .. _reads-submission-make-public-tol:
 
 Make Data Public
 ~~~~~~~~~~~~~~~~
 
-9. Submissions are private by default. You can make the data publicly
-   accessible by referring to the steps in the
-   :ref:`publishing-data-from-profile-level` section.
+9. .. include:: /submissions/shared/make-public-step.inc
 
 .. raw:: html
 
@@ -274,23 +239,11 @@ Make Data Public
 View Submission Status
 ~~~~~~~~~~~~~~~~~~~~~~
 
-.. hint::
+.. include:: /submissions/shared/status-legend.inc
 
-   The **Data status & progress** legend, located on the right side of the
-   data table, shows the different stages of submission processing. Hover over
-   the |info-icon| to see description for each status.
+.. include:: /submissions/shared/submission-scheduled.inc
 
-   For more details, see the :ref:`faq-data-status-and-progress-legend`
-   :abbr:`FAQ (Frequently Asked Question)` section.
-
-The submission will be scheduled for processing after the
-|submit-record-button| button is clicked.
-The row of the submitted record will be highlighted in green indicating that
-the submission has been successful.
-
-If the submission was unsuccessful or has not been assigned any accessions,
-the table row will be highlighted in red. Its status is indicated in the
-following columns:
+.. include:: /submissions/shared/failed-submission.inc
 
 * **STATUS** - Displays the European Nucleotide Archive (ENA) status assigned
   to the project
@@ -308,13 +261,12 @@ following columns:
 
    <hr>
 
-.. _-tol:
+.. _reads-submission-accessions-tol:
 
 View Accessions
 ~~~~~~~~~~~~~~~
 
-Accessions are unique identifiers assigned to submissions after they have been
-successfully submitted to public repositories.
+.. include:: /submissions/shared/accession-definition.inc
 
 The accession columns are:
 
@@ -325,15 +277,7 @@ The accession columns are:
 * **EXPERIMENT ACCESSION** - Displays the experiment accession assigned to the
   project by :abbr:`ENA (European Nucleotide Archive )`
 
-Clicking any accession in the data table will open the corresponding record in
-the associated repository. You can also find the same record by searching for
-the accession directly in the repository.
-
-.. tip::
-
-   Alternatively, click the |accessions-component-icon| icon located in the
-   top-right corner of the data table to navigate to the **Accessions** page
-   that displays accessions for all submissions.
+.. include:: /submissions/shared/view-accession-records.inc
 
 .. raw:: html
 
@@ -342,15 +286,7 @@ the accession directly in the repository.
 Related Topics
 ~~~~~~~~~~~~~~
 
-.. seealso::
-
-   * :ref:`data-updates`
-   * :ref:`files`
-   * :ref:`How to check if data files for reads submissions have been
-     processed after upload to ENA <files-ena-file-processing-status>`
-   * :ref:`Types of Files for Read Submissions
-     <faq-reads-submission-file-types>`
-   * :ref:`accessions`
+.. include:: /submissions/shared/reads-related-topics.inc
 
 .. raw:: html
 
@@ -361,41 +297,37 @@ Related Topics
 .. [#f1] See term: :term:`Tree of Life profile <ToL profile>`.
 .. [#f2] See term: :term:`Biodata profile`.
 .. [#f3] See: :term:`Reads`.
-.. [#f4] See term: :term:`Checklist`.
-.. [#f5] See term: :term:`Manifest`.
+.. [#checklist] See term: :term:`Checklist`.
+.. [#manifest] See term: :term:`Manifest`.
 
 ..
     Images declaration
 ..
 
-.. |accessions-component-icon| image:: /assets/images/accessions/icons/components-accessions-icon.png
-   :height: 3ex
-   :class: no-scaled-link
-
-.. |add-reads-manifest-button-tol| image:: /assets/images/buttons/add-manifest-button.png
-   :height: 4ex
-   :class: no-scaled-link
-
-.. |finish-button| image:: /assets/images/buttons/finish-button2.png
-   :height: 4ex
-   :class: no-scaled-link
-
-.. |info-icon| image:: /assets/images/icons/info-icon.png
-   :height: 2.5ex
-   :class: no-scaled-link
-
-.. |reads-blank-manifest-download-button-tol| image:: /assets/images/buttons/download-button-blank-manifest.png
-   :height: 4ex
-   :class: no-scaled-link
+.. include:: /submissions/shared/image-declarations.inc
 
 .. |reads-component-button| image:: /assets/images/reads/buttons/components-reads-button.png
    :height: 4ex
    :class: no-scaled-link
 
-.. |reads-upload-button-tol| image:: /assets/images/reads/tol/buttons/reads-upload-button-tol.png
+.. |manifest-upload-button| image:: /assets/images/reads/tol/buttons/reads-upload-button-tol.png
    :height: 4ex
    :class: no-scaled-link
 
 .. |submit-record-button| image:: /assets/images/buttons/submit-record-button.png
    :height: 3.5ex
    :class: no-scaled-link
+
+..
+    Page-specific text used by the files in /submissions/shared
+..
+
+.. |data-type| replace:: reads
+.. |submission-page| replace:: **Reads**
+.. |profile-type| replace:: Tree of Life
+.. |profile-steps-link| replace:: :ref:`Steps to Create a Tree of Life Profile
+   <profile-walkthrough-tol>`
+.. |samples-steps-link| replace:: :ref:`Samples submission <samples-submission-tol>`
+.. |upload-steps-link| replace:: :ref:`submit-manifest-reads-tol`
+.. |publishing-steps-link| replace:: :ref:`publishing-data-from-profile-level`
+.. |submit-record-buttons| replace:: |submit-record-button|

@@ -177,14 +177,7 @@ Submit Assemblies
 View Submission Status
 ----------------------
 
-.. hint::
-
-   The **Data status & progress** legend, located on the right side of the
-   data table, shows the different stages of submission processing. Hover over
-   the |info-icon| to see description for each status.
-
-   For more details, see the :ref:`faq-data-status-and-progress-legend`
-   :abbr:`FAQ (Frequently Asked Question)` section.
+.. include:: /submissions/shared/status-legend.inc
 
 The submission will be scheduled for processing after the
 |submit-record-button| button is clicked. The row of the submitted assembly
@@ -205,8 +198,7 @@ displays the status of the data files associated with the submission.
 View Accessions
 ---------------
 
-Accessions are unique identifiers assigned to submissions after they have been
-successfully submitted to public repositories.
+.. include:: /submissions/shared/accession-definition.inc
 
 The accession columns are:
 
@@ -217,15 +209,7 @@ The accession columns are:
 * **RUN_REF**: Displays the ENA Run accession assigned to the reads associated
   with the submitted assembly.
 
-Clicking any accession in the data table will open the corresponding record in
-the associated repository. You can also find the same record by searching for
-the accession directly in the repository.
-
-.. tip::
-
-   Alternatively, click the |accessions-component-icon| icon located in the
-   top-right corner of the data table to navigate to the **Accessions** page
-   that displays accessions for all submissions.
+.. include:: /submissions/shared/view-accession-records.inc
 
 .. raw:: html
 

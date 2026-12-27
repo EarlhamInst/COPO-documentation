@@ -7,7 +7,7 @@ Publishing Data
 .. note::
 
    The terms *making a profile public* and *publishing data* refer to two ways
-   of making data publicly accessible -  either at the profile level, where
+   of making data publicly accessible - either at the profile level, where
    all data under the profile becomes accessible or at the data level, where
    individual datasets are made public in repositories such as the
    European Nucleotide Archive (ENA) [#f1]_.
@@ -55,11 +55,11 @@ profile type.
    * - Profile type
      - Type of data that can be made public
    * - Aquatic Symbiosis Genomics (ASG) [#f4]_
-     - Reads, assemblies, sequence annotations, barcoding
+     - Reads, assemblies, annotations, barcoding
    * - Darwin Tree of Life Samples (DToL) [#f5]_
-     - Reads, assemblies, sequence annotations, barcoding
+     - Reads, assemblies, annotations, barcoding
    * - European Reference Genome Atlas (ERGA) [#f6]_
-     - Reads, assemblies, sequence annotations, barcoding
+     - Reads, assemblies, annotations, barcoding
 
 Follow the steps below to make the data public at the profile level:
 
@@ -90,7 +90,7 @@ Follow the steps below to make the data public at the profile level:
 
       <br>
 
-#. Click the |view-more-details-profile-button| button to view the profile’s
+#. Click the |view-more-details-profile-button| button to view the profile's
    published status and date.
 
    See the :ref:`How do I view details of a profile I created?

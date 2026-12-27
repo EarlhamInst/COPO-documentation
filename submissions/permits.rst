@@ -12,7 +12,7 @@ Submitting Permits
      for guidance.
 
    * If you are using a Windows operating system (OS) to upload permits, the
-     file name of the permits should exclude the extension  ``.pdf`` or
+     file name of the permits should exclude the extension ``.pdf`` or
      ``.PDF``. This is because Windows OS by default, hides file extensions
      which results in it not being visible to you.
 
@@ -166,7 +166,7 @@ On Samples page
 
         * Hold ``Ctrl`` and click to select multiple records.
         * Hold ``Shift`` and click the first and last record to select in the
-        * range.
+          range.
         * Click |select-all-button| to select all records.
         * Click |select-filtered-button| to select all filtered records.
         * Click |clear-selection-button| to unselect selected records.
@@ -176,7 +176,7 @@ On Samples page
       <br>
 
    .. figure:: /assets/images/samples/ui/samples-pointer-to-download-permits-button.png
-      :alt: Samples page with sample record(s) selected and a pointer to the
+      :alt: Samples page with sample records selected and a pointer to the
             'Download permits' button
       :align: center
       :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/samples/ui/samples-pointer-to-download-permits-button.png

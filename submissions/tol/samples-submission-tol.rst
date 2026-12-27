@@ -189,7 +189,7 @@ Submit Samples
    successful validation.
 
     .. figure:: /assets/images/samples/ui/samples-submitted.png
-       :alt: Sample(s) uploaded
+       :alt: Samples uploaded
        :align: center
        :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/samples/ui/samples-submitted.png
        :class: with-shadow with-border
@@ -228,8 +228,7 @@ The submission status is indicated in the following columns:
 View Accessions
 ----------------
 
-Accessions are unique identifiers assigned to submissions after they have been
-successfully submitted to public repositories.
+.. include:: /submissions/shared/accession-definition.inc
 
 The accession columns are:
 
@@ -240,7 +239,7 @@ The accession columns are:
 
 * **Submission Accession** - the identifier for the submission of the sample
   metadata to the public repository. It cannot be used to access the sample
-  metadata in the public  repository but can be used to track the submission
+  metadata in the public repository but can be used to track the submission
   in COPO.
 
 The value displayed in the columns below corresponds to the source or specimen
