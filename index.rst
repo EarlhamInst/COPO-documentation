@@ -36,7 +36,7 @@ Please use the links to find instructions specific to your needs.
    submissions/reads
    submissions/assemblies
    submissions/biodata/single-cell-submissions
-   submissions/sequence-annotations
+   submissions/annotations
    submissions/tol/barcoding-submissions
    submissions/images/overview
    submissions/permits
@@ -69,6 +69,7 @@ Please use the links to find instructions specific to your needs.
    advanced/project-setup/project-local-setup-index
    advanced/project-setup/project-application-structure
    advanced/defining-new-data-types-index
+   advanced/schema-setup/add-schema-based-component
    advanced/admin-interface
 
 .. toctree::

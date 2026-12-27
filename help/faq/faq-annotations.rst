@@ -1,13 +1,9 @@
-.. _faq-sequence-annotations:
+.. _faq-annotations:
 
-Sequence annotations
+Annotations
 --------------------
 
-.. tip::
-
-   To read the entire answer to a :abbr:`FAQ (Frequently Asked Question)`,
-   click the arrow icon
-   (|collapsible-item-arrow|) below any question to expand or collapse it.
+.. include:: /help/shared/faq-view-tip.inc
 
 .. raw:: html
 
@@ -24,25 +20,25 @@ Which accession to select from the Sample dropdown?
 
   .. hint::
 
-     When submitting sequence annotations (also known as tagged sequences), the
+     When submitting annotations (also known as tagged sequences), the
      sample accession, also known as
      **sraAccession**, follow the format, ``ERSXXXXXXXX``.
 
-  * The **SAMPLE** dropdown menu in the **Add Sequence Annotation** form will
-    display the sraAccession(s) that are associated with samples that have
+  * The **SAMPLE** dropdown menu in the **Add Annotation** form will
+    display the sraAccessions that are associated with samples that have
     been submitted in COPO.
 
   * The sraAccession can be found in the **sraAccession** column in any data
     table that is associated with the profile and samples. In terms of
-    sequence annotation submission, the sraAccession will be displayed in the
+    annotation submission, the sraAccession will be displayed in the
     data table on the **Reads** page (once reads have been submitted).
 
 .. raw:: html
 
    <br>
 
-Are sequence annotations and assemblies submitted together?
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Are annotations and assemblies submitted together?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 See answer :ref:`here <faq-assemblies-simultaneous-submission>`
 

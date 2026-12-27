@@ -11,6 +11,7 @@ Click a section title below to go to that
 
    faq/faq-general
    faq/faq-errors-and-solutions
+   faq/faq-annotations
    faq/faq-assemblies
    faq/faq-dashboard
    faq/faq-data-files
@@ -21,7 +22,6 @@ Click a section title below to go to that
    faq/faq-reads
    faq/faq-samples
    faq/faq-sample-managers
-   faq/faq-sequence-annotations
    faq/faq-single-cell
 
 ..
