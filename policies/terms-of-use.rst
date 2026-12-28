@@ -42,7 +42,7 @@ Terms of Use
   permanent discontinuity of the service.
 
 * If you email or submit offensive, inappropriate or objectionable content on
-  our website or to us, or engage in any disruptive behaviour on our service,
+  our website or to us or engage in any disruptive behaviour on our service,
   we may use your personal information from our security logs to stop such
   behaviour. We may also use your personal information to inform relevant
   third parties about the content and your behaviour where we reasonably

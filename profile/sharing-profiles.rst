@@ -4,7 +4,7 @@
 Sharing Profiles
 ================
 
-Sharing profiles facilitates collaboration between COPO users by allowing a
+Sharing profiles facilitates collaboration between users by allowing a
 profile owner to grant other users access to a profile, enabling them to
 upload or submit research objects relevant to that profile.
 
@@ -82,7 +82,7 @@ Sharer
 
    .. hint::
 
-      Both group **Name** and **Description** are required form fields.
+      Both **Group Name** and **Description** are required form fields.
       Meaningful values are recommended in them.
 
    ..  figure:: /assets/images/groups/ui/groups-create-new-group-form.png
@@ -130,7 +130,7 @@ Sharer
       <br>
 
 #. Search for the user who you would like to share the profile with in the
-   **Users in Group** section located at the right of the page. Then, click
+   **Users in Group** section located on the right of the page. Then, click
    the name of the user to add the user to the group.
 
    ..  figure:: /assets/images/groups/ui/groups-users-in-group-search-box.png

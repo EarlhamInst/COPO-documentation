@@ -8,7 +8,7 @@ Apache Licence
 Version 2.0, January 2004
 https://www.apache.org/licenses/
 
-TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+TERMS AND CONDITIONS FOR USE, REPRODUCTION AND DISTRIBUTION
 
 1. Definitions.
 
@@ -19,11 +19,11 @@ distribution as defined by Sections 1 through 9 of this document.
 owner that is granting the Licence.
 
 "Legal Entity" shall mean the union of the acting entity and all other entities
-that control, are controlled by, or are under common control with that entity.
+that control, are controlled by or are under common control with that entity.
 For the purposes of this definition, "control" means (i) the power, direct or
 indirect, to cause the direction or management of such entity, whether by
-contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the
-outstanding shares, or (iii) beneficial ownership of such entity.
+contract or otherwise or (ii) ownership of fifty percent (50%) or more of the
+outstanding shares or (iii) beneficial ownership of such entity.
 
 "You" (or "Your") shall mean an individual or Legal Entity exercising
 permissions granted by this Licence.
@@ -43,9 +43,9 @@ below).
 
 "Derivative Works" shall mean any work, whether in Source or Object form, that
 is based on (or derived from) the Work and for which the editorial revisions,
-annotations, elaborations, or other modifications represent, as a whole, an
+annotations, elaborations or other modifications represent, as a whole, an
 original work of authorship. For the purposes of this Licence, Derivative Works
-shall not include works that remain separable from, or merely link (or bind by
+shall not include works that remain separable from or merely link (or bind by
 name) to the interfaces of, the Work and Derivative Works thereof.
 
 "Contribution" shall mean any work of authorship, including the original
@@ -53,10 +53,10 @@ version of the Work and any modifications or additions to that Work or
 Derivative Works thereof, that is intentionally submitted to Licensor for
 inclusion in the Work by the copyright owner or by an individual or Legal
 Entity authorised to submit on behalf of the copyright owner. For the purposes
-of this definition, "submitted" means any form of electronic, verbal, or
+of this definition, "submitted" means any form of electronic, verbal or
 written communication sent to the Licensor or its representatives, including
 but not limited to communication on electronic mailing lists, source code
-control systems and issue tracking systems that are managed by, or on behalf
+control systems and issue tracking systems that are managed by or on behalf
 of, the Licensor for the purpose of discussing and improving the Work, but
 excluding communication that is conspicuously marked or otherwise designated in
 writing by the copyright owner as "Not a Contribution."
@@ -113,8 +113,8 @@ incorporated within the Work.
     notices cannot be construed as modifying the Licence.
 
 You may add Your own copyright statement to Your modifications and may provide
-additional or different licence terms and conditions for use, reproduction, or
-distribution of Your modifications, or for any such Derivative Works as a
+additional or different licence terms and conditions for use, reproduction or
+distribution of Your modifications or for any such Derivative Works as a
 whole, provided Your use, reproduction and distribution of the Work otherwise
 complies with the conditions stated in this Licence.
 
@@ -126,7 +126,7 @@ complies with the conditions stated in this Licence.
 5. you may have executed with Licensor regarding such Contributions.
 
 6. Trademarks. This Licence does not grant permission to use the trade names,
-6. trademarks, service marks, or product names of the Licensor, except as
+6. trademarks, service marks or product names of the Licensor, except as
 6. required for reasonable and customary use in describing the origin of the
 6. Work and reproducing the content of the NOTICE file.
 
@@ -134,30 +134,30 @@ complies with the conditions stated in this Licence.
 7. writing, Licensor provides the Work (and each Contributor provides its
 7. Contributions) on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
 7. KIND, either express or implied, including, without limitation, any
-7. warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or
+7. warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY or
 7. FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining
 7. the appropriateness of using or redistributing the Work and assume any risks
 7. associated with Your exercise of permissions under this Licence.
 
 8. Limitation of Liability. In no event and under no legal theory, whether in
-8. tort (including negligence), contract, or otherwise, unless required by
+8. tort (including negligence), contract or otherwise, unless required by
 8. applicable law (such as deliberate and grossly negligent acts) or agreed to
 8. in writing, shall any Contributor be liable to You for damages, including
-8. any direct, indirect, special, incidental, or consequential damages of any
+8. any direct, indirect, special, incidental or consequential damages of any
 8. character arising as a result of this Licence or out of the use or inability
 8. to use the Work (including but not limited to damages for loss of goodwill,
-8. work stoppage, computer failure or malfunction, or any and all other
+8. work stoppage, computer failure or malfunction or any and all other
 8. commercial damages or losses), even if such Contributor has been advised of
 8. the possibility of such damages.
 
 9. Accepting Warranty or Additional Liability. While redistributing the Work or
 9. Derivative Works thereof, You may choose to offer and charge a fee for,
-9. acceptance of support, warranty, indemnity, or other liability obligations
+9. acceptance of support, warranty, indemnity or other liability obligations
 9. and/or rights consistent with this Licence. However, in accepting such
 9. obligations, You may act only on Your own behalf and on Your sole
 9. responsibility, not on behalf of any other Contributor and only if You agree
 9. to indemnify, defend and hold each Contributor harmless for any liability
-9. incurred by, or claims asserted against, such Contributor by reason of your
+9. incurred by or claims asserted against, such Contributor by reason of your
 9. accepting any such warranty or additional liability.
 
 END OF TERMS AND CONDITIONS

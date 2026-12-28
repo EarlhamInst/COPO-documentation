@@ -90,7 +90,7 @@ Submit Files from your Local (Computer) System
 
       <br>
 
-#. The new files will be displayed on the **Files** page after a successful
+#. The new files will be displayed on the **Data files** page after a successful
    submission.
 
     .. figure:: /assets/images/files/ui/files-uploaded1.png

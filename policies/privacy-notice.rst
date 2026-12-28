@@ -199,7 +199,7 @@ Information Commissioner's Office's (ICO's) website:
 
 *   **Your right to data portability** - You have the right to ask that we
     transfer the personal information you gave
-    us to another organisation, or to you. `You can read more about this right
+    us to another organisation or to you. `You can read more about this right
     on the ICO website <https://ico.org.uk/for-organisations/advice-for-small-
     organisations/create-your-own-privacy-notice/your-data-protection-
     rights/#rtdp>`__.
@@ -231,7 +231,7 @@ details at the bottom of this privacy notice.
 Questions
 ----------
 
-If you have any questions about how your personal information is used, or wish
+If you have any questions about how your personal information is used or wish
 to exercise any of your rights, you can
 do so by :email:`contacting us <ei.copo@earlham.ac.uk>`.
 

@@ -20,7 +20,7 @@ In Public Repositories
 
 Please contact the :email:`COPO team <ei.copo@earlham.ac.uk>` if you would like
 to link child projects (subprojects)
-to parent projects (also referred to as main, umbrella, or primary projects) in
+to parent projects (also referred to as main, umbrella or primary projects) in
 public repositories such as ENA [#f1]_
 or NCBI [#f2]_.
 

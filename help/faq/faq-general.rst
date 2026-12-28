@@ -210,7 +210,7 @@ Who are the developers of the COPO project?
 
    Please see `COPO team <https://copo-project.org/about/#project-team-section-
    current>`__ section on the **About** web
-   page of the COPO's website for current software developers of the project.
+   page for current software developers of the project.
 
 .. raw:: html
 

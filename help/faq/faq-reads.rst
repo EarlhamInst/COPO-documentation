@@ -243,7 +243,7 @@ What do the library-related field values mean?
          * - Oligo-dT
            - enrichment of messenger RNA (mRNA) by hybridisation to Oligo-dT.
          * - other
-           -  Other library enrichment, screening, or selection process.
+           -  Other library enrichment, screening or selection process.
          * - padlock probes capture method
            - Targeted sequence capture protocol covering an arbitrary set of
              nonrepetitive genomics targets. An example is
@@ -274,7 +274,7 @@ What do the library-related field values mean?
          * - size fractionation
            -  Physical selection of size appropriate targets.
          * - unspecified
-           -  Library enrichment, screening, or selection is not specified.
+           -  Library enrichment, screening or selection is not specified.
 
    .. collapse:: Library source
 
@@ -349,11 +349,11 @@ What do the library-related field values mean?
          * - CLONE
            -  Genomic clone based (hierarchical) sequencing.
          * - CLONEEND
-           -  Clone end (5', 3', or both) sequencing.
+           -  Clone end (5', 3' or both) sequencing.
          * - CTS
            -  Concatenated Tag Sequencing
          * - DNase-Hypersensitivity
-           - Sequencing of hypersensitive sites, or segments of open
+           - Sequencing of hypersensitive sites or segments of open
              chromatin that are more readily cleaved by DNaseI.
          * - EST
            -  Single pass sequencing of cDNA templates
@@ -390,7 +390,7 @@ What do the library-related field values mean?
          * - ncRNA-Seq
            - Capture of other non-coding RNA types, including post-translation
              modification types such as snRNA (small
-             nuclear RNA) or snoRNA (small nucleolar RNA), or expression
+             nuclear RNA) or snoRNA (small nucleolar RNA) or expression
              regulation types such as siRNA (small interfering RNA) or
              piRNA/piwi/RNA (piwi-interacting RNA).
          * - NOMe-Seq
