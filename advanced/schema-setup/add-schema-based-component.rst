@@ -26,16 +26,16 @@ records table and submission.
      - ``SchemaHandler`` loads schema spreadsheets and writes manifests.
        ``SchemaSpreadsheet`` reads, validates and collects uploaded manifests.
    * - ``common/schemas/schema_handlers/registry.py``
-     - Says which handler and spreadsheet classes, and which records collection,
+     - Identifies which handler and spreadsheet classes and which records collection,
        each schema uses
    * - ``common/schemas/schema_handlers/update.py``
-     - ``update_all_schemas()`` loads every schema in ``COPO_SCHEMA_URL``
+     - ``update_all_schemas()`` loads each schema in ``COPO_SCHEMA_URL``
    * - ``src/apps/copo_schema_submission/``
-     - The default classes, the component page and every schema endpoint
+     - The default classes, the component page and each schema endpoint
    * - ``src/apps/copo_core/profile_type_hooks.py``
-     - Lets a profile type change shared pages and tasks
+     - Allows a profile type to change shared pages and tasks
    * - ``src/apps/copo_core/record_actions.py``
-     - Lets an app add actions to record buttons
+     - Allows an app to add actions to record buttons
 
 .. raw:: html
 
@@ -62,7 +62,7 @@ single-cell-only setup.
      - ``celery -A src call src.apps.copo_single_cell_submission.tasks.update_singlecell_schema``
      - ``celery -A src call src.apps.copo_core.tasks.update_manifest_schemas``.
        It also runs daily and when a Celery worker starts.
-   * - COPO's own forms and lookups
+   * - Forms and lookups
      - ``python manage.py setup_schemas``
      - ``python manage.py setup_form_schemas``. It is not needed for a new schema.
    * - Shared schema app
@@ -72,8 +72,8 @@ single-cell-only setup.
      - ``SingleCellSchemasCollection`` and class ``SinglecellSchemas``
      - ``SchemasCollection`` (component ``schemas``) and class ``Schemas``
    * - Records collection
-     - Every schema's records in ``SingleCellCollection``
-     - Each schema can have its own collection, e.g. ``ReadCollection`` and
+     - Each schema's records in ``SingleCellCollection``
+     - Each schema can have its collection e.g. ``ReadCollection`` and
        ``ImageCollection``
    * - Records class
      - ``Singlecell``
@@ -91,7 +91,7 @@ single-cell-only setup.
        ``copo_singlecell``
      - ``parse_schema_spreadsheet``, ``save_schema_records`` and ``copo_schema``
    * - URL prefix
-     - ``/copo/copo_single_cell/``. Only its ``term/`` URLs still work, and
+     - ``/copo/copo_single_cell/``. Only its ``term/`` URLs still work and
        they redirect to the new prefix.
      - ``/copo/schemas/``
    * - Component page URL
@@ -104,13 +104,13 @@ single-cell-only setup.
        has been removed.
    * - Schema-specific behaviour
      - ``if schema_name == ...`` checks in shared code
-     - Handler and spreadsheet subclasses registered per schema, and profile type hooks
+     - Handler and spreadsheet subclasses registered per schema and profile type hooks
    * - Profile type hooks
      - Listed in ``PROFILE_TYPE_HOOKS`` in ``copo_core``
      - Registered from the profile type's app with ``register_profile_type_hooks``
    * - Page JavaScript and settings
      - Written into the shared templates
-     - ``page_scripts`` and ``requires_data_files`` on the schema's handler, and
+     - ``page_scripts`` and ``requires_data_files`` on the schema's handler and
        ``get_profile_page_scripts()`` on profile type hooks
    * - Record button actions
      - Listed in ``copo_forms`` in ``copo_core``
@@ -118,7 +118,7 @@ single-cell-only setup.
        ``register_record_action``
    * - API manifest list (``/api/populate_manifest_table``)
      - Each schema listed in ``manifest_view.py``
-     - Every schema in ``COPO_SCHEMA_URL``, unless it sets ``in_api=False``
+     - Each schema in ``COPO_SCHEMA_URL``, unless it sets ``in_api=False``
 
 .. important::
 
@@ -145,11 +145,11 @@ Choose What You Need
 
    * - If the new schema...
      - Follow
-   * - Only has its own spreadsheet and otherwise behaves like single-cell
+   * - Only has its spreadsheet and otherwise behaves like single-cell
      - Steps 1 to 4
-   * - Stores its records in their own collection
+   * - Stores its records in their collection
      - Add Step 5
-   * - Needs its own validation, manifest layout, page behaviour or record
+   * - Needs its validation, manifest layout, page behaviour or record
        buttons
      - Add Step 6, which needs a Django app
    * - Belongs to a profile type that changes shared pages (e.g. the Samples page)
@@ -165,11 +165,13 @@ The examples use the schema name ``MY_SCHEMA`` and the component name
 Step 1: Create the Schema Spreadsheet
 -------------------------------------
 
-Add the spreadsheet to the COPO-schemas repository, named
-``<path>_v<version>.xlsx``, e.g. ``my_schema/my_schema_main_v0.1.xlsx``.
-See :ref:`defining-other-data-types` for its worksheets and columns.
+Add the spreadsheet to the
+`COPO-schemas <https://github.com/EarlhamInst/COPO-schemas>`__ repository
+with the file name, ``<path>_v<version>.xlsx``,
+e.g. ``my_schema/my_schema_main_v0.1.xlsx``. See
+:ref:`defining-other-data-types` for its worksheets and columns.
 
-Every schema can also have an optional ``checklists_filter`` worksheet. It
+Each schema can have an optional ``checklists_filter`` worksheet. It
 limits the checklists offered on the component's page. Each row has a checklist
 ``key`` and one column per value to match. A blank cell matches any value.
 
@@ -216,8 +218,8 @@ In ``src/main_config/settings/data.py``, add the schema's version to
    - The API manifest list includes the schema's checklists, with the
      manifest ``type`` ``my_schema`` (the lowercased schema name). To use
      another type, pass ``api_manifest_type='...'`` to ``_copo_schema``. To
-     leave the schema out of the list, pass ``in_api=False``. Schemas COPO
-     does not already list appear after the others, sorted by type.
+     leave the schema out of the list, pass ``in_api=False``. Schemas
+     not listed appear after the others sorted by type.
    - To try a local spreadsheet, set ``'url'`` to its path relative to the
      project root, e.g.
      ``{'url': 'my_schema_main_v0.1.xlsx', 'version': '0.1'}``.
@@ -230,7 +232,7 @@ Step 3: Load the Schema
 In the web container (see :ref:`project-local-setup-index`), run:
 
 .. code-block:: bash
-   :caption: Load every schema in COPO_SCHEMA_URL
+   :caption: Load each schema in COPO_SCHEMA_URL
 
    celery -A src call src.apps.copo_core.tasks.update_manifest_schemas
 
@@ -242,7 +244,7 @@ are still loaded.
 .. tip::
 
    You do **not** need ``setup_form_schemas`` for a new schema. That command
-   builds COPO's own forms and lookups, such as the profile form in
+   builds forms and lookups, such as the profile form in
    ``common/schemas/copo/uimodels/mappings/copo_mappings/copo_profile.json``.
    Run it only if you change one of those, e.g. to add a profile field for a
    new profile type.
@@ -263,22 +265,22 @@ the component, give it buttons and add it to the profile types that offer it.
        widget_colour="teal",
        widget_icon_class="fa fa-table",
        material_icon="table",
-       table_id="singlecell_table",
+       table_id="schema_records_table",
        reverse_url="copo_schema_submission:copo_schema_component",
        subtitle="#component_subtitle",
        schema_name="MY_SCHEMA",
        upload_folder="my_schema",
-       base_component="singlecell",
+       base_component="schema_records",
        button_label="My schema",
        show_count=True,
    )
 
    my_schema.recordaction_buttons.set(
-       [delete_singlecell_multi, download_singlecell_manifest_single]
+       [delete_schema_multi, download_schema_manifest_single]
    )
    my_schema.title_buttons.set(
        [
-           new_singlecell_spreadsheet_template,
+           new_schema_spreadsheet_template,
            download_blank_manifest_template,
            quick_tour_template,
        ]
@@ -295,7 +297,7 @@ the component, give it buttons and add it to the profile types that offer it.
      - Value
    * - ``name``
      - Appears in the page URL ``/copo/schemas/<name>/<profile_id>/``. Use
-       lowercase letters, digits and underscores, and avoid ``view`` and
+       lowercase letters, digits and underscores and avoid ``view`` and
        ``term``.
    * - ``schema_name``
      - The schema name from Step 2. A component with a ``schema_name`` always
@@ -303,9 +305,9 @@ the component, give it buttons and add it to the profile types that offer it.
    * - ``reverse_url``
      - ``copo_schema_submission:copo_schema_component``
    * - ``base_component``
-     - ``singlecell``, so that the shared page, JavaScript and buttons are used
+     - ``schema_records``, so that the shared page, JavaScript and buttons are used
    * - ``table_id``
-     - ``singlecell_table``
+     - ``schema_records_table``
    * - ``upload_folder``
      - Folder that local file uploads for the component are stored in
    * - ``show_count``
@@ -313,7 +315,7 @@ the component, give it buttons and add it to the profile types that offer it.
        Work profiles page. The default is ``False``.
 
 Optionally, add the text for the page's "Getting started" section to
-``COMPONENTS_DESCRIPTION`` in ``profile_components_description.py``, and its
+``COMPONENTS_DESCRIPTION`` in ``profile_components_description.py`` and its
 quick tour to ``COMPONENTS_TOUR_CONFIG`` in
 ``profile_components_tour_config.py``. Both dictionaries are keyed by the
 component ``name``.
@@ -326,14 +328,14 @@ Then run:
 
 .. warning::
 
-   ``setup_profile_types`` deletes and recreates every profile type, component
+   ``setup_profile_types`` deletes and recreates each profile type, component
    and button. Always change them in the command, not only in the Django admin.
 
-Step 5: Give the Records Their Own Collection (Optional)
---------------------------------------------------------
+Step 5: Give the Records Their Collection (Optional)
+----------------------------------------------------
 
 By default, a schema's records are stored in ``SingleCellCollection``. To store
-them in their own collection, do the following:
+them in their collection, do the following:
 
 1. Add the collection to ``COMPONENT_COLLECTIONS`` in
    ``common/dal/collections.py``:
@@ -344,7 +346,7 @@ them in their own collection, do the following:
 
 2. Register it for the schema:
 
-   - **Without its own app:** add it to ``BUILT_IN_SCHEMA_RECORDS_COMPONENTS`` in
+   - **Without its app:** add it to ``BUILT_IN_SCHEMA_RECORDS_COMPONENTS`` in
      ``src/apps/copo_schema_submission/apps.py``:
 
      .. code-block:: python
@@ -354,7 +356,7 @@ them in their own collection, do the following:
             'MY_SCHEMA': 'my_schema',
         }
 
-   - **With its own app:** pass ``records_component='my_schema'`` to
+   - **With its app:** pass ``records_component='my_schema'`` to
      ``register_schema_classes`` (Step 6).
 
 3. If records of the schema already exist, move them with:
@@ -365,13 +367,13 @@ them in their own collection, do the following:
 
 In code, use ``SchemaRecords(schema_name=...)`` (from
 ``common.dal.schema_da``) so the schema's collection is
-used. Lookups by study or record ID alone, such as
-``SchemaRecords.find_record()``, search every schema's collection.
+used. Lookups by study or record ID such as
+``SchemaRecords.find_record()``, search each schema's collection.
 
 Step 6: Create a Django App (Only If the Schema Behaves Differently)
 --------------------------------------------------------------------
 
-Create an app when the schema needs its own validators, manifest layout,
+Create an app when the schema needs its validators, manifest layout,
 checks or page behaviour. The app only holds the schema's classes and
 registers them. The shared page and endpoints still serve the component.
 
@@ -503,7 +505,7 @@ implements ``validate()``:
   ``(errors, warnings, flag, missing_mandatory_column_count)``. If the count
   is above ``0``, validation stops and the upload is reported as the wrong
   manifest.
-- **Overall validators** get every worksheet as ``data`` with ``schemas``.
+- **Overall validators** get each worksheet as ``data`` with ``schemas``.
   They return ``(errors, warnings, flag)``.
 
 The default validators in
@@ -511,15 +513,15 @@ The default validators in
 
 .. note::
 
-   Every manifest has a hidden ``copo_checklist`` worksheet that records the
+   Each manifest has a hidden ``copo_checklist`` worksheet that records the
    checklist it was made for. An upload made for another checklist is rejected
    with the ``incorrect_manifest`` message. Manifests without that worksheet
    (older ones) are accepted.
 
-To add a record button that runs the app's own code, e.g. to submit the
+To add a record button that runs the app's code e.g. to submit the
 selected record to another service, register a **record action** in the
 app's ``AppConfig.ready()``. The handler gets the request's ``BrokerDA``,
-with ``profile_id``, ``request_dict`` (the posted data) and ``context``, and
+with ``profile_id``, ``request_dict`` (the posted data) and ``context`` and
 returns the context sent back to the page.
 
 .. code-block:: python
@@ -559,7 +561,7 @@ same name and add it to the component's ``recordaction_buttons``:
        icon_colour="teal",
    )
 
-COPO's own actions, such as ``delete_singlecell``, cannot be replaced this way.
+Actions such as ``delete_schema_records``, cannot be replaced this way.
 
 Step 7: Extend a Profile Type With Hooks (Optional)
 ---------------------------------------------------
@@ -567,7 +569,7 @@ Step 7: Extend a Profile Type With Hooks (Optional)
 Profile type hooks change shared pages and tasks for one profile type,
 whichever components it has. Examples are the Work profiles page, the Samples
 page and sample submission. Subclass ``ProfileTypeHooks``, override only what
-differs, and register the class in the app's ``AppConfig.ready()``:
+differs and register the class in the app's ``AppConfig.ready()``:
 
 .. code-block:: python
    :caption: src/apps/my_schema/utils/profile_type_hooks.py
@@ -637,7 +639,7 @@ Check It Works
 #. The Celery task from Step 3 logs no error for ``MY_SCHEMA``.
 #. The component appears on the profile's card on the Work profiles page and
    opens ``/copo/schemas/my_schema/<profile_id>/``.
-#. A blank manifest downloads, and an upload of it is validated and listed in
+#. A blank manifest downloads and an upload of it is validated and listed in
    the table.
 #. If you added a collection in Step 5, the records are saved in it.
 #. ``/api/populate_manifest_table`` lists the schema's checklists, unless it sets
