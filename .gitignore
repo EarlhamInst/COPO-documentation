@@ -9,6 +9,8 @@ venv
 
 # User-specific files
 ~$*
+*.kra
+*~
 
 # Logs
 logs

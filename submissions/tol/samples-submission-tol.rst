@@ -28,7 +28,7 @@ Use the steps below to submit samples for any of the sample types mentioned or
    <br>
 
 .. figure:: /assets/files/presentations/copo-sample-submission-process-illustration.gif
-   :alt: Samples submission and validation process in COPO
+   :alt: Samples submission and validation process
    :align: center
    :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/files/presentations/copo-sample-submission-process-illustration.gif
    :class: with-shadow with-border
