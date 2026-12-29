@@ -48,15 +48,17 @@ cd COPO-documentation
 
 ```bash
 # Using Mac OS
-brew install python@3.12
-/opt/homebrew/bin/python3.12 -m venv venv
+brew install python@3.13
+/opt/homebrew/bin/python3.13 -m venv venv
 source venv/bin/activate
 pip3 install -r requirements.txt
 
-# Using Linux
+# Using Linux (Ubuntu)
+# The deadsnakes repository provides Python 3.13 on releases that do not include it, such as 24.04
+sudo add-apt-repository ppa:deadsnakes/ppa
 sudo apt update
-sudo apt install python3.12 python3.12-venv libenchant-2-2
-python3.12 -m venv venv
+sudo apt install python3.13 python3.13-venv libenchant-2-2
+python3.13 -m venv venv
 source venv/bin/activate
 pip3 install -r requirements.txt
 ```
@@ -282,7 +284,7 @@ pip3 install sphinxcontrib.spelling==8.1.0  --compile --force-reinstall
 
 ```bash
 rm -rf venv
-python3 -m venv venv
+python3.13 -m venv venv
 source venv/bin/activate
 pip3 install -r requirements.txt
 ```

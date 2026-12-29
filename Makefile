@@ -30,9 +30,14 @@ RSTCHECK_IGNORED_ROLES = abbr,email,term,ref
 # Python virtual environment and requirements
 VENV         ?= venv
 REQUIREMENTS ?= requirements.txt
-PYTHON       ?= python3.12
+PYTHON       ?= python3.13
 
-# Run every target with the venv's programs (sphinx-build, sphinx-autobuild, rstcheck, doc8, python)
+# doc8 2.0.0 requires docutils <=0.21.2, which conflicts with the patched docutils
+# used to build the docs, so it is installed in its own virtual environment
+DOC8VERSION   = 2.0.0
+DOC8VENV      = $(VENV)/doc8-$(DOC8VERSION)
+
+# Run every target with the venv's programs (sphinx-build, sphinx-autobuild, rstcheck, python)
 export PATH := $(abspath $(VENV))/bin:$(PATH)
 
 # Stop another Python's packages (e.g. from PYTHONPATH in a shell profile) leaking into the venv
@@ -61,6 +66,12 @@ $(VENV)/bin/activate: $(REQUIREMENTS)
 	@$(VENV)/bin/python -m pip install --upgrade pip
 	@$(VENV)/bin/python -m pip install -r $(REQUIREMENTS)
 	@touch $(VENV)/bin/activate
+
+# Create the separate venv for doc8
+$(DOC8VENV)/bin/doc8: | $(VENV)/bin/activate
+	@echo "Installing doc8 in $(DOC8VENV)"
+	@$(VENV)/bin/python -m venv $(DOC8VENV)
+	@$(DOC8VENV)/bin/python -m pip install doc8==$(DOC8VERSION)
 
 # Command to make internal docs
 html-internal: $(VENV)/bin/activate
@@ -95,7 +106,7 @@ html-live: $(VENV)/bin/activate
 
 # Lint, spelling and link checks
 # '-@' means continue on errors
-checks: $(VENV)/bin/activate
+checks: $(VENV)/bin/activate $(DOC8VENV)/bin/doc8
 	@echo "Starting documentation checks..."
 	@mkdir -p $(LOGDIR)
 	@echo "Checking reStructuredText syntax with rstcheck..."
@@ -110,7 +121,7 @@ checks: $(VENV)/bin/activate
 		! -path '$(SOURCEDIR)/$(BUILDDIR)*' \
 		! -path '$(SOURCEDIR)/$(INTERNALBUILDDIR)*' \
 		! -path '$(SOURCEDIR)/venv*' \
-		-print0 | xargs -0 doc8 > $(DOC8LOG) 2>&1
+		-print0 | xargs -0 $(DOC8VENV)/bin/doc8 > $(DOC8LOG) 2>&1
 	@echo "Results saved to $(DOC8LOG)"
 	@echo
 	@echo "Checking grammar and spelling with language_tool_python..."

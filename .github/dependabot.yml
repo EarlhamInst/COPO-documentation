@@ -8,15 +8,12 @@ updates:
       docs-dependencies:
         patterns: ["*"]
     ignore:
-      # Sphinx 9.2+ requires Python 3.13+
-      - dependency-name: "sphinx"
-        versions: [">=9.2"]
-      # doc8 2.0.0 requires docutils <=0.21.2
+      # Sphinx 9.2.0 requires docutils <0.24
       - dependency-name: "docutils"
-        versions: [">0.21.2"]
+        versions: [">=0.24"]
       # sphinx-toolbox 4.4.0 requires sphinx-autodoc-typehints <3.6.0
       - dependency-name: "sphinx-autodoc-typehints"
         versions: [">=3.6.0"]
-      # sphinxcontrib-spelling 9.x is not available for Python 3.12
+      # sphinxcontrib-spelling 9.x is not available for Python 3.13
       - dependency-name: "sphinxcontrib-spelling"
         versions: [">=9.0"]
