@@ -45,9 +45,27 @@ Step 1: Create Secrets
    vault_copo_webin_user_password=secret123
    vault_ecs_secret_key=secret123
    vault_ecs_access_key=secret123
-   ZENODOTOKEN=secret123
+   vault_zenodo_api_token=secret123
    vault_copo_bioimage_password=secret123
+   vault_copo_credential_encryption_key=secret123
+   vault_sapio_api_token=secret123
+   vault_sapio_api_url=secret123
+   vault_sapio_username=secret123
+   vault_sapio_password=secret123
    EOF
+
+* Replace ``secret123`` with your own values. The Sapio secrets are only needed
+  for Earlham Data Portal (EDP) profiles.
+
+* ``vault_copo_credential_encryption_key`` must be a Fernet key. Generate one
+  with the following command after the Python package, ``cryptography``, has
+  been installed:
+
+  .. code-block:: bash
+
+     python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+
+* Put quotes around a value that contains special characters such as ``&``.
 
 .. raw:: html
 
@@ -236,14 +254,14 @@ Step 5: Deploy the Docker Image
       .. code-block:: bash
          :caption: Deploy Docker image
 
-          export $(cat .env) > /dev/null 2>&1; docker compose -f local.copo.compose.linux.yaml up -d
+         docker compose --env-file .env -f local.copo.compose.linux.yaml up -d
 
    .. tab-item:: On Mac OS
 
       .. code-block:: bash
          :caption: Deploy Docker image
 
-          export $(cat .env) > /dev/null 2>&1; docker compose -f local.copo.compose.mac.yaml up -d
+         docker compose --env-file .env -f local.copo.compose.mac.yaml up -d
 
 .. code-block:: bash
    :caption: View the created Docker containers
@@ -278,8 +296,12 @@ Step 6: Execute Celery & Django commands
    python manage.py setup_sequencing_centres
    python manage.py social_accounts
 
-Optionally: Running `python manage.py setup_all` will execute all the above
-commands in one go.
+.. tip::
+
+   Alternatively, initialise the MongoDB replica set first (see below) then, run
+   ``python manage.py setup_all``. It runs the commands above, the additional
+   Django commands and ``createsuperuser`` in one go so you do not need to run
+   them separately.
 
 .. code-block:: console
    :caption: Enter the **copo/copo-mongo** Docker container
@@ -421,7 +443,7 @@ image below.
 
 .. note::
 
-   Note that the example below uses the Docker tag, *local_copo:v1.0.0*.
+   Note that the example below uses the Docker tag, ``local_copo:v1.0.0``.
    This corresponds to the tag you created for the local Docker image in
    step 3 where it was specified as ``local_copo_web:v1.0.0``.
 
@@ -469,6 +491,9 @@ Click the following configurations to run the COPO project application:
 * Python: Django
 * Python: Celery Beat
 * Python: Celery Workers
+* Python: Celery Workers file_transfers
+
+Alternatively, click **Start all** to run them together.
 
 .. collapse:: Click to view the contents of the VS Code launch.json
               configuration file

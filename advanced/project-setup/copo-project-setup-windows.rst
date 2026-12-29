@@ -3,25 +3,28 @@
 Set Up COPO Project on Windows without Docker
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Option 1: Using Ubuntu Terminal
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Option 1: Using Ubuntu Terminal (Recommended)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Set up Ubuntu terminal on Windows by enabling the **Windows Subsystem for
-Linux** through the following steps.
+Windows Subsystem for Linux (WSL) runs Ubuntu on Windows so that the Linux
+guide can be followed. It requires Windows 11 or Windows 10 version 2004 and
+later.
 
-#. Navigate to Control Panel --> Programs --> Turn Windows Features On Or Off
-#. Enable the **Windows Subsystem for Linux** option in the list
-#. Click the **OK** button
-#. Click **Restart now** when you're prompted to restart your computer
-#. Open Microsoft Store (MS) from the **Start** menu and search for **Linux**
-   in the store or open this
-   `link <https://apps.microsoft.com/detail/9n6svws3rx71?hl=en-GB&gl=GB>`__ to find
-   the Ubuntu app on MS store:
+#. Right-click the **Start** button and open **Terminal (Admin)** or
+   **Windows PowerShell (Admin)**
 
-   #. Click **Get the apps** under the **Linux on Windows?** banner.
-   #. Search and click Ubuntu Linux distribution to get "Get" or "Install" it
-   #. Launch Ubuntu app
+#. Install WSL and Ubuntu:
 
+   .. code-block:: powershell
+
+      wsl --install -d Ubuntu-24.04
+
+#. Restart your computer
+
+#. Open **Ubuntu** from the **Start** menu
+
+#. Follow the steps in the :ref:`Linux guide <copo-project-setup-linux>` in
+   the Ubuntu terminal
 
 .. note::
 
@@ -42,25 +45,20 @@ Linux** through the following steps.
 .. warning::
 
    * **Error #1**: 0x800701bc WSL 2 requires an update to its kernel component.
-     For information please visit https://aka.ms/wsl2kernel
 
-     **Solution**: Go to Manual installation steps for older versions of WSL |
-     Microsoft Docs to download WSL 2Set WSL 2 as default version:
-     wsl --set-default-version 2
+     **Solution**: Run ``wsl --update`` in PowerShell then, open Ubuntu again.
 
-   * **Error #2**: WslRegisterDistribution failed with error: 0x80370102.
+   * **Error #2**: WslRegisterDistribution failed with error: 0x80370102. The
+     virtual machine could not be started because a required feature is not
+     installed.
 
-     * Error: 0x80370102 The virtual machine could not be started because a
-       required feature is not installed.
+     **Solution**: Run the following command in PowerShell as an administrator
+     then, restart your computer. Virtualisation must also be enabled in your
+     computer's BIOS or UEFI settings.
 
-     **Solution**:
+     .. code-block:: powershell
 
-     * Run Windows PowerShell under Administrator rights (Right-click the
-       Windows 10 Start button and select “Windows PowerShell (Admin)")
-     * Copy-paste the following command:
-     * Enable-WindowsOptionalFeature -Online -FeatureName
-     * VirtualMachinePlatform
-     * Restart the PC or laptop
+        Enable-WindowsOptionalFeature -Online -FeatureName VirtualMachinePlatform
 
 .. raw:: html
 
@@ -69,63 +67,75 @@ Linux** through the following steps.
 Option 2: Using Windows Terminal
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. note::
+.. warning::
 
-   * Commands are entered in the command prompt
-   * Cloning a GitHub repository enables the branches to show and gives access
-     to committing, pushing etc to the remote repository
-   * Repeat steps 1 to 19 under Ubuntu section in setting up COPO project on
-     Ubuntu
+   This option is limited. Redis does not provide an official version for
+   Windows and Supervisor, which runs the Celery workers, does not support
+   Windows. Use it only to edit the project or if you have access to a Redis
+   server. Otherwise, use Option 1.
 
 .. hint::
 
-   * To open the command prompt in Windows, open the **Start menu** and search
-     for ``cmd.``. Press **Enter** or click the result to open a command
+   * To open the command prompt in Windows, open the **Start** menu and search
+     for ``cmd``. Press **Enter** or click the result to open a command
      window or ``right-click`` the option to run it as an administrator
-   * To view all environment variables in the terminal:C:\Users\<username> SET
+   * To view all environment variables, run the command, ``set``
 
-#. Download and install Python:
-#. Download PyCharm: Python IDE for Professional Developers by JetBrains
-#. Install Django: >``py -m pip3 install Django``
-#. Download `PyCharm IDE for Professional Edition
-   <https://www.jetbrains.com/pycharm/download?section=linux>`__
-#. Setup PyCharm Professional with a JetBrains account and a school email
-#. Add/Authorise GitHub account to PyCharm
+#. Install the following applications:
 
-#. Clone the `COPO project GitHub repository <https://github.com/EarlhamInst/COPO-production>`__
-   instead of downloading it as a ``.zip`` file from the GitHub repository
+   * `Python 3.12 <https://www.python.org/downloads/windows>`__
+   * `Git <https://git-scm.com/downloads/win>`__
+   * `PostgreSQL <https://www.postgresql.org/download/windows>`__
+   * `MongoDB Community Server 8.0
+     <https://www.mongodb.com/try/download/community>`__ and `MongoDB Shell
+     <https://www.mongodb.com/try/download/shell>`__
+   * `PyCharm <https://www.jetbrains.com/pycharm/download/?section=windows>`__
+     or `VS Code <https://code.visualstudio.com/download>`__
 
-#. Open the cloned COPO project in PyCharm
-#. In PyCharm, add a new configuration by navigating to - Add
-   Configurations --> Add new --> Django Server
+#. Clone the COPO project, create a virtual environment and install the Python
+   packages in the command prompt:
 
-#. Set up or copy and paste environment variables in the following four places
-   in PyCharm:
+   .. code-block:: bat
 
-   * Edit Configurations
-   * File --> Settings --> Build, Execution, Deployment --> Console -->
-     Python console
-   * File --> Settings --> Build, Execution, Deployment --> Console -->
-     Django console
-   * File --> Settings --> Languages & Frameworks --> Django --> Enable Django
+      git clone https://github.com/EarlhamInst/COPO-production.git
+      cd COPO-production
+      py -3.12 -m venv venv
+      venv\Scripts\activate
+      python -m pip install --upgrade pip
+      pip install --use-deprecated=legacy-resolver -r requirements/dev.txt
 
-#. Set system environment variables
+#. Set the environment variables that are described in the **Declare
+   Environment Variables** section of the
+   :ref:`Linux guide <copo-project-setup-linux>`:
 
-   * On the Windows taskbar, ``right-click`` the Windows icon and select
-     **System**.
-   * In the **Settings** window, under R**elated Settings**, click
-     **Advanced system settings**.
+   * Search for **Edit the system environment variables** in the **Start**
+     menu and open it
    * On the **Advanced** tab, click **Environment Variables**
-   * Click **New** to create a new environment variable
-   * Click **Edit** to modify an existing environment variable
-   * After creating or modifying the environment variable, click **Apply**
-     then, **OK** to have the change take effect
+   * Click **New** to create a new environment variable or **Edit** to modify
+     an existing one
+   * Click **OK** to save the change then, open a new command prompt
 
-.. centered:: **OR**
+   Alternatively, set a variable for the current command prompt only. Do not
+   put quotes around the value:
 
-Set environment variables in the terminal
+   .. code-block:: bat
 
-To set environment variables in the terminal replace "export" with "set"
+      set ENVIRONMENT_TYPE=local
 
-**e.g.** Replace > ``export ENVIRONMENT_TYPE="dev"`` with >
-``set ENVIRONMENT_TYPE="dev"``
+#. Create the MongoDB and PostgreSQL users and databases. See the
+   **Set Up Mongo Database in COPO Project** and **Set Up PostgreSQL Database
+   in COPO Project** sections of the
+   :ref:`Linux guide <copo-project-setup-linux>` for their names and
+   permissions.
+
+#. Set up the database tables and data then, launch the website:
+
+   .. code-block:: bat
+
+      python manage.py setup_all
+      python manage.py runserver
+
+If using PyCharm, open the cloned project and add a new configuration by
+navigating to Add Configurations --> Add new --> Django Server. Declare the
+environment variables in the places listed in the
+:ref:`Linux guide <copo-project-setup-linux>`.
