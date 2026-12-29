@@ -4,6 +4,14 @@
 Submitting Annotations
 ===============================
 
+There are two types of annotation submissions: 
+
+* Sequence annotations [#f1]_ which are associated with samples, 
+  reads and experiments
+ 
+* Decoupled annotations [#f2]_ which require any publicly available 
+  assemblies and facilitate GFF3 [#f3]_ data file submissions
+
 .. note::
 
   * Data files and reads must be uploaded before annotations can
@@ -16,8 +24,8 @@ Submitting Annotations
 Accessing the Annotations Page
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The **Annotations** [#f1]_ page can be accessed from the
-**Components** button associated with a profile [#f2]_.
+The **Annotations** page can be accessed from the
+**Components** button associated with a profile [#f4]_.
 
 .. raw:: html
 
@@ -62,29 +70,24 @@ Using the Components Icon Navigation Pane
 
 .. _annotations-submission-section:
 
-Submit Annotations
+.. _annotations-submission-section-sequence:
+
+Submit Sequence Annotations
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-#. Click |add-annotations-button| button to add
-   **Annotations** as shown below:
+#. .. include:: /submissions/shared/annotation-add-record-pointer.inc
 
- .. figure:: /assets/images/annotations/ui/annotations-pointer-to-add-annotations-button.png
-    :alt: Pointer to 'Add Record' button
-    :align: center
-    :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/annotations/ui/annotations-pointer-to-add-annotations-button.png
-    :class: with-shadow with-border
+   .. raw:: html
 
-    **Annotations submission: Click 'Add Record' button**
+      <br>
 
- .. raw:: html
+#. Provide the details in the form. ``Sequence annotation`` 
+   is set as the **ANNOTATION TYPE** dropdown menu option by default.
 
-    <br>
+   Select a sample accession from the **SAMPLE** dropdown menu. This
+   dropdown menu displays the reads that were previously uploaded.
 
-#. An **Add Annotation** dialogue is displayed. Provide the details
-   then, click the **Submit Annotation** button.
-
-   Select a sample accession from the **SAMPLE** dropdown field menu. The
-   dropdown menu will display the reads that were previously uploaded.
+   Then, click the **Submit annotation** button.
 
    .. figure:: /assets/images/annotations/modals/annotations-add-sequence-annotation-dialogue1.png
       :alt: Add Annotation dialogue with no sample accession chosen
@@ -94,7 +97,7 @@ Submit Annotations
       :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/annotations/modals/annotations-add-sequence-annotation-dialogue1.png
       :class: with-shadow with-border
 
-      **'Submit Annotation' dialogue with no
+      **Annotation form with no
       sample accession chosen from SAMPLE dropdown menu**
 
    .. raw:: html
@@ -109,37 +112,103 @@ Submit Annotations
       :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/annotations/modals/annotations-add-sequence-annotation-dialogue2.png
       :class: with-shadow with-border
 
-      **'Submit Annotation' dialogue with
-      sample accession chosen from SAMPLE dropdown menu**
+      **Annotation form with a sample accession chosen from
+      SAMPLE dropdown menu**
 
    .. raw:: html
 
       <br>
 
 #. The new annotations will be displayed on the
-   **Annotations** page after a successful submission.
+   **Annotations** page after a successful upload.
 
-    .. figure:: /assets/images/annotations/ui/annotations-uploaded1.png
-       :alt: Annotations pending submission
-       :align: center
-       :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/annotations/ui/annotations-uploaded1.png
-       :class: with-shadow with-border
+   .. figure:: /assets/images/annotations/ui/annotations-sequence-uploaded1.png
+      :alt: Annotations pending submission
+      :align: center
+      :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/annotations/ui/annotations-sequence-uploaded1.png
+      :class: with-shadow with-border
+      
+      **Annotations page displaying
+      the (pending) uploaded annotations**
 
-       **Annotations page displaying
-       the (pending) uploaded annotations**
+   .. raw:: html
 
-    .. raw:: html
+      <br>
 
-       <br>
+   .. figure:: /assets/images/annotations/ui/annotations-sequence-uploaded2.png
+      :alt: Annotations submitted
+      :align: center
+      :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/annotations/ui/annotations-sequence-uploaded2.png
+      :class: with-shadow with-border
 
-    .. figure:: /assets/images/annotations/ui/annotations-uploaded2.png
-       :alt: Annotations submitted
-       :align: center
-       :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/annotations/ui/annotations-uploaded2.png
-       :class: with-shadow with-border
+      **Annotations page displaying the submitted annotations**
 
-    **Annotations page displaying
-    the submitted annotations**
+.. raw:: html
+
+   <hr>
+
+.. _annotations-submission-section-decoupled:
+
+Submit Decoupled Annotations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+#. .. include:: /submissions/shared/annotation-add-record-pointer.inc
+
+   .. raw:: html
+
+      <br>
+
+#. Select the ``Decoupled annotation`` option from the **ANNOTATION TYPE** 
+   dropdown menu in the dialogue that appears.
+   
+   Provide the details that the form requests then, click the 
+   **Submit annotation** button.
+
+   Enter a publicly available assembly accession in the
+   **PRIMARY ID** field.
+
+   The **STUDY** accession will be assigned after the annotation has been 
+   submitted if the profile has no study accessions.
+
+   .. figure:: /assets/images/annotations/modals/annotations-add-decoupled-annotation-dialogue.png
+      :alt: Add annotation form with decoupled
+            annotation details
+      :align: center
+      :height: 70ex
+      :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/annotations/modals/annotations-add-decoupled-annotation-dialogue.png
+      :class: with-shadow with-border
+
+      **Annotation form with decoupled
+      annotation details**
+
+   .. raw:: html
+
+      <br>
+
+#. The new annotations will be displayed on the
+   **Annotations** page after a successful upload.
+
+   .. figure:: /assets/images/annotations/ui/annotations-decoupled-uploaded1.png
+      :alt: Annotations pending submission
+      :align: center
+      :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/annotations/ui/annotations-decoupled-uploaded1.png
+      :class: with-shadow with-border
+
+      **Annotations page displaying the (pending) uploaded annotation**
+
+   .. raw:: html
+
+      <br>
+
+   .. figure:: /assets/images/annotations/ui/annotations-decoupled-uploaded2.png
+      :alt: Annotations submitted
+      :align: center
+      :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/annotations/ui/annotations-decoupled-uploaded2.png
+      :class: with-shadow with-border
+
+      **Annotations page displaying the submitted annotation**
+
+   Notice that the data table displays the assigned **STUDY** accession.
 
 .. raw:: html
 
@@ -163,7 +232,9 @@ Related Topics
 .. rubric:: Footnotes
 
 .. [#f1] See: :term:`Sequence Annotation`.
-.. [#f2] Also known as COPO profile. See:
+.. [#f2] See: :term:`Decoupled Annotation`.
+.. [#f3] See term: :term:`GFF3`.
+.. [#f4] Also known as COPO profile. See:
    :term:`COPO profile or work profile<COPO profile>`.
 
 ..
