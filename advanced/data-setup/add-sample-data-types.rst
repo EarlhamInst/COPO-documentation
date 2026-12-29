@@ -82,7 +82,7 @@ Step 2: Add XML file path to COPO project
 Edit the `data.py <copo-settings-file_>`__ file located in the
 ``src/main_config/settings`` directory of the project in the
 `COPO-production GitHub repository <copo-github-repository_>`__. Add the
-absolute file path of the XML file created in Step 1 to the
+URL of the XML file created in Step 1 to the
 `COPO_SAMPLE_CHECKLIST_URL` list.
 
 .. code-block:: python
@@ -164,9 +164,7 @@ This command calls the **update_ena_checklist** Celery job defined in the
 `src/apps/copo_core/tasks.py
 <copo-core-tasks-file_>`__ file.
 
-The **updateCheckList** function in the
-`common/ena_utils/EnaChecklistHandler.py
-<copo-ena-checklist-handler-file_>`__ file is then called and is
+The task uses the **EnaChecklistHandler** class, which is
 responsible for parsing the XML file from the GitHub repository,
 updating the system's database and by extension the website with the new data.
 It also creates and updates predefined sample checklists from
@@ -190,12 +188,11 @@ Examples of Sample Data Structure used in COPO
 
 .. tip::
 
-   Each link below takes you to the corresponding GitHub directory containing
-   the spreadsheet files for that data type. Select a link to view the files
-   and see how the data is structured.
+   The link below takes you to the GitHub directory containing the XML files
+   for custom sample types. Select the link to view the files and see how the
+   data is structured.
 
-   The spreadsheet file containing the main schema can be identified by the
-   substring ``_sample_checklist_``.
+   The name of each file begins with ``sample_checklist_``.
 
 * `Sample data <copo-sample-schema-directory_>`__ |external-link-icon|
 
@@ -239,7 +236,6 @@ Related sections
 
 .. _copo-celery-file: https://raw.githubusercontent.com/EarlhamInst/COPO-production/refs/heads/main/src/celery.py
 .. _copo-core-tasks-file: https://raw.githubusercontent.com/EarlhamInst/COPO-production/refs/heads/main/src/apps/copo_core/tasks.py
-.. _copo-ena-checklist-handler-file: https://raw.githubusercontent.com/EarlhamInst/COPO-production/refs/heads/main/common/ena_utils/EnaChecklistHandler.py
 .. _copo-github-repository: https://github.com/EarlhamInst/COPO-production
 .. _copo-sample-schema-directory: https://github.com/EarlhamInst/COPO-schemas/tree/main/samples
 .. _copo-schemas-github-repository: https://github.com/EarlhamInst/COPO-schemas

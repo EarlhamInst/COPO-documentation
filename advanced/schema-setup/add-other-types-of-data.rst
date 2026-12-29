@@ -548,6 +548,9 @@ located in the ``src/main_config/settings`` directory of the project of the
    `setup_profile_types.py <copo-django-command-setup-profile-types_>`__
    Django command.
 
+   If you are adding a new schema, it also needs a component before it can be
+   used on the website. See :ref:`add-schema-based-component`.
+
 .. code-block:: python
    :caption: Extend the MANIFEST_VERSION dictionary in data.py
 
@@ -692,6 +695,7 @@ Related sections
 
 .. seealso::
 
+   * :ref:`add-schema-based-component`
    * :ref:`defining-sample-types`
 
 .. raw:: html

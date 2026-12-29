@@ -11,12 +11,12 @@ Single-cell (``singlecell``), Reads (``reads_schema``), REMBI
 (``rembi``) and ST FISH (``stx_fish``) are schema-based
 components.
 
-They all share one implementation, so a new schema usually needs **no new
-Django app, views, URLs, templates or JavaScript**. The shared code provides
-the component's page, blank manifests, manifest upload and validation, the
+They all share one implementation so, a new schema usually needs **no new
+Django application, views, URLs, templates or JavaScript**. The shared code provides
+the component's page, blank manifests, manifest upload and validation,
 records table and submission.
 
-.. list-table:: Where the shared code lives
+.. list-table:: Location of the shared schema-related code
    :header-rows: 1
    :widths: 40 60
 
@@ -26,111 +26,16 @@ records table and submission.
      - ``SchemaHandler`` loads schema spreadsheets and writes manifests.
        ``SchemaSpreadsheet`` reads, validates and collects uploaded manifests.
    * - ``common/schemas/schema_handlers/registry.py``
-     - Identifies which handler and spreadsheet classes and which records collection,
-       each schema uses
+     - Identifies handler and spreadsheet classes and records the collection
+       that each schema uses
    * - ``common/schemas/schema_handlers/update.py``
-     - ``update_all_schemas()`` loads each schema in ``COPO_SCHEMA_URL``
+     - ``update_all_schemas()`` loads each schema listed in ``COPO_SCHEMA_URL``
    * - ``src/apps/copo_schema_submission/``
-     - The default classes, the component page and each schema endpoint
+     - The default classes, component page and each schema endpoint
    * - ``src/apps/copo_core/profile_type_hooks.py``
      - Allows a profile type to change shared pages and tasks
    * - ``src/apps/copo_core/record_actions.py``
-     - Allows an app to add actions to record buttons
-
-.. raw:: html
-
-   <hr>
-
-What Changed
-------------
-
-If you have worked on COPO before, these are the differences from the
-single-cell-only setup.
-
-.. list-table::
-   :header-rows: 1
-   :widths: 30 35 35
-
-   * - Item
-     - Before
-     - Now
-   * - Schema spreadsheet URLs
-     - ``SINGLE_CELL_SCHEMAS_URL`` list
-     - ``COPO_SCHEMA_URL`` dictionary keyed by schema name, in
-       ``src/main_config/settings/data.py``
-   * - Loading schemas
-     - ``celery -A src call src.apps.copo_single_cell_submission.tasks.update_singlecell_schema``
-     - ``celery -A src call src.apps.copo_core.tasks.update_manifest_schemas``.
-       It also runs daily and when a Celery worker starts.
-   * - Forms and lookups
-     - ``python manage.py setup_schemas``
-     - ``python manage.py setup_form_schemas``. It is not needed for a new schema.
-   * - Shared schema app
-     - ``src/apps/copo_single_cell_submission/``
-     - ``src/apps/copo_schema_submission/``
-   * - Schemas collection
-     - ``SingleCellSchemasCollection`` and class ``SinglecellSchemas``
-     - ``SchemasCollection`` (component ``schemas``) and class ``Schemas``
-   * - Records collection
-     - Each schema's records in ``SingleCellCollection``
-     - Each schema can have its collection e.g. ``ReadCollection`` and
-       ``ImageCollection``
-   * - Records class
-     - ``Singlecell``
-     - ``SchemaRecords``, in ``common/dal/schema_da.py``
-   * - Default schema classes
-     - ``SingleCellSchemasHandler`` and ``SinglecellschemasSpreadsheet`` in
-       ``SingleCellSchemasHandler.py``
-     - ``DefaultSchemaHandler`` and ``DefaultSchemaSpreadsheet`` in
-       ``src/apps/copo_schema_submission/utils/default_schema_classes.py``
-   * - Default validators
-     - ``SingleCellSchemaValidators.py`` and ``SingleCellOverallValidators.py``
-     - ``schema_validators.py`` and ``overall_validators.py``
-   * - Schema views and URL names
-     - ``parse_singlecell_spreadsheet``, ``save_singlecell_records`` and
-       ``copo_singlecell``
-     - ``parse_schema_spreadsheet``, ``save_schema_records`` and ``copo_schema``
-   * - URL prefix
-     - ``/copo/copo_single_cell/``. Only its ``term/`` URLs still work and
-       they redirect to the new prefix.
-     - ``/copo/schemas/``
-   * - Component page URL
-     - ``/copo/schemas/view/<profile_id>/<schema_name>/<component>``.
-       It still works.
-     - ``/copo/schemas/<component>/<profile_id>/``
-   * - Component ``reverse_url``
-     - ``copo_single_cell_submission:copo_singlecell``
-     - ``copo_schema_submission:copo_schema_component``. The old namespace
-       has been removed.
-   * - Schema-specific behaviour
-     - ``if schema_name == ...`` checks in shared code
-     - Handler and spreadsheet subclasses registered per schema and profile type hooks
-   * - Profile type hooks
-     - Listed in ``PROFILE_TYPE_HOOKS`` in ``copo_core``
-     - Registered from the profile type's app with ``register_profile_type_hooks``
-   * - Page JavaScript and settings
-     - Written into the shared templates
-     - ``page_scripts`` and ``requires_data_files`` on the schema's handler and
-       ``get_profile_page_scripts()`` on profile type hooks
-   * - Record button actions
-     - Listed in ``copo_forms`` in ``copo_core``
-     - App-specific actions registered from the app with
-       ``register_record_action``
-   * - API manifest list (``/api/populate_manifest_table``)
-     - Each schema listed in ``manifest_view.py``
-     - Each schema in ``COPO_SCHEMA_URL``, unless it sets ``in_api=False``
-
-.. important::
-
-   After deploying these changes to a server that has existing data, run
-   this once:
-
-   .. code-block:: bash
-      :caption: Move schemas and records into their new collections
-
-      python manage.py migrate_collections --dry-run   # shows what would change
-      python manage.py migrate_collections
-      python manage.py setup_profile_types   # saves the new reverse_url values
+     - Allows a Django application to add actions to record buttons
 
 .. raw:: html
 
@@ -151,7 +56,7 @@ Choose What You Need
      - Add Step 5
    * - Needs its validation, manifest layout, page behaviour or record
        buttons
-     - Add Step 6, which needs a Django app
+     - Add Step 6, which needs a Django application
    * - Belongs to a profile type that changes shared pages (e.g. the Samples page)
      - Add Step 7
 
@@ -188,7 +93,7 @@ name. A handler can give other values; see Step 6.
 If a worksheet's data does not start on the manifest's usual row, set the
 optional ``first_data_line_no`` column for that component in the
 ``components`` worksheet. The default is ``2``. Validation messages use it to
-report the right row numbers.
+report the correct row numbers.
 
 Step 2: Register the Schema in ``data.py``
 ------------------------------------------
@@ -237,13 +142,13 @@ In the web container (see :ref:`project-local-setup-index`), run:
    celery -A src call src.apps.copo_core.tasks.update_manifest_schemas
 
 This saves each schema to ``SchemasCollection`` and writes its blank manifests
-to ``MANIFEST_PATH``. The task also runs daily and whenever a Celery worker
+to ``MANIFEST_PATH``. The Celery task runs daily and whenever a Celery worker
 starts. If one schema fails to load, the error is logged and the other schemas
 are still loaded.
 
 .. tip::
 
-   You do **not** need ``setup_form_schemas`` for a new schema. That command
+   You do **not** need to run the Django command ``setup_form_schemas`` for a new schema. That command
    builds forms and lookups, such as the profile form in
    ``common/schemas/copo/uimodels/mappings/copo_mappings/copo_profile.json``.
    Run it only if you change one of those, e.g. to add a profile field for a
@@ -320,7 +225,7 @@ quick tour to ``COMPONENTS_TOUR_CONFIG`` in
 ``profile_components_tour_config.py``. Both dictionaries are keyed by the
 component ``name``.
 
-Then run:
+Then, run:
 
 .. code-block:: bash
 
@@ -328,14 +233,15 @@ Then run:
 
 .. warning::
 
-   ``setup_profile_types`` deletes and recreates each profile type, component
-   and button. Always change them in the command, not only in the Django admin.
+   The Django command ``setup_profile_types``  deletes and recreates each
+   profile type, component and button. With this in mind, always
+   change them in the command, not only in the Django admin.
 
 Step 5: Give the Records Their Collection (Optional)
 ----------------------------------------------------
 
-By default, a schema's records are stored in ``SingleCellCollection``. To store
-them in their collection, do the following:
+By default, a schema's records are stored in ``SingleCellCollection``. Do the
+following to store them in their collection:
 
 1. Add the collection to ``COMPONENT_COLLECTIONS`` in
    ``common/dal/collections.py``:
@@ -344,9 +250,22 @@ them in their collection, do the following:
 
       'my_schema': 'MySchemaCollection',
 
-2. Register it for the schema:
+2. In the same file, add the collection to one of the following. A unit test
+   fails if it is in neither:
 
-   - **Without its app:** add it to ``BUILT_IN_SCHEMA_RECORDS_COMPONENTS`` in
+   - ``TEST_ENVIRONMENT_CLEANUP_COLLECTIONS``, with its date field, to delete
+     old records on local, demonstration and development instances. This is
+     the usual choice for submission records:
+
+     .. code-block:: python
+
+        ('MySchemaCollection', 'date_created'),
+
+   - ``COLLECTIONS_KEPT_ON_TEST_ENVIRONMENTS`` to keep its records
+
+3. Register it for the schema:
+
+   - **Without its application:** add it to ``BUILT_IN_SCHEMA_RECORDS_COMPONENTS`` in
      ``src/apps/copo_schema_submission/apps.py``:
 
      .. code-block:: python
@@ -356,10 +275,10 @@ them in their collection, do the following:
             'MY_SCHEMA': 'my_schema',
         }
 
-   - **With its app:** pass ``records_component='my_schema'`` to
+   - **With its application:** pass ``records_component='my_schema'`` to
      ``register_schema_classes`` (Step 6).
 
-3. If records of the schema already exist, move them with:
+4. If records of the schema already exist, move them with:
 
    .. code-block:: bash
 
@@ -370,14 +289,14 @@ In code, use ``SchemaRecords(schema_name=...)`` (from
 used. Lookups by study or record ID such as
 ``SchemaRecords.find_record()``, search each schema's collection.
 
-Step 6: Create a Django App (Only If the Schema Behaves Differently)
---------------------------------------------------------------------
+Step 6: Create a Django Application (Only If the Schema Behaves Differently)
+----------------------------------------------------------------------------
 
-Create an app when the schema needs its validators, manifest layout,
-checks or page behaviour. The app only holds the schema's classes and
+Create a Django application when the schema needs its validators, manifest layout,
+checks or page behaviour. The application only holds the schema's classes and
 registers them. The shared page and endpoints still serve the component.
 
-1. Create the app and add it to ``PROJECT_APPS`` in
+1. Create the application and add it to ``PROJECT_APPS`` in
    ``src/main_config/settings/base.py``:
 
    .. code-block:: bash
@@ -419,7 +338,7 @@ registers them. The shared page and endpoints still serve the component.
       class MySchemaSpreadsheet(DefaultSchemaSpreadsheet):
           required_validators_module = validators
 
-3. Register them when the app is ready:
+3. Register them when the application is ready:
 
    .. code-block:: python
       :caption: src/apps/my_schema/apps.py
@@ -478,7 +397,7 @@ registers them. The shared page and endpoints still serve the component.
    * - ``page_scripts``
      - JavaScript files the component's page loads after the shared page
        script, as paths for ``{% static %}``, e.g.
-       ``('copo/js/my_schema.js',)``. Put the files in the app's
+       ``('copo/js/my_schema.js',)``. Put the files in the application's
        ``static/copo/js/`` folder.
    * - ``requires_data_files``
      - Whether the page asks for data files before a manifest. The default
@@ -518,9 +437,9 @@ The default validators in
    with the ``incorrect_manifest`` message. Manifests without that worksheet
    (older ones) are accepted.
 
-To add a record button that runs the app's code e.g. to submit the
+To add a record button that runs the application's code e.g. to submit the
 selected record to another service, register a **record action** in the
-app's ``AppConfig.ready()``. The handler gets the request's ``BrokerDA``,
+application's ``AppConfig.ready()``. The handler gets the request's ``BrokerDA``,
 with ``profile_id``, ``request_dict`` (the posted data) and ``context`` and
 returns the context sent back to the page.
 
@@ -569,7 +488,7 @@ Step 7: Extend a Profile Type With Hooks (Optional)
 Profile type hooks change shared pages and tasks for one profile type,
 whichever components it has. Examples are the Work profiles page, the Samples
 page and sample submission. Subclass ``ProfileTypeHooks``, override only what
-differs and register the class in the app's ``AppConfig.ready()``:
+differs and register the class in the application's ``AppConfig.ready()``:
 
 .. code-block:: python
    :caption: src/apps/my_schema/utils/profile_type_hooks.py
@@ -624,16 +543,16 @@ differs and register the class in the app's ``AppConfig.ready()``:
    * - ``get_missing_value_message(component, field_name)``
      - Message for a missing value
 
-To run code when a profile is saved or deleted, set the profile type's
-``pre_save_action``, ``post_save_action`` or ``post_delete_action`` in
-``setup_profile_types.py`` to a function's dotted path.
+Set the profile type's ``pre_save_action``, ``post_save_action`` or
+``post_delete_action`` in ``setup_profile_types.py`` to a function's
+dotted path to run code when a profile is saved or deleted.
 
 .. raw:: html
 
    <hr>
 
-Check It Works
---------------
+Verify That Everything Works
+----------------------------
 
 #. ``python manage.py check`` reports no issues.
 #. The Celery task from Step 3 logs no error for ``MY_SCHEMA``.
