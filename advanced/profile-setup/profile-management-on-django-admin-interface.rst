@@ -14,13 +14,12 @@ models which are used to define and manage profiles in COPO.
 See the :ref:`profile-setup-index` section for more information on setting up
 profiles before proceeding with this section.
 
-By navigating to http://copo-project.org/admin and logging in with your
+By navigating to https://copo-project.org/admin and logging in with your
 superuser credentials, you can easily view, add, edit and delete the models
 that you have created with the management commands in the section,
 :ref:`creating-setup-profile-python-command`.
 
-Utilising the search, filter and custom actions features enhances the
-efficiency of managing your data. By customising the admin interface, you can
+By customising the admin interface, you can
 tailor it to your specific needs, making it an invaluable tool for Django
 development and administration.
 
@@ -148,19 +147,22 @@ Deleting data
 
    <hr>
 
-Using the Search and Filters
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Adding Search and Filters
+~~~~~~~~~~~~~~~~~~~~~~~~~
 
-**Search**
-   Use the search box at the top of the list view to search for profiles by
-   name or email. This is useful for quickly finding specific profiles.
+The list views of the profile models do not have a search box or filters by
+default. To add them, define an admin class with ``search_fields`` and
+``list_filter`` in the ``admin.py`` file and register the model with it.
 
-**Filters**
-   Use the filters on the right side of the list view to filter profiles by
-   specific criteria such as birth_date.
+.. code-block:: python
+   :caption: Example of adding a search box and filters to the ProfileType
+             list view
 
-   This helps in narrowing down the list to profiles matching certain
-   conditions.
+   class ProfileTypeAdmin(admin.ModelAdmin):
+       search_fields = ('type', 'description')
+       list_filter = ('is_dtol_profile', 'is_deprecated')
+
+   admin.site.register(ProfileType, ProfileTypeAdmin)
 
 .. raw:: html
 
