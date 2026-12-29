@@ -66,3 +66,26 @@ a.reference.download code:hover {
   color: white;
   font-weight: bold;
 }
+
+/* Wrap a table on a page so that it displays well
+when printing a page */
+@media print {
+  .wy-nav-side, .wy-nav-top, .rst-versions, .rst-footer-buttons,
+  .wy-breadcrumbs, .headerlink, .copybtn { display: none !important; }
+  .wy-nav-content-wrap { margin-left: 0 !important; }
+  .wy-nav-content { max-width: none !important; }
+
+  .wy-table-responsive { overflow: visible !important; }
+  .wy-table-responsive table { width: 100% !important; table-layout: fixed; }
+  .wy-table-responsive table td,
+  .wy-table-responsive table th,
+  .wy-table-responsive table code {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+  div[class*="highlight"] pre {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere;
+  }
+  tr { break-inside: avoid; }
+}

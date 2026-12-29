@@ -154,7 +154,7 @@ Submit Data Files via the Terminal
       :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/files/modals/files-move-data-dialogue-terminal-input1.png
       :class: with-shadow with-border
 
-      **Input** $ ``ls - F1`` **command in the terminal**
+      **Input** $ ``ls -F1`` **command in the terminal**
 
       .. raw:: html
 
@@ -168,7 +168,7 @@ Submit Data Files via the Terminal
       :height: 400px
 
       **Move Data dialogue: Input the file names returned after running
-      the** $ ``ls - F1`` **command in the terminal. Then, click
+      the** $ ``ls -F1`` **command in the terminal. Then, click
       the** ``Process`` **button.**
 
       .. raw:: html
@@ -185,8 +185,8 @@ Submit Data Files via the Terminal
       :class: with-shadow with-border
       :height: 400px
 
-      **Move Data dialogue: Command outputted after having clicked command in
-      the** ``Process`` **button. Download the command displayed.**
+      **Move Data dialogue: Click the** ``Copy command`` **button
+      to copy the command displayed**
 
       The downloaded file will have *unknown* or *download* as the file name
       depending on the browser you are using.

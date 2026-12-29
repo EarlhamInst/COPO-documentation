@@ -31,9 +31,9 @@ dropdown menu option on the
    :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/manifests/ui/manifests-web-page-with-download-template-dropdown-menu-shown.png
    :class: with-shadow with-border
 
-   **Manifests page: Manifest download template options
-   -** ``Blank template``**and** ``Prefilled template`` **with option to download,
-   ``Standard Operating Procedure (SOP)``**
+   **Manifests page: Manifest download template
+   options -** ``Blank template`` **,** ``Launch Prefilled Wizard``
+   **with a** ``Standard Operating Procedure (SOP)`` **download option**
 
 Blank manifest templates can be downloaded via the **Blank template**
 dropdown menu option or from the
