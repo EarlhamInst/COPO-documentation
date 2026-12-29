@@ -33,10 +33,12 @@ Glossary
      Archive)`, the barcoding manifests are
      referred to as *targeted sequences*.
 
+     Barcoding data are also known as *tagged sequences*.
+
    :abbr:`BGE (Biodiversity Genomics Europe)`
      The `Biodiversity Genomics Europe (BGE) project
      <https://biodiversitygenomics.eu/>`__ undertakes a comprehensive
-     application of genomic science to biodiversity research will drive
+     application of genomic science to biodiversity research that will drive
      fundamental advances in conservation science
      and policy.
 
@@ -75,14 +77,6 @@ Glossary
      submitted before or after the samples have been accepted or rejected by a
      sample manager.
 
-   Component
-     A component forms part of a research project or study. It makes up a
-     profile created in COPO and can be a sample,
-     read, assembly, data file, sequence annotation, single-cell or image.
-
-     Templates for creating or describing research objects can be found
-     :ref:`here <manifest-templates>`.
-
    :abbr:`COPO (Collaborative OPen Omics)`
      `Collaborative OPen Omics (COPO) <https://copo-project.org>`__ is a web-
      based tool for creating and managing
@@ -103,6 +97,18 @@ Glossary
    :abbr:`CRUD (Create, Read, Update and Delete)` operations
      Comprises posting data (creating and/or updating data ), reading data
      (e.g. making queries) and deleting data.
+
+   :abbr:`DwC (Darwin Core)`
+     A `metadata standard <https://dwc.tdwg.org/list>`__ for sharing
+     information about biological diversity, such as the occurrence of
+     organisms and the specimens collected. It is one of the standards that
+     COPO supports for describing data.
+
+   Decoupled annotation
+     A type of annotation that uses GFF3 data files to describe biological
+     features such as genes, mRNAs, exons, CDSs and non-coding RNAs. Each
+     record contains nine tab-separated columns specifying sequence,
+     feature type, co-ordinates, strand and attributes.
 
    :abbr:`DToL (Darwin Tree of Life)`
      Aims to sequence the genomes of 70,000 species of eukaryotic organisms in
@@ -129,7 +135,7 @@ Glossary
      generally stored and accessed
      electronically from a computer system.
 
-   :abbr:`DNA (Deoxyribonucleic acide)`
+   :abbr:`DNA (Deoxyribonucleic acid)`
      The molecule inside cells that contains the genetic information
      responsible for the development and function
      of an organism.
@@ -230,6 +236,17 @@ Glossary
      determine how those genes interact and influence biological pathways,
      networks and physiology.
 
+   :abbr:`GFF3 (General Feature Format version 3)`
+     GFF3 is a tab-delimited, 9-column text format for describing genomic 
+     features such as genes, transcripts and exons.
+
+   Group
+     A set of COPO users that one or more profiles are shared with. A profile
+     owner creates a group then, adds profiles and users to it so that those
+     users can upload or submit research objects to the profiles.
+
+     See :ref:`sharing-profiles` for more information.
+
    :abbr:`HTTP (Hypertext Transfer Protocol)`
      A :wikipedia:`protocol <HTTP>` that allows communication between different
      systems. Similar to
@@ -259,7 +276,7 @@ Glossary
      single-cell, images and barcoding to be
      uploaded to COPO and submitted to public repositories.
 
-     It is used interchangely with the term :term:`Checklist`.
+     It is used interchangeably with the term :term:`Checklist`.
 
    Manifest :abbr:`ID (Identification)`
      A unique identifier assigned to each manifest record in COPO.
@@ -291,12 +308,35 @@ Glossary
      for biological data that provides free access to biomedical and genomic
      information.
 
+   :abbr:`ORCID (Open Researcher and Contributor ID)` iD
+     A unique and persistent identifier for researchers. An ORCID iD is
+     required to access COPO and can be registered for free on the
+     `ORCID website <https://orcid.org/signin>`__.
+
+   Permit
+     A document that shows that permission was granted for samples to be
+     collected or used. In COPO, there are ethics, sampling and Nagoya
+     permits. They are uploaded as :abbr:`PDF (Portable Document Format)`
+     files with an :term:`ERGA` sample manifest if the manifest
+     indicates that they are required.
+
+     See :ref:`permits-submission` for more information.
+
    Profile component
      Also known as *research object*. It forms part of a research project or
-     study.
+     study and can be a sample, read, assembly, data file, sequence 
+     annotation, single-cell or image.
 
      Templates for creating or describing research objects can be found
      :ref:`here <manifest-templates>`.
+
+   Profile type
+     The category that a COPO profile belongs to such as Biodata,
+     :abbr:`ASG (Aquatic Symbiosis Genomics)`, :abbr:`DToL (Darwin Tree of
+     Life)` or :abbr:`ERGA (European Reference Genome Atlas)`. It determines
+     which components can be added to the profile.
+
+     See :ref:`profile-types` for more information.
 
    Profile Types legend
         This describes the types of the profiles that have been created. It is
@@ -322,6 +362,13 @@ Glossary
 
      It can be associated with one or more files, assemblies and sequence
      annotations.
+
+   :abbr:`REMBI (Recommended Metadata for Biological Images)`
+     A set of guidelines for the metadata that should be provided with
+     biological images so that they can be understood and reused. COPO uses it
+     for general image submissions.
+
+     See :ref:`image-submission-rembi` for more information.
 
    Research
      Systematic investigation, including research development, testing and
@@ -378,6 +425,15 @@ Glossary
      A unique identifier assigned to a sample by the Sequence Read Archive
      (SRA) database. It usually
      starts with 'ERS' followed by a number.
+
+   Schema
+     A definition of the metadata collected for a type of data. It specifies
+     the fields, their allowed values and how they are grouped. In COPO, a
+     schema is defined in a spreadsheet in the `COPO schemas repository
+     <https://github.com/EarlhamInst/COPO-schemas>`__ and is used to generate
+     and validate manifests.
+
+     See :ref:`defining-other-data-types` for more information.
 
    Sequence annotation
      A research object that is used to describe the process of marking specific
@@ -452,6 +508,27 @@ Glossary
      - :ref:`defining-other-data-types`
      - :ref:`endpoints-mapping`
 
+   Study
+     A research investigation that groups related data, such as samples and
+     reads. Repositories like :abbr:`ENA (European Nucleotide Archive)` use
+     the term study or project for what COPO refers to as a
+     :term:`profile <COPO profile>`.
+
+   Subproject
+     A secondary project that is part of a primary project, which is also
+     called a main, parent or umbrella project. It is also known as a *child
+     project*. In COPO, it is referred to as an *associated project* or
+     *associated profile type*.
+
+     See :ref:`associated-projects` for the list of subprojects that COPO
+     supports.
+
+   Taxon ID
+     A unique number that the :abbr:`NCBI (National Centre for Biotechnology
+     Information)` `Taxonomy database
+     <https://www.ncbi.nlm.nih.gov/taxonomy>`__ assigns to a species or other
+     group of organisms. For example, the taxon ID for humans is ``9606``.
+
    Studio3T
      Studio3T, formerly known as Robo3T, is a :abbr:`GUI (Graphical User
      Interface)` for MongoDB.
@@ -510,3 +587,8 @@ Glossary
      VS Code is a lightweight but powerful source code editor which runs on your
      desktop and is available on Windows,
      macOS and Linux.
+
+   Zenodo
+     `Zenodo <https://zenodo.org>`__ is a general-purpose, open repository for
+     research data, software and publications. It is one of the public
+     repositories that data can be submitted to through COPO.
