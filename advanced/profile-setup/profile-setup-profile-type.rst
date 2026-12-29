@@ -45,7 +45,7 @@ The PostgreSQL table **ProfileType** consists of the following fields:
           :abbr:`ASG (Aquatic Symbiosis Genomics)` project.
 
         * ``Biodata``: A profile that operates independently. It was
-          previously known as (Genomics(.
+          previously known as *Genomics*.
 
         * ``Darwin Tree of Life (DTOL)``: A profile related to the
           :abbr:`DToL (Darwin Tree of Life)` project.
@@ -60,7 +60,8 @@ The PostgreSQL table **ProfileType** consists of the following fields:
         * ``European Reference Genome Atlas (ERGA)``: A profile related to the
           :abbr:`ERGA (European Reference Genome Atlas)` project.
 
-        * ``Test New Profile``: A profile for testing purposes.
+        * ``Earlham Data Portal (EDP)``: A profile related to the Earlham Data
+          Portal project.
 
 * ``widget_colour`` (String):
       The colour associated with the profile type, used for UI elements. It
@@ -69,26 +70,25 @@ The PostgreSQL table **ProfileType** consists of the following fields:
 
       **Examples**:
 
-        * ``#00AAFF`` (blue)
-        * ``#009c95`` (cyan)
-        * ``#16ab39`` (green)
-        * ``#fb7d0d`` (orange)
-        * ``#5829bb`` (purple)
-        * ``#E61A8D`` (magenta)
-        * violet
+        * ``#5cbce8`` (blue)
+        * ``#4db8a8`` (cyan)
+        * ``#4cc86c`` (green)
+        * ``#f0a44a`` (orange)
+        * ``#8060d0`` (purple)
+        * ``#e25098`` (magenta)
+        * ``#FF0000`` (red)
 
 * ``is_dtol_profile`` (Boolean):
-      Indicates whether the profile type is related to the
-      :abbr:`DToL (Darwin Tree of Life)` project. It helps in categorising and
-      filtering profiles that are part of the
-      :abbr:`DToL (Darwin Tree of Life)` project.
+      Indicates whether the profile type belongs to a
+      :abbr:`ToL (Tree of Life)` project. Despite its name, it is not limited
+      to the :abbr:`DToL (Darwin Tree of Life)` project.
 
       **Examples**:
 
-        * ``t`` (true): The profile is part of the
-          :abbr:`DToL (Darwin Tree of Life)` project.
-        * ``f`` (false): The profile is not part of the
-          :abbr:`DToL (Darwin Tree of Life)` project.
+        * ``t`` (true): The profile is a Tree of Life profile i.e. ``asg``,
+          ``dtol``, ``dtolenv`` or ``erga``.
+        * ``f`` (false): The profile is not a Tree of Life profile e.g.
+          ``biodata``.
 
 * ``is_permission_required`` (Boolean):
       Indicates whether permissions are required to access this profile type.
@@ -101,6 +101,39 @@ The PostgreSQL table **ProfileType** consists of the following fields:
         * ``f`` (false): No special permissions are required to access the
           profile
 
+* ``is_sample_released_on_submission`` (Boolean):
+      Indicates whether samples are made public immediately after they are
+      submitted, without a review or a separate publish step.
+
+* ``is_deprecated`` (Boolean):
+      Indicates whether the profile type is no longer in use. For example,
+      ``genomics`` is deprecated because it was replaced by ``biodata``.
+
+* ``pre_save_action``, ``post_save_action`` and ``post_delete_action`` (String):
+      The dotted paths of the functions that run before a profile is saved,
+      after it is saved and after it is deleted, if any.
+
+      **Example**:
+      ``src.apps.copo_profile.utils.profile_utils.post_save_dtol_profile``
+
+* ``tour_id`` (String):
+      The identifiers of the quick tour steps associated with the profile type.
+
+* ``associated_profile_types`` (Many-to-many):
+      The associated profile types, such as ``BGE``, that can be chosen for
+      the profile type.
+
+* ``components`` (Many-to-many):
+      The :ref:`components <profile-setup-component>` that are available in the
+      profile type.
+
+* ``action_buttons`` (Many-to-many):
+      The :ref:`record action buttons <profile-setup-record-action-button>`
+      that are shown on a profile of the profile type.
+
+The many-to-many fields are stored in separate tables so they are not shown in
+the records below.
+
 .. hint::
 
    Click the |collapsible-item-arrow| button below to view the contents
@@ -109,15 +142,15 @@ The PostgreSQL table **ProfileType** consists of the following fields:
 
    .. code-block:: console
 
-      id |   type   |                     description                     | widget_colour | is_dtol_profile | is_permission_required
-      ----+----------+-----------------------------------------------------+---------------+-----------------+------------------------
-       1 | asg      | Aquatic Symbiosis Genomics (ASG)                    | #5829bb       | t               | t
-       2 | biodata  | Biodata                                             | #00AAFF       | f               | f
-       3 | dtol     | Darwin Tree of Life (DTOL)                          | #16ab39       | t               | t
-       4 | dtolenv  | Darwin Tree of Life Environmental Samples (DTOLENV) | #fb7d0d       | t               | t
-       5 | erga     | European Reference Genome Atlas (ERGA)              | #E61A8D       | t               | t
-       6 | genomics | Genomics                                            | #009c95       | f               | f
-       7 | test     | Test New Profile                                    | violet        | f               | t
+       id | type     | description                                                                                          | widget_colour | is_dtol_profile | is_permission_required | is_sample_released_on_submission | is_deprecated | pre_save_action                                                 | post_save_action                                                 | post_delete_action                                      | tour_id
+      ----+----------+------------------------------------------------------------------------------------------------------+---------------+-----------------+------------------------+----------------------------------+---------------+-----------------------------------------------------------------+------------------------------------------------------------------+---------------------------------------------------------+-------------------------------
+        1 | asg      | Aquatic Symbiosis Genomics (ASG) — sequencing genomes of aquatic symbiotic organisms                 | #8060d0       | t               | t                      | f                                | f             |                                                                 | src.apps.copo_profile.utils.profile_utils.post_save_dtol_profile |                                                         | profile_title publish_profile
+        2 | biodata  | Biodata — general-purpose profiles for biological data submissions                                   | #5cbce8       | f               | f                      | f                                | f             |                                                                 |                                                                  |                                                         | profile_title
+        3 | dtol     | Darwin Tree of Life (DTOL) — sequencing all eukaryotic species in Britain and Ireland                | #4cc86c       | t               | t                      | f                                | f             |                                                                 | src.apps.copo_profile.utils.profile_utils.post_save_dtol_profile |                                                         | profile_title publish_profile
+        4 | dtolenv  | Darwin Tree of Life Environmental Samples (DTOLENV) — environmental and metagenomic samples for DToL | #f0a44a       | t               | t                      | f                                | f             |                                                                 |                                                                  |                                                         | profile_title publish_profile
+        5 | ei_edp   | Earlham Data Portal (EDP)                                                                            | #FF0000       | f               | t                      | t                                | f             | src.apps.ei_edp.utils.edp_utils.pre_save_edp_profile            | src.apps.ei_edp.utils.edp_utils.post_save_edp_profile            | src.apps.ei_edp.utils.edp_utils.post_delete_edp_profile | profile_title
+        6 | erga     | European Reference Genome Atlas (ERGA) — generating reference genomes for European biodiversity      | #e25098       | t               | t                      | f                                | f             | src.apps.copo_profile.utils.profile_utils.pre_save_erga_profile | src.apps.copo_profile.utils.profile_utils.post_save_dtol_profile |                                                         | profile_title publish_profile
+        7 | genomics | Genomics — standalone genomics profiles for general submissions                                      | #4db8a8       | f               | f                      | f                                | t             |                                                                 |                                                                  |                                                         |
 
 .. raw:: html
 
@@ -126,8 +159,154 @@ The PostgreSQL table **ProfileType** consists of the following fields:
 Usage of ProfileType
 ---------------------
 
-Please check back soon for more information on how to use the profile type in
-the project.
+A profile type determines who can create a profile, what the profile contains
+and what happens when it is saved, submitted or deleted.
+
+Where Profile Types are Used
+""""""""""""""""""""""""""""
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Part of COPO
+     - How the profile type is used
+   * - Profile type dropdown menu on the **Work profiles** page
+     - Lists the profile types that the user can create. Deprecated profile
+       types are not listed. If ``is_permission_required`` is true, the user
+       must belong to the Django group, ``<type>_users`` e.g. ``erga_users``.
+   * - Profile on the **Work profiles** page
+     - Displays the colour, component buttons and action buttons that are
+       assigned to the profile type.
+   * - Shared profiles
+     - If ``is_permission_required`` is true, a shared profile is only
+       displayed to users who belong to the ``<type>_users`` group.
+   * - Saving or deleting a profile
+     - Runs the functions set in ``pre_save_action``, ``post_save_action`` and
+       ``post_delete_action``. The profile is not saved if the pre-save
+       function returns a status other than ``success``.
+   * - Sample submission
+     - Releases samples publicly on submission if
+       ``is_sample_released_on_submission`` is true.
+
+Adding a Profile Type
+"""""""""""""""""""""
+
+Profile types are created in the
+:ref:`setup_profile_types.py <creating-setup-profile-python-command>` Django
+command.
+
+#. Create the profile type:
+
+   .. code-block:: python
+      :caption: src/apps/copo_core/management/commands/setup_profile_types.py
+
+      my_type = ProfileType().create_profile_type(
+          type="my_type",
+          description="My profile type",
+          widget_colour="#5cbce8",
+          is_dtol_profile=False,
+          is_permission_required=True,
+          is_sample_released_on_submission=False,
+          tour_id="profile_title",
+      )
+
+#. Assign components, record action buttons and, if applicable, associated
+   profile types to it:
+
+   .. code-block:: python
+      :caption: src/apps/copo_core/management/commands/setup_profile_types.py
+
+      my_type.components.set([files, general_sample, accessions_schema])
+      my_type.action_buttons.set([releasestudy])
+      my_type.associated_profile_types.set([at_bge])
+
+   The components, buttons and associated profile types must already be defined
+   in the command.
+
+#. If ``is_permission_required`` is true, create its group in the
+   ``setup_groups.py`` Django command:
+
+   .. code-block:: python
+      :caption: src/apps/copo_core/management/commands/setup_groups.py
+
+      Group.objects.get_or_create(name='my_type_users')
+
+#. If the profile form needs different fields for the profile type, edit
+   ``properties`` in the ``copo_profile.json`` file:
+
+   * **Use an existing field**: Add the profile type to the field's
+     ``specifications`` list. A field without ``specifications`` is shown for
+     each profile type.
+
+   * **Add a new field**: Add an entry for it. For example:
+
+     .. code-block:: json
+        :caption: common/schemas/copo/uimodels/mappings/copo_mappings/copo_profile.json
+
+        {
+          "help_tip": "Please input the name of the project lead",
+          "required": "true",
+          "default_value": "",
+          "control_meta": {},
+          "versions": ["my_type"],
+          "specifications": ["my_type"],
+          "ref": "",
+          "deprecated": false,
+          "hidden": "false",
+          "label": "Project lead",
+          "show_in_form": true,
+          "id": "copo.profile.project_lead",
+          "type": "string",
+          "show_in_table": true,
+          "control": "text"
+        }
+
+     The last part of the ``id``, ``project_lead``, is the name that the value
+     is saved under in the profile record.
+
+   * **Let users choose associated profile types**: Copy the ``erga`` entry
+     for ``copo.profile.associated_type``. Then, replace ``erga`` with the new
+     profile type in both ``specifications`` and the ``profile_type``
+     parameter under ``option_values``.
+
+#. Run the commands. ``setup_form_schemas`` is only needed if you edited
+   ``copo_profile.json``:
+
+   .. code-block:: bash
+
+      python manage.py setup_groups
+      python manage.py setup_profile_types
+      python manage.py setup_form_schemas
+
+#. Add users to the ``my_type_users`` group in the Django Admin interface so
+   that they can create profiles of that type.
+
+.. warning::
+
+   ``setup_profile_types`` deletes and recreates each profile type. Make
+   permanent changes in the command, not only in the Django Admin interface.
+
+Using a Profile Type in Code
+""""""""""""""""""""""""""""
+
+Use the ``type`` field to retrieve a profile type:
+
+.. code-block:: python
+
+   from src.apps.copo_core.models import ProfileType
+
+   profile_type = ProfileType.objects.get(type='biodata')
+
+   # Names of the components in the profile type
+   profile_type.components.values_list('name', flat=True)
+
+   # Tree of Life profile types
+   ProfileType.objects.filter(is_dtol_profile=True)
+
+To change how shared pages or tasks behave for one profile type, use profile
+type hooks instead of checking the profile type in shared code. See **Step 7**
+in :ref:`add-schema-based-component`.
 
 .. raw:: html
 
@@ -155,7 +334,7 @@ Visualisation of ProfileType in Project
    :class: with-shadow with-border
 
    **Work profiles page: Dropdown menu options of profile types that can be
-   *created**
+   created**
 
 .. figure:: /assets/images/django-admin-interface/profile/profile-type/visual-display-profile-types-created-profiles.png
    :alt: A grid of created profiles on the Work profiles page

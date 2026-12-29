@@ -78,12 +78,19 @@ The PostgreSQL table **TitleButton** consists of the following fields:
    * **quick_tour_template**: Button to start a quick tour. It is styled with
      an orange colour and an icon of a lightbulb
 
-   * **new_samples_spreadsheet_template**: Button to add samples from a
-     spreadsheet template. It is styled with a teal colour and an icon of a
-     table sign
+   * **new_samples_spreadsheet_template** and
+     **new_general_sample_spreadsheet_template**: Buttons to add or update
+     samples from a spreadsheet in Tree of Life and Biodata profiles
+     respectively. They are styled with an icon of a table sign and their
+     colour depends on the profile type
 
    * **new_reads_spreadsheet_template**: Button to add reads from a spreadsheet
-     template. It is styled with a teal colour and an icon of a table sign
+     template. It is styled with an icon of a table sign and its colour
+     depends on the profile type
+
+   * **new_schema_spreadsheet_template**: Button to add a study from a
+     spreadsheet. It is used by each schema-based component. It is styled with
+     an icon of a table sign and its colour depends on the profile type
 
    * **new_local_file**: Button to add a new file by browsing the local file
      system. It is styled with a primary colour and an icon of a desktop sign
@@ -98,14 +105,11 @@ The PostgreSQL table **TitleButton** consists of the following fields:
      <files-submission-via-terminal>`
 
    * **new_taggedseq_spreadsheet_template**: Button to add tagged sequences
-     from a spreadsheet template. It is styled with a teal colour and an
-     icon of a table sign
+     from a spreadsheet template. It is styled with an icon of a table sign
+     and its colour depends on the profile type
 
      |section| :ref:`Section on Button Usage in the Project
-     <accessing-accept-reject-samples-page>`
-
-     `Associated page \
-     <copo-accept-reject-samples-page-link_>`__ |external-link-icon|
+     <submit-manifest-barcoding-submission-section>`
 
    * **download_blank_manifest_template**: Button to download a blank manifest
      template. It is styled with a brown colour and an icon of a download sign
@@ -265,7 +269,7 @@ Visualisation of TitleButton in Project
    :class: with-shadow with-border
 
    **Visual representation of 'accept or reject samples',
-   'download blank manifest', 'download SOP', 'new samples spreadsheet and
+   'download blank manifest', 'download SOP', 'new samples spreadsheet' and
    'quick tour' title buttons on Samples page**
 
 * **quick_tour_template** button displays the tooltip
@@ -283,7 +287,7 @@ Visualisation of TitleButton in Project
   for the various types of project profiles on COPO.
 
 * **download_blank_manifest_template** button displays the tooltip
-  *Download blank manifest template* when hovered over. It is the
+  *Download manifest template* when hovered over. It is the
   |blank-manifest-download-button| button indicated by the brown arrow.
 
 * **download_sop**: button displays the tooltip

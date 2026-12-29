@@ -36,7 +36,24 @@ The PostgreSQL table **Component** consists of the following fields:
 * ``schema_name`` (String): The name of the schema associated with the
   component, if applicable
 * ``base_component`` (String): The base component that the current component
-  is derived from, if applicable.
+  is derived from. It is the component's name by default. Schema-based
+  components use ``schema_records``.
+* ``group_name`` (String): The name of the group that the component belongs to,
+  if applicable
+* ``material_icon`` (String): The name of the Material icon associated with the
+  component
+* ``upload_folder`` (String): The name of the folder that local file uploads for
+  the component are stored in
+* ``show_count`` (Boolean): Indicates whether the number of records is shown on
+  the component's button on the **Work profiles** page
+* ``description`` (String): The HTML shown in the **Getting started** section of
+  the component's page
+* ``tour_config`` (JSON): The quick tour configuration of the component's page
+* ``recordaction_buttons`` (Many-to-many): The
+  :ref:`record action buttons <profile-setup-record-action-button>` of the
+  component
+* ``title_buttons`` (Many-to-many): The
+  :ref:`title buttons <profile-setup-title-button>` of the component
 
 .. hint::
 
@@ -75,13 +92,14 @@ The PostgreSQL table **Component** consists of the following fields:
 
       <br>
 
-   * **accessions** and **accessions_dashboard**:
+   * **accessions** and **accessions_schema**:
 
          Both relate to the accessions component. The accessions component
          provides a platform for retrieving and analysing biological samples
          that have biosample accession, SRA accession and submission
          accession associated with them as part of a project after the samples
-         have been accepted.
+         have been accepted. **accessions_schema** is used for Biodata and EDP
+         profiles.
 
    * **assembly**: Assembly component
 
@@ -93,12 +111,9 @@ The PostgreSQL table **Component** consists of the following fields:
          With this component, data files can be uploaded from a cluster or from
          one's local (computer) system.
 
-   * **images_rembi**: General images component
-         Images based on Recommended Metadata for Biological
-         Images (REMBI) standard can be uploaded using this component.
-
-   * **images_stx_fish**: Spatial Transcriptomics images component
-         Spatial Transcriptomics images can be uploaded via this component.
+   * **lims_integration**: LIMS integration component
+         This component is used in Earlham Data Portal (EDP) profiles to submit
+         records to a Laboratory Information Management System (LIMS).
 
    * **profile**: Work profiles component
          The first step to getting work done in COPO is to create a work
@@ -107,8 +122,13 @@ The PostgreSQL table **Component** consists of the following fields:
 
    * **read** and **reads_schema**: Reads component
 
-         This component is associated with assembled and annotated sequences
-         representing interesting features or gene regions.
+         Raw sequencing read files and the metadata that describes how they
+         were produced can be submitted using this component.
+         **reads_schema** is used for Biodata profiles.
+
+   * **rembi**: General images component
+         Images based on Recommended Metadata for Biological
+         Images (REMBI) standard can be uploaded using this component.
 
    * **sample** and **general_sample**: Samples component
 
@@ -126,6 +146,9 @@ The PostgreSQL table **Component** consists of the following fields:
    * **singlecell**: Single-cell component
 
          Single-cell data can be managed using this component.
+
+   * **stx_fish**: Spatial Transcriptomics images component
+         Spatial Transcriptomics images can be uploaded via this component.
 
    * **taggedseq**: Barcoding Manifests component
 
@@ -152,10 +175,16 @@ Creation of Component
 .. seealso::
 
    * :ref:`Django application structure <project-application-structure>` for
-     an snapshot of Django application's structure
+     a snapshot of a Django application's structure
 
-To create a component in the project, a Django application has to be created
-for the component. Then, the component has to be associated with a profile
+.. important::
+
+   A component whose metadata is defined by a schema spreadsheet usually does
+   **not** need a new Django application. See :ref:`add-schema-based-component`
+   instead.
+
+To create any other component in the project, a Django application has to be
+created for the component. Then, the component has to be associated with a profile
 type defined in the :ref:`ProfileType structure <profile-setup-profile-type>`
 section. This association will allow the component to be accessible and
 visible on the **Work profiles** page.
@@ -199,54 +228,53 @@ Other Django applications created in the COPO project can be found in the
 .. code-block:: bash
    :caption: Create a new Django application using the startapp command
 
-   python manage.py startapp myapp
+   mkdir src/apps/myapp
+   python manage.py startapp myapp src/apps/myapp
 
 .. code-block:: python
-   :caption: Register app by adding it to the INSTALLED_APPS list in
-             myproject/settings.py
+   :caption: Register app by adding it to the PROJECT_APPS list in
+             src/main_config/settings/base.py
 
-   INSTALLED_APPS = [
-        # ... other installed apps,
-        'myapp',
+   PROJECT_APPS = [
+        # ... other project apps,
+        'src.apps.myapp',
    ]
 
 .. code-block:: bash
    :caption: Create a static folder inside the app directory to store static
              files like CSS, JavaScript and images:
 
-    mkdir myapp/static
+   mkdir src/apps/myapp/static
 
 .. code-block:: bash
    :caption: Create a css folder inside the static folder in the app directory
              to store CSS files
 
-   mkdir myapp/static/myapp/css
-   cd myapp/static/myapp/css
-   touch myapp.css
+   mkdir -p src/apps/myapp/static/myapp/css
+   touch src/apps/myapp/static/myapp/css/myapp.css
 
 .. code-block:: bash
    :caption: Create a JavaScript (js) folder inside the static folder in the
              app directory to store JavaScript files
 
-   mkdir myapp/static/myapp/js
-   cd myapp/static/myapp/js
-   touch myapp.js
+   mkdir -p src/apps/myapp/static/myapp/js
+   touch src/apps/myapp/static/myapp/js/myapp.js
 
 .. code-block:: bash
    :caption: Create a templates folder inside the app directory to store HTML
              templates
 
-   mkdir -p myapp/templates/myapp
+   mkdir -p src/apps/myapp/templates/myapp
 
 .. code-block:: python
-   :caption: Set up the configuration of the app in the an apps.py file inside
+   :caption: Set up the configuration of the app in an apps.py file inside
              the app directory
 
    from django.apps import AppConfig
 
    class MyappConfig(AppConfig):
        default_auto_field = 'django.db.models.BigAutoField'
-       name = 'myapp'
+       name = 'src.apps.myapp'
 
 
 .. code-block:: python
@@ -285,7 +313,8 @@ Other Django applications created in the COPO project can be found in the
 
    <hr>
 
-* Create an ``component.html`` file inside myapp/templates/myapp:
+* Create a ``component.html`` file inside
+  ``src/apps/myapp/templates/myapp``:
 
 .. collapse:: Component example template
 

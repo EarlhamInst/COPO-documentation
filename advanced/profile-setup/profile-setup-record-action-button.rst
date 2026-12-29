@@ -41,7 +41,7 @@ The PostgreSQL table **RecordActionButton** consists of the following fields:
       performs in a concise manner.
 
 * ``label`` (String):
-      The short label shown on the button, providing a brief indication was the
+      The short label shown on the button, providing a brief indication of what the
       button does.
 
 * ``type`` (String):
@@ -59,7 +59,7 @@ The PostgreSQL table **RecordActionButton** consists of the following fields:
 
 * ``action`` (String):
       The specific action performed by the button, often mapped to a function
-      or a :abbr:`URL (Uniform Resource Locator)` ndpoint that the action
+      or a :abbr:`URL (Uniform Resource Locator)` endpoint that the action
       will call.
 
 * ``icon_colour`` (String):
@@ -76,7 +76,7 @@ The PostgreSQL table **RecordActionButton** consists of the following fields:
 
    Click the |collapsible-item-arrow| button below to view the contents
 
-.. collapse:: Example records for the ProfileActionButton model, detailing
+.. collapse:: Example records for the RecordActionButton model, detailing
               the various actions available within a profile
 
    .. code-block:: console
@@ -122,16 +122,16 @@ The PostgreSQL table **RecordActionButton** consists of the following fields:
 
       <br>
 
-  * **add_record_all**: *Add new record* button
+  * **add_record_all**: *Add record* button
 
-       Allows users to add a new record to the profile. It displays the tooltip *Add*
-       when hovered over and uses a blue ``fa fa-plus`` icon.
+       Allows users to add a new record to the profile. It is labelled
+       *Add* and uses a blue ``fa fa-plus-circle`` icon.
 
   * **edit_record_single**: *Edit record* button
 
        Enables users to edit an existing record. This button is labelled *Edit*
        and it uses a green
-       ``fa fa-pencil-square-o`` icon. It shows an error message, *Please
+       ``fa fa-pencil-square`` icon. It shows an error message, *Please
        select a record to edit*, if no record is
        selected.
 
@@ -142,51 +142,51 @@ The PostgreSQL table **RecordActionButton** consists of the following fields:
        and prompts users to *Please select one or more records to delete* if no
        records are selected.
 
-  * **submit_assembly_multi**: Submit Assembly
+  * **submit_assembly_multi**: Submit assembly
 
        |section| :ref:`Section on Button Usage in the Project
        <assemblies-submission-section>`
 
-  * **submit_annotation_multi**: Submit Annotation
+  * **submit_annotation_multi**: Submit annotation
 
        |section| :ref:`Section on Button Usage in the Project
        <annotations-submission-section>`
 
-  * **submit_read_multi**: Submit Reads
+  * **submit_read_multi**: Submit read
 
        |section| :ref:`Section on Button Usage in the Project
        <reads>`
 
-  * **add_local_all**: Add new file by browsing local file system
+  * **add_local_all**: Add file by browsing local file system
 
        |section| :ref:`Section on Button Usage in the Project
        <files-submission-via-browser>`
 
-  * **add_terminal_all**: Add new file by terminal
+  * **add_terminal_all**: Add file by terminal
 
        |section| :ref:`Section on Button Usage in the Project
        <files-submission-via-terminal>`
 
-  * **submit_tagged_seq_multi**: Submit Tagged Sequence
+  * **submit_tagged_seq_multi**: Submit Tagged sequence
 
        |section| :ref:`Section on Button Usage in the Project
        <submit-manifest-barcoding-submission-section>`
 
-  * **download_sample_manifest_single**: Download Sample Manifest
+  * **download_sample_manifest_single**: Download manifest
 
        |section| :ref:`Section on Button Usage in the Project <data-download>`
 
-  * **view_images_multiple**: View Images
+  * **view_images_multiple**: View images
 
        |section| :ref:`Section on Button Usage in the Project
        <image-submission-view-images>`
 
-  * **download_permits_multiple**: Download Permits
+  * **download_permits_multiple**: Download permits
 
        |section| :ref:`Section on Button Usage in the Project
        <permits-submission-download-permits>`
 
-  * **releasestudy**: Publish Study
+  * **releasestudy**: Publish study
 
        |section| :ref:`Section on Button Usage in the Project
        <publishing-data>`
@@ -273,8 +273,8 @@ Visualisation of RecordActionButton in Project
   different actions.
 
 * **submit_assembly_multi** button displays the tooltip ``Submit assembly``
-  when hovered over and uses a |info-icon| icon. The icon and colour used in
-  for this button, is also used for the **submit_annotation_multi**,
+  when hovered over and uses a |info-icon| icon. The icon and colour used
+  for this button is also used for the **submit_annotation_multi**,
   **submit_read_multi** and **submit_tagged_seq_multi** buttons.
 
   The difference is in the label assigned and the action performed by the
@@ -285,46 +285,46 @@ Visualisation of RecordActionButton in Project
    <hr>
 
 .. figure:: /assets/images/django-admin-interface/profile/record-action-button/visualisation-record-action-button-files-web-page.png
-   :alt: Visualisation of the 'download sample manifest' button, 'view images'
-         button and 'download permits' buttons on the Samples page
+   :alt: Visualisation of the 'add file by browser' record action button and
+         'add file via terminal' record action button on the Data files page
    :align: center
    :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/django-admin-interface/profile/record-action-button/visualisation-record-action-button-files-web-page.png
    :class: with-shadow with-border
 
-   **Samples page: Visualisation of the download sample manifest action
-   button, view images action button and download permits action button**
+   **Data files page: Visualisation of the add file via browser record action
+   button and add file via terminal record action button**
 
-* **add_local_all** button displays the tooltip ``Add new file by browsing
+* **add_local_all** button displays the tooltip ``Add file by browsing
   local file system`` when hovered over and uses a |computer-icon| icon. It
-  is indicated by the blue arrow on the right in the image above.
+  is to the left of the button indicated by the red arrow in the image above.
 
 * **add_terminal_all** button displays the tooltip
-  ``Add new file by terminal`` when hovered over and uses a |terminal-icon|
-  icon. It is indicated by the blue arrow on the left in the image above.
+  ``Add file by terminal`` when hovered over and uses a |terminal-icon|
+  icon. It is indicated by the red arrow in the image above.
 
 .. raw:: html
 
    <hr>
 
 .. figure:: /assets/images/django-admin-interface/profile/record-action-button/visualisation-record-action-button-samples-web-page.png
-   :alt: Visualisation of the 'add file by browser' record action button and
-         'add file via terminal' record action button on the Samples page
+   :alt: Visualisation of the 'download sample manifest' button, 'view images'
+         button and 'download permits' buttons on the Samples page
    :align: center
    :target: https://raw.githubusercontent.com/EarlhamInst/COPO-documentation/main/assets/images/django-admin-interface/profile/record-action-button/visualisation-record-action-button-samples-web-page.png
    :class: with-shadow with-border
 
-   **Samples page: Visualisation of the add file via browser record action
-   button and add file via terminal record action button**
+   **Samples page: Visualisation of the download sample manifest action
+   button, view images action button and download permits action button**
 
 * **download_sample_manifest_single** button displays the tooltip
-  ``Download Sample Manifest`` when hovered over and uses a |download-icon1|
+  ``Download manifest`` when hovered over and uses a |download-icon1|
   icon. It is indicated by the blue arrow in the image above.
 
-* **view_images_multiple** button displays the tooltip ``View Images`` when
+* **view_images_multiple** button displays the tooltip ``View images`` when
   hovered over and uses a |eye-icon| icon. It is indicated by the teal arrow.
 
 * **download_permits_multiple** button displays the tooltip
-  ``Download Permits`` when hovered over and uses a |download-icon2| icon. It
+  ``Download permits`` when hovered over and uses a |download-icon2| icon. It
   is indicated by the orange arrow.
 
 .. raw:: html
@@ -342,7 +342,7 @@ Visualisation of RecordActionButton in Project
    **Work profiles page: Visualisation of the publish study record action
    button on a profile**
 
-* **releasestudy** button displays the tooltip ``Publish Study`` when
+* **releasestudy** button displays the tooltip ``Publish study`` when
   hovered over and uses a |globe-icon| icon. It is indicated by the blue
   arrow in the image above.
 
